@@ -204,7 +204,10 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
         ServerPlayer ownerPlayer = this.getOwnerPlayer(world);
         if(ownerPlayer == null) return false;
 
-        boolean allowed = blockActress.isModifiableWithoutBreakCheck() || Platform.BLOCK_BREAK.beforeBreak(world, ownerPlayer, blockActress.blockPos, blockActress.blockState, blockActress.blockEntity);
+        boolean allowed = world.mayInteract(ownerPlayer, blockActress.blockPos);
+        if(allowed && !blockActress.isModifiableWithoutBreakCheck()) {
+            allowed = Platform.BLOCK_BREAK.beforeBreak(world, ownerPlayer, blockActress.blockPos, blockActress.blockState, blockActress.blockEntity);
+        }
 
         if(allowed) {
             this.setBlocked(null);
