@@ -183,7 +183,7 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
     @Nullable ServerPlayer getOwnerPlayer(@Nullable Level world) {
         if(this.owner == null || !(world instanceof ServerLevel serverWorld)) return null;
 
-        return Platform.BLOCK_BREAK.getOwnerPlayer(serverWorld, new GameProfile(this.owner.getUuid(), this.owner.getName()));
+        return Platform.LOADER.getFakePlayer(serverWorld, new GameProfile(this.owner.getUuid(), this.owner.getName()));
     }
     public void refreshOwnerName() {
         if(this.owner == null || !(this.level instanceof ServerLevel serverWorld)) return;
@@ -201,9 +201,10 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
         return this.blocked;
     }
     boolean canModify(ServerLevel world, BlockActress blockActress) {
-        if(this.owner == null) return false;
+        ServerPlayer ownerPlayer = this.getOwnerPlayer(world);
+        if(ownerPlayer == null) return false;
 
-        boolean allowed = blockActress.isModifiableWithoutBreakCheck() || Platform.BLOCK_BREAK.canOwnerBreak(world, new GameProfile(this.owner.getUuid(), this.owner.getName()), blockActress.blockPos, blockActress.blockState, blockActress.blockEntity);
+        boolean allowed = blockActress.isModifiableWithoutBreakCheck() || Platform.BLOCK_BREAK.beforeBreak(world, ownerPlayer, blockActress.blockPos, blockActress.blockState, blockActress.blockEntity);
 
         if(allowed) {
             this.setBlocked(null);
