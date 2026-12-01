@@ -16,7 +16,7 @@ public class BlockPosStateListPacket extends ComplexPayloadHandler<BlockPosState
     }
     protected BlockPosStateListPacket(RegistryFriendlyByteBuf buf) {
         int size = buf.readVarInt();
-        List<BlockPosState> blockPosStates = new ArrayList<>(size);
+        List<BlockPosState> blockPosStates = new ArrayList<>();
 
         for (int i = 0; i < size; i++) {
             blockPosStates.add(BlockPosState.of(Block.stateById(buf.readVarInt()), buf.readBlockPos()));
