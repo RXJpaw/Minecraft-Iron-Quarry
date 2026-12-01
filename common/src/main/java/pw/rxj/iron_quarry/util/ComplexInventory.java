@@ -65,6 +65,11 @@ public class ComplexInventory extends SimpleContainer {
         return insertableCount;
     }
 
+    public ItemContainerContents toOccupancyContents() {
+        return ItemContainerContents.fromItems(this.items.stream()
+                .map(stack -> stack.isEmpty() ? ItemStack.EMPTY : new ItemStack(stack.getItem()))
+                .toList());
+    }
     public int occupiedSlots() {
         java.util.Iterator<ItemStack> stacks = this.items.iterator();
         int occupiedSlots = 0;

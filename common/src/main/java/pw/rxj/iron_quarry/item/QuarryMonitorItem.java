@@ -3,6 +3,7 @@ package pw.rxj.iron_quarry.item;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -40,7 +41,9 @@ import pw.rxj.iron_quarry.interfaces.ITickingInventoryItem;
 import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.resource.config.server.QuarryMonitorConfig;
 import pw.rxj.iron_quarry.util.ComplexInventory;
+import pw.rxj.iron_quarry.util.MachineConfiguration;
 import pw.rxj.iron_quarry.util.MachineWarningsUtil;
+import pw.rxj.iron_quarry.util.QuarryInventory;
 import pw.rxj.iron_quarry.util.ReadableString;
 import pw.rxj.iron_quarry.util.ZUtil;
 
@@ -311,8 +314,17 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
         QuarryBlock quarryBlock = blockEntity.getQuarryBlock();
         if(quarryBlock == null) return;
 
+        DataComponentMap components = blockEntity.collectComponents();
+
         ItemStack itemStack = new ItemStack(quarryBlock);
-        itemStack.applyComponents(blockEntity.collectComponents());
+        itemStack.copyFrom(DataComponents.CUSTOM_NAME, components);
+        itemStack.copyFrom(Platform.ENERGY.getEnergyComponent(), components);
+        itemStack.copyFrom(MachineConfiguration.COMPONENT, components);
+        itemStack.copyFrom(QuarryInventory.Blueprint.COMPONENT, components);
+        itemStack.copyFrom(QuarryInventory.Drill.COMPONENT, components);
+        itemStack.copyFrom(QuarryInventory.MachineUpgrades.COMPONENT, components);
+        itemStack.copyFrom(QuarryInventory.Expansions.COMPONENT, components);
+        itemStack.set(QuarryInventory.Output.COMPONENT, blockEntity.OutputInventory.toOccupancyContents());
         itemStack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(QuarryBlock.FACING, blockEntity.getBlockState()));
 
         stack.set(ZComponents.QUARRY_MONITOR_CACHED_QUARRY, ItemStackTemplate.fromNonEmptyStack(itemStack));
