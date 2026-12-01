@@ -42,6 +42,7 @@ import pw.rxj.iron_quarry.gui.CustomTooltipData;
 import pw.rxj.iron_quarry.gui.ITooltipDataProvider;
 import pw.rxj.iron_quarry.gui.TooltipQuarryInventoryData;
 import pw.rxj.iron_quarry.interfaces.IBlockTooltipAppender;
+import pw.rxj.iron_quarry.interfaces.IBlockWithContainerItem;
 import pw.rxj.iron_quarry.interfaces.IEnergyContainer;
 import pw.rxj.iron_quarry.interfaces.IHandledBlockUse;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
@@ -57,7 +58,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, ITooltipDataProvider, IHandledBlockUse, IBlockTooltipAppender {
+public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, ITooltipDataProvider, IHandledBlockUse, IBlockTooltipAppender, IBlockWithContainerItem {
     private final String textureReference;
     private final Supplier<QuarryStatsConfig.Entry> config;
 

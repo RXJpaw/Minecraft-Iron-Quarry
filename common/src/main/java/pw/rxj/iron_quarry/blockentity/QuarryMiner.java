@@ -255,7 +255,7 @@ public class QuarryMiner {
 
         if(upgradesUtil.hasChestLooting()) {
             Container lootableContainer = this.getLootableContainer(blockEntity);
-            return lootableContainer != null && !lootableContainer.isEmpty();
+            return lootableContainer != null && this.hasLootableItem(lootableContainer);
         }
 
         return false;
@@ -386,7 +386,7 @@ public class QuarryMiner {
 
         for (int slot = 0; slot < lootableContainer.getContainerSize() && lootedItems < maxItems; slot++) {
             ItemStack stack = lootableContainer.getItem(slot);
-            if(stack.isEmpty()) continue;
+            if(!this.isLootable(stack)) continue;
 
             long affordableItems = energyConsumption > 0 ? EnergyContainer.getStored() / energyConsumption : Long.MAX_VALUE;
             int items = (int) Math.min(Math.min(stack.getCount(), maxItems - lootedItems), Math.min(affordableItems, OutputInventory.getInsertableCount(stack)));
@@ -400,5 +400,15 @@ public class QuarryMiner {
         }
 
         return lootedItems;
+    }
+    private boolean hasLootableItem(Container lootableContainer) {
+        for (int slot = 0; slot < lootableContainer.getContainerSize(); slot++) {
+            if(this.isLootable(lootableContainer.getItem(slot))) return true;
+        }
+
+        return false;
+    }
+    private boolean isLootable(ItemStack stack) {
+        return !stack.isEmpty() && this.ref.OutputInventory.canPlaceItem(0, stack);
     }
 }

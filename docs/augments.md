@@ -113,7 +113,7 @@ By default, Toolsmiths from level 3 (Journeyman) and Wandering Traders can sell 
 
 ## Chest Looting Augment
 
-Normally the quarry skips chests and other containers. With this augment, it takes the items out of them and puts them into its output. This works on chests, trapped chests, barrels, shulker boxes, hoppers, dispensers, droppers and crafters, and on containers from other mods that are built the same way. Each item counts as one operation and costs energy like a mined block. The container itself stays in place, and locked containers are skipped.
+Normally the quarry skips chests and other containers. With this augment, it takes the items out of them and puts them into its output. This works on chests, trapped chests, barrels, shulker boxes, hoppers, dispensers, droppers and crafters, and on containers from other mods that are built the same way. Each item counts as one operation and costs energy like a mined block. The container itself stays in place, and locked containers are skipped. Since a quarry is itself an item that holds other items, it leaves shulker boxes, other quarries and similar items in the container.
 
 By default the augment can be found in chests of these structures (modpacks can change this):
 

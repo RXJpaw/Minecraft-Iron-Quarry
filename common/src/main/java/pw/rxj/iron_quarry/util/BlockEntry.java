@@ -2,6 +2,7 @@ package pw.rxj.iron_quarry.util;
 
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.interfaces.IBlockTooltipAppender;
+import pw.rxj.iron_quarry.interfaces.IBlockWithContainerItem;
 import pw.rxj.iron_quarry.platform.Platform;
 
 import java.util.function.Consumer;
@@ -60,6 +61,15 @@ public class BlockEntry<T extends Block> implements ItemLike {
                 if(this.getBlock() instanceof IBlockTooltipAppender tooltipAppender) {
                     tooltipAppender.appendTooltip(stack, context, textConsumer, type);
                 }
+            }
+
+            @Override
+            public boolean canFitInsideContainerItems() {
+                if(this.getBlock() instanceof IBlockWithContainerItem blockWithContainerItem) {
+                    return blockWithContainerItem.canItemFitInsideContainerItems();
+                }
+
+                return super.canFitInsideContainerItems();
             }
         };
     }

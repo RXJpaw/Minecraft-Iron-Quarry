@@ -45,13 +45,7 @@ public class ComplexInventory extends SimpleContainer {
     }
 
     protected ComplexInventory copy() {
-        ComplexInventory clone = ComplexInventory.ofSize(this.getContainerSize());
-
-        for (int i = 0; i < clone.getContainerSize(); i++) {
-            clone.setItem(i, this.getItem(i).copy());
-        }
-
-        return clone;
+        return Copy.of(this);
     }
 
     public int getInsertableCount(ItemStack stack) {
@@ -97,5 +91,35 @@ public class ComplexInventory extends SimpleContainer {
         if(contents == null) return;
 
         contents.copyInto(this.items);
+    }
+
+    private static class Copy extends ComplexInventory {
+        private final ComplexInventory original;
+
+        private Copy(ComplexInventory original) {
+            super(original.getContainerSize());
+
+            this.original = original;
+
+            for (int i = 0; i < this.getContainerSize(); i++) {
+                this.setItem(i, original.getItem(i).copy());
+            }
+        }
+        private static Copy of(ComplexInventory original) {
+            return new Copy(original);
+        }
+
+        @Override
+        public boolean canPlaceItem(int slot, ItemStack stack) {
+            return this.original.canPlaceItem(slot, stack);
+        }
+        @Override
+        public int getMaxStackSize() {
+            return this.original.getMaxStackSize();
+        }
+        @Override
+        public int getMaxStackSize(ItemStack stack) {
+            return this.original.getMaxStackSize(stack);
+        }
     }
 }

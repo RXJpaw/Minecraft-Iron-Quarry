@@ -41,6 +41,11 @@ public class QuarryInventory {
             this.ref.setChanged();
         }
 
+        @Override
+        public boolean canPlaceItem(int slot, ItemStack stack) {
+            return stack.getItem().canFitInsideContainerItems();
+        }
+
         protected static DataComponentType<ItemContainerContents> registerComponent(String id) {
             return ZComponents.register(id, (builder) -> builder
                     .persistent(ItemContainerContents.CODEC)
@@ -78,7 +83,7 @@ public class QuarryInventory {
 
         @Override
         public boolean canPlaceItem(int slot, ItemStack stack) {
-            return Platform.ENERGY.canExtractEnergy(stack);
+            return super.canPlaceItem(slot, stack) && Platform.ENERGY.canExtractEnergy(stack);
         }
     }
     public static class MachineUpgrades extends ReferencedQuarryInventory {
