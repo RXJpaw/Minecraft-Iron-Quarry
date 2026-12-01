@@ -18,27 +18,21 @@ public class ComplexInventory extends SimpleContainer {
         return new ComplexInventory(size);
     }
 
-    public boolean canInsertAll(List<ItemStack> stacks) {
-        return this.canInsertAll(stacks.toArray(new ItemStack[0]));
+    public boolean canInsert(ItemStack stack) {
+        return this.getInsertableCount(stack) >= stack.getCount();
     }
-    public boolean canInsertAll(ItemStack ...stacks) {
-        if(stacks.length == 0) {
-            return true;
-        } else if(stacks.length == 1) {
-            return this.canAddItem(stacks[0]);
-        } else {
-            SimpleContainer clone = this.copy();
+    public boolean canInsertAll(List<ItemStack> stacks) {
+        if(stacks.size() <= 1) return stacks.stream().allMatch(this::canInsert);
 
-            for (ItemStack stack : stacks) {
-                if(clone.canAddItem(stack)) {
-                    clone.addItem(stack);
-                } else {
-                    return false;
-                }
-            }
+        ComplexInventory clone = this.copy();
 
-            return true;
+        for (ItemStack stack : stacks) {
+            if(!clone.canInsert(stack)) return false;
+
+            clone.addItem(stack);
         }
+
+        return true;
     }
     @Override
     public boolean canAddItem(ItemStack stack) {

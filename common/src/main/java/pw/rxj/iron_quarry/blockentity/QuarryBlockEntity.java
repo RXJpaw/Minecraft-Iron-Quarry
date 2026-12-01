@@ -117,7 +117,7 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
         if(batteryStack.isEmpty()) return;
 
         if(!Platform.ENERGY.hasEnergy(batteryStack)) {
-            if(OutputInventory.canAddItem(batteryStack)) {
+            if(OutputInventory.canInsert(batteryStack)) {
                 OutputInventory.addItem(BatteryInputInventory.removeItemNoUpdate(0));
             }
 
