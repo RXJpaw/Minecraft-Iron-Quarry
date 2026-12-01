@@ -1,5 +1,7 @@
 package pw.rxj.iron_quarry.util;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -35,7 +37,10 @@ public class SingleByteMap {
         return Optional.empty();
     }
 
-    public ByteMapItem get(byte index) {
-        return byteList.get(index + 128);
+    public @Nullable ByteMapItem get(int index) {
+        int listIndex = index + 128;
+        if(listIndex < 0 || listIndex >= byteList.size()) return null;
+
+        return byteList.get(listIndex);
     }
 }

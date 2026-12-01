@@ -2,6 +2,7 @@ package pw.rxj.iron_quarry.screen;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -200,8 +201,11 @@ public class QuarryBlockScreenHandler extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        SingleByteMap.ByteMapItem item = Buttons.get((byte) id);
-        if(item == null) return false;
+        SingleByteMap.ByteMapItem item = Buttons.get(id);
+        if(item == null) {
+            Util.logAndPauseIfInIde(player.getPlainTextName() + " pressed invalid button id: " + id);
+            return false;
+        }
 
         int type = item.id();
         if(type == 0) {
