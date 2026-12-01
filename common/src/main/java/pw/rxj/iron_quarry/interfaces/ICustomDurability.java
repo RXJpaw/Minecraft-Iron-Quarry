@@ -59,7 +59,7 @@ public interface ICustomDurability {
         double y = breakPos.y();
         double z = breakPos.z();
 
-        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, x, y, z, 1.0F, 1.0F, breakWorld.getSeed());
+        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, x, y, z, 1.0F, 1.0F, breakWorld.getRandom().nextLong());
         breakWorld.getServer().getPlayerList().broadcast(null, x, y, z, 64.0, breakWorld.dimension(), soundPacket);
 
         stack.setCount(0);
