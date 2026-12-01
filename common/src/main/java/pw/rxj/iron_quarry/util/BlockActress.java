@@ -112,8 +112,8 @@ public class BlockActress {
     public boolean hasKeptBlockEntity() {
         return this.blockEntity != null && !isMinedDespiteBlockEntity(this.blockState);
     }
-    public boolean isModifiableWithoutBreakCheck() {
-        return this.hasKeptBlockEntity() && this.blockState.is(ZBlockTags.MODIFIABLE_WITHOUT_BREAK_CHECK);
+    public boolean isLootableWithoutBreakCheck() {
+        return this.hasKeptBlockEntity() && this.blockState.is(ZBlockTags.LOOTABLE_WITHOUT_BREAK_CHECK);
     }
 
     public List<ItemStack> getDroppedStacks(BlockState originBlockState, BlockPos originBlockPos, ItemStack miningTool) {
