@@ -9,7 +9,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 public interface IPlatformNetwork {
-    <T extends CustomPacketPayload> void registerPayload(CustomPacketPayload.Type<T> packetId, StreamCodec<? super RegistryFriendlyByteBuf, T> packetCodec);
+    <T extends CustomPacketPayload> void registerClientboundPayload(CustomPacketPayload.Type<T> packetId, StreamCodec<? super RegistryFriendlyByteBuf, T> packetCodec);
+    <T extends CustomPacketPayload> void registerServerboundPayload(CustomPacketPayload.Type<T> packetId, StreamCodec<? super RegistryFriendlyByteBuf, T> packetCodec);
     <T extends CustomPacketPayload> void registerServerReceiver(CustomPacketPayload.Type<T> packetId, ServerReceiver<T> receiver);
     <T extends CustomPacketPayload> void registerClientReceiver(CustomPacketPayload.Type<T> packetId, ClientReceiver<T> receiver);
 

@@ -10,7 +10,7 @@ import pw.rxj.iron_quarry.screen.QuarryBlockScreenHandler;
 
 public class PacketQuarryMenuEnergy extends IntLongPacket {
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketQuarryMenuEnergy> PACKET_CODEC = StreamCodec.ofMember(PacketQuarryMenuEnergy::write, PacketQuarryMenuEnergy::new);
-    public static final CustomPacketPayload.Type<PacketQuarryMenuEnergy> PACKET_ID = register("quarry_menu_energy", PACKET_CODEC);
+    public static final CustomPacketPayload.Type<PacketQuarryMenuEnergy> PACKET_ID = registerClientbound("quarry_menu_energy", PACKET_CODEC);
 
     private PacketQuarryMenuEnergy(int containerId, long energy) {
         super(containerId, energy);

@@ -18,7 +18,7 @@ import pw.rxj.iron_quarry.util.ZUtil;
 
 public class PacketBlueprintExpand extends DirectionByteHashPacket {
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketBlueprintExpand> PACKET_CODEC = StreamCodec.ofMember(PacketBlueprintExpand::write, PacketBlueprintExpand::new);
-    public static final CustomPacketPayload.Type<PacketBlueprintExpand> PACKET_ID = register("packet_blueprint_expand", PACKET_CODEC);
+    public static final CustomPacketPayload.Type<PacketBlueprintExpand> PACKET_ID = registerServerbound("packet_blueprint_expand", PACKET_CODEC);
 
     public static Pair<Integer, Integer> ALLOWED_DISTANCE = new Pair<>(-16, 16);
 

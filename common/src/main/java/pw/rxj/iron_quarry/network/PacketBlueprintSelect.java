@@ -18,7 +18,7 @@ import pw.rxj.iron_quarry.util.ZUtil;
 
 public class PacketBlueprintSelect extends ByteBlockPosHashPacket {
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketBlueprintSelect> PACKET_CODEC = StreamCodec.ofMember(PacketBlueprintSelect::write, PacketBlueprintSelect::new);
-    public static final CustomPacketPayload.Type<PacketBlueprintSelect> PACKET_ID = register("packet_blueprint_select", PACKET_CODEC);
+    public static final CustomPacketPayload.Type<PacketBlueprintSelect> PACKET_ID = registerServerbound("packet_blueprint_select", PACKET_CODEC);
 
     public static final double MAX_DISTANCE = 256.0;
     private static final double MAX_DISTANCE_TOLERANCE = 16.0;

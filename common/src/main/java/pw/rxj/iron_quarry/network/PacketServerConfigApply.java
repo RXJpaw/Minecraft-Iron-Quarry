@@ -15,7 +15,7 @@ import pw.rxj.iron_quarry.resource.config.ConfigHandler;
 
 public class PacketServerConfigApply extends ByteArrayPacket {
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketServerConfigApply> PACKET_CODEC = StreamCodec.ofMember(PacketServerConfigApply::write, PacketServerConfigApply::new);
-    public static final CustomPacketPayload.Type<PacketServerConfigApply> PACKET_ID = register("server_config_apply", PACKET_CODEC);
+    public static final CustomPacketPayload.Type<PacketServerConfigApply> PACKET_ID = registerClientbound("server_config_apply", PACKET_CODEC);
 
     private PacketServerConfigApply(byte[] bytes) {
         super(bytes);

@@ -24,12 +24,22 @@ public abstract class ComplexPayloadHandler<T extends ComplexPayloadHandler<?>> 
     }
     protected void receiveFromClient(T payload, MinecraftServer server, ServerPlayer player) { }
 
-    protected static <E extends CustomPacketPayload> CustomPacketPayload.Type<E> register(String path, StreamCodec<? super RegistryFriendlyByteBuf, E> packetCodec) {
-        CustomPacketPayload.Type<E> packetId = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(Main.MOD_ID, path));
+    protected static <E extends CustomPacketPayload> CustomPacketPayload.Type<E> registerClientbound(String path, StreamCodec<? super RegistryFriendlyByteBuf, E> packetCodec) {
+        CustomPacketPayload.Type<E> packetId = typeOf(path);
 
-        Platform.NETWORK.registerPayload(packetId, packetCodec);
+        Platform.NETWORK.registerClientboundPayload(packetId, packetCodec);
 
         return packetId;
+    }
+    protected static <E extends CustomPacketPayload> CustomPacketPayload.Type<E> registerServerbound(String path, StreamCodec<? super RegistryFriendlyByteBuf, E> packetCodec) {
+        CustomPacketPayload.Type<E> packetId = typeOf(path);
+
+        Platform.NETWORK.registerServerboundPayload(packetId, packetCodec);
+
+        return packetId;
+    }
+    private static <E extends CustomPacketPayload> CustomPacketPayload.Type<E> typeOf(String path) {
+        return new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(Main.MOD_ID, path));
     }
 
     @Override

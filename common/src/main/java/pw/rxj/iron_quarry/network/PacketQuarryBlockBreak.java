@@ -27,7 +27,7 @@ import java.util.List;
 
 public class PacketQuarryBlockBreak extends BlockPosStateListPacket {
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketQuarryBlockBreak> PACKET_CODEC = StreamCodec.ofMember(PacketQuarryBlockBreak::write, PacketQuarryBlockBreak::new);
-    public static final CustomPacketPayload.Type<PacketQuarryBlockBreak> PACKET_ID = register("quarry_block_break", PACKET_CODEC);
+    public static final CustomPacketPayload.Type<PacketQuarryBlockBreak> PACKET_ID = registerClientbound("quarry_block_break", PACKET_CODEC);
 
     private static final QuarryEffectsConfig.Handler QUARRY_EFFECTS_CONFIG = Main.CONFIG.getQuarryEffectsConfig();
     private static final int MAX_SOUNDS_PER_PACKET = 3;

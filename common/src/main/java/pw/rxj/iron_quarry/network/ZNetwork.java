@@ -15,23 +15,25 @@ import java.util.function.Function;
 
 @SuppressWarnings({"rawtypes"})
 public class ZNetwork {
-    private static final List<CustomPacketPayload.Type<? extends ComplexPayloadHandler>> packetList = List.of(
+    private static final List<CustomPacketPayload.Type<? extends ComplexPayloadHandler>> clientboundPackets = List.of(
             PacketServerConfigApply.PACKET_ID,
             PacketQuarryBlockBreak.PACKET_ID,
-            PacketQuarryMenuEnergy.PACKET_ID,
+            PacketQuarryMenuEnergy.PACKET_ID
+    );
+    private static final List<CustomPacketPayload.Type<? extends ComplexPayloadHandler>> serverboundPackets = List.of(
             PacketBlueprintExpand.PACKET_ID,
             PacketBlueprintSelect.PACKET_ID
     );
 
     public static void registerClient() {
-        packetList.forEach(packetId -> {
+        clientboundPackets.forEach(packetId -> {
             Platform.NETWORK.registerClientReceiver(packetId, (customPayload, client, player) -> {
                 customPayload.scheduleToClient(client, player);
             });
         });
     }
     public static void registerServer() {
-        packetList.forEach(packetId -> {
+        serverboundPackets.forEach(packetId -> {
             Platform.NETWORK.registerServerReceiver(packetId, (customPayload, server, player) -> {
                 customPayload.scheduleToServer(server, player);
             });

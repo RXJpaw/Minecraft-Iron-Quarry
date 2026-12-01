@@ -10,8 +10,12 @@ import net.minecraft.server.level.ServerPlayer;
 
 public class FabricPlatformNetwork implements IPlatformNetwork {
     @Override
-    public <T extends CustomPacketPayload> void registerPayload(CustomPacketPayload.Type<T> packetId, StreamCodec<? super RegistryFriendlyByteBuf, T> packetCodec) {
+    public <T extends CustomPacketPayload> void registerClientboundPayload(CustomPacketPayload.Type<T> packetId, StreamCodec<? super RegistryFriendlyByteBuf, T> packetCodec) {
         PayloadTypeRegistry.clientboundPlay().register(packetId, packetCodec);
+    }
+
+    @Override
+    public <T extends CustomPacketPayload> void registerServerboundPayload(CustomPacketPayload.Type<T> packetId, StreamCodec<? super RegistryFriendlyByteBuf, T> packetCodec) {
         PayloadTypeRegistry.serverboundPlay().register(packetId, packetCodec);
     }
 
