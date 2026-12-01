@@ -235,13 +235,14 @@ public class QuarryMiner {
         return !this.MiningQueue.isEmpty();
     }
     private boolean canDrill(BlockActress blockActress, MachineUpgradesUtil upgradesUtil) {
-        return this.canDrill(() -> blockActress.blockEntity, blockActress.blockState, upgradesUtil);
+        return this.canDrill(blockActress.serverWorld, blockActress.blockPos, () -> blockActress.blockEntity, blockActress.blockState, upgradesUtil);
     }
     private boolean canDrill(LevelChunk worldChunk, BlockState blockState, BlockPos blockPos, MachineUpgradesUtil upgradesUtil) {
-        return this.canDrill(() -> ZUtil.getBlockEntity(worldChunk, blockState, blockPos), blockState, upgradesUtil);
+        return this.canDrill(worldChunk.getLevel(), blockPos, () -> ZUtil.getBlockEntity(worldChunk, blockState, blockPos), blockState, upgradesUtil);
     }
 
-    private boolean canDrill(Supplier<BlockEntity> blockEntitySupplier, BlockState blockState, MachineUpgradesUtil upgradesUtil) {
+    private boolean canDrill(Level world, BlockPos blockPos, Supplier<BlockEntity> blockEntitySupplier, BlockState blockState, MachineUpgradesUtil upgradesUtil) {
+        if(!world.getWorldBorder().isWithinBounds(blockPos)) return false;
         if(blockState.isAir() || blockState.is(ZBlockTags.IGNORED_BY_QUARRY)) return false;
 
         Block block = blockState.getBlock();
