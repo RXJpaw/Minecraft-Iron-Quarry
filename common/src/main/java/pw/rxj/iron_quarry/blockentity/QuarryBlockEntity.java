@@ -50,21 +50,8 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
         super(ZBlockEntities.QUARRY_BLOCK_ENTITY, pos, state);
     }
 
-    private Block getBlock() {
-        if(this.level == null) return null;
-
-        return this.level.getBlockState(this.worldPosition).getBlock();
-    }
-
-    public QuarryBlock getQuarryBlock(){
-        Block block = this.getBlock();
-        if(block == null) return null;
-
-        if(block instanceof QuarryBlock quarryBlock) {
-            return quarryBlock;
-        } else {
-            return null;
-        }
+    public @Nullable QuarryBlock getQuarryBlock(){
+        return this.getBlockState().getBlock() instanceof QuarryBlock quarryBlock ? quarryBlock : null;
     }
 
     public boolean canPlayerUse(Player player) {
