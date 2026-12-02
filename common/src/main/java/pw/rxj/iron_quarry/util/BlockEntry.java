@@ -13,9 +13,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.ItemLike;
@@ -70,6 +72,15 @@ public class BlockEntry<T extends Block> implements ItemLike {
                 }
 
                 return super.canFitInsideContainerItems();
+            }
+
+            @Override
+            public void onDestroyed(ItemEntity itemEntity) {
+                super.onDestroyed(itemEntity);
+
+                if(this.getBlock() instanceof IBlockWithContainerItem blockWithContainerItem) {
+                    ItemUtils.onContainerDestroyed(itemEntity, blockWithContainerItem.removeItemContents(itemEntity.getItem()).stream());
+                }
             }
         };
     }

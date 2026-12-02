@@ -54,9 +54,12 @@ import pw.rxj.iron_quarry.resource.config.server.QuarryStatsConfig;
 import pw.rxj.iron_quarry.types.Face;
 import pw.rxj.iron_quarry.util.*;
 
+import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, ITooltipDataProvider, IHandledBlockUse, IBlockTooltipAppender, IBlockWithContainerItem {
     private final String textureReference;
@@ -115,6 +118,15 @@ public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, IT
     }
     public @NotNull ItemStack getBlueprintStack(ItemStack stack) {
         return stack.getOrDefault(QuarryInventory.Blueprint.COMPONENT, ItemContainerContents.EMPTY).copyOne();
+    }
+
+    @Override
+    public List<ItemStack> removeItemContents(ItemStack stack) {
+        return Stream.of(QuarryInventory.Output.COMPONENT, QuarryInventory.BatteryInput.COMPONENT, QuarryInventory.Blueprint.COMPONENT, QuarryInventory.Drill.COMPONENT, QuarryInventory.MachineUpgrades.COMPONENT, QuarryInventory.Expansions.COMPONENT)
+                .map(stack::remove)
+                .filter(Objects::nonNull)
+                .flatMap(ItemContainerContents::nonEmptyItemCopyStream)
+                .toList();
     }
 
     @Override

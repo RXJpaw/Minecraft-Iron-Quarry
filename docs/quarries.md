@@ -25,7 +25,7 @@ Each tier is crafted from the one before it (see [Crafting Recipes](crafting.md#
 A quarry also keeps its contents when you pick it up, so you can move a running setup somewhere else. Break it with any pickaxe, or sneak and right-click it with a wrench from another mod. Like a shulker box, a quarry doesn't fit into items that hold other items, such as shulker boxes, bundles or backpacks.
 
 > [!CAUTION]
-> A quarry broken without a pickaxe, for example by hand, is destroyed. Everything inside falls to the ground, only the stored energy is lost.
+> A quarry broken without a pickaxe, for example by hand, is destroyed. Everything inside falls to the ground, only the stored energy is lost. The same happens when a dropped quarry burns in lava or is blown up, like a shulker box.
 
 ## The quarry screen
 
