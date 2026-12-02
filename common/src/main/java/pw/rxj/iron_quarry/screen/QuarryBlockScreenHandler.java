@@ -110,7 +110,16 @@ public class QuarryBlockScreenHandler extends AbstractContainerMenu {
         }
 
         //Blueprint Inventory
-        this.addSlot(new ManagedSlot(blueprintInventory, 0, 80, 27));
+        this.addSlot(new ManagedSlot(blueprintInventory, 0, 80, 27) {
+            @Override
+            public void setByPlayer(ItemStack newStack, ItemStack oldStack) {
+                boolean isOtherBlueprint = !newStack.isEmpty() && !ItemStack.matches(newStack, oldStack);
+
+                super.setByPlayer(newStack, oldStack);
+
+                if(isOtherBlueprint) QuarryBlockScreenHandler.this.takeOwnership();
+            }
+        });
 
         //Drill Inventory
         this.addSlot(new ManagedSlot(drillInventory, 0, 80, 48));
@@ -231,6 +240,13 @@ public class QuarryBlockScreenHandler extends AbstractContainerMenu {
         }
 
         return true;
+    }
+
+    private void takeOwnership() {
+        if(!(this.player instanceof ServerPlayer serverPlayer)) return;
+
+        QuarryBlockEntity quarryBlockEntity = this.getQuarryBlockEntity();
+        if(quarryBlockEntity != null) quarryBlockEntity.setOwner(serverPlayer.getUUID(), serverPlayer.getGameProfile().name());
     }
 
     //Shift + Player Inv Slot

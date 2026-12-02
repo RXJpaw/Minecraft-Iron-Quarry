@@ -1,5 +1,6 @@
 package pw.rxj.iron_quarry.util;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -165,6 +166,7 @@ public class MachineWarningsUtil {
         }
         if(hasWarning(this.flag, WARNING_OWNER_MISSING)) {
             textConsumer.accept(ReadableString.translatable("item.iron_quarry.warning.quarry_owner_missing"));
+            if(Minecraft.getInstance().hasShiftDown()) textConsumer.accept(ReadableString.translatable("item.iron_quarry.warning.quarry_owner_missing.hint"));
         }
         if(hasWarning(this.flag, WARNING_MINING_DENIED) && this.blocked != null) {
             this.blocked.appendTooltip(textConsumer);

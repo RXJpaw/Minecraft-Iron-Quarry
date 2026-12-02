@@ -49,7 +49,7 @@ Mined items go into the quarry's output inventory, which has 18 slots. Take them
 ## Things to keep in mind
 
 - The quarry only works while its own chunk is loaded. It loads the chunks it mines by itself, but if you walk far away from the quarry, it pauses. A chunk loader from another mod can keep it running.
-- The player who places a quarry owns it, and the quarry may only break blocks that its owner may break. In someone else's land claim or in the spawn protection it stops. See [Ownership and land claims](quarries.md#ownership-and-land-claims).
+- The player who places a quarry owns it, until someone puts a different Blueprint into it. The quarry may only break blocks that its owner may break. In someone else's land claim or in the spawn protection it stops. See [Ownership and land claims](quarries.md#ownership-and-land-claims).
 - By default, the Copper Drill gets the same drops as a stone pickaxe. Diamond, gold, emerald and redstone ore are mined but drop nothing. Switch to an Iron Drill before mining where those ores are. See [Drills](drills.md#mining-level).
 - If the quarry stops, hover over the info icon (the "!" next to its name) in the quarry screen. [Warnings and Troubleshooting](warnings.md) explains each warning.
 

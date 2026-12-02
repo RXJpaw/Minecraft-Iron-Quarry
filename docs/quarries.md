@@ -96,11 +96,11 @@ While the quarry waits for energy, for space in its output or for a protected bl
 
 ## Ownership and land claims
 
-The player who places a quarry becomes its owner. The info icon shows the owner's name. The quarry breaks blocks as if its owner did it, so claim and protection mods check the owner's rights.
+The player who places a quarry becomes its owner. Whoever later puts a different Blueprint into the Blueprint slot becomes the new owner. Taking the Blueprint out doesn't change the owner. The info icon shows the owner's name. The quarry breaks blocks as if its owner did it, so claim and protection mods check the owner's rights. This way, nobody can use someone else's quarry to mine where they may not break blocks themselves.
 
 If the owner may not break a block, for example in someone else's claim or in the spawn protection, the quarry stops with the warning `⚠ Not allowed to mine at X, Y, Z` and tries again every 5 seconds. [Warnings and Troubleshooting](warnings.md#red-warnings) explains how to get past such a block.
 
-A quarry without an owner doesn't mine. This can happen when a machine from another mod places it. The quarry then shows `⚠ Quarry has no owner; place it again`.
+A quarry without an owner doesn't mine. This can happen when a machine from another mod places it. The quarry then shows `⚠ Quarry has no owner`. Place it again by hand or insert a Blueprint to become its owner.
 
 ## Common questions
 

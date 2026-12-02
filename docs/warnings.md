@@ -18,7 +18,7 @@ Red warnings mean the quarry has stopped. Yellow warnings mean it still runs, bu
 | `⚠ Can't mine in other dimensions` | The Blueprint is from another dimension. | Add an [Interdimensional Expansion Card](expansion-cards.md#interdimensional-expansion-card), or use a Blueprint from the quarry's own dimension. |
 | `⚠ Mining is disabled in the blueprint's dimension` | The server doesn't allow quarries to mine in that dimension. | Use a Blueprint from another dimension. Server owners: see [Dimensions](configuration.md#dimensions). |
 | `⚠ Not allowed to mine at X, Y, Z` | The owner may not break the block at that position, usually because of a land claim or the spawn protection. Hold Shift to see the block. | Get permission in that claim, change the Blueprint area, or skip the chunk with Next Chunk. See [Ownership and land claims](quarries.md#ownership-and-land-claims). |
-| `⚠ Quarry has no owner; place it again` | The quarry doesn't know who placed it, so it can't check any rights. | Pick the quarry up with a pickaxe or wrench and place it again by hand. Its contents stay inside. |
+| `⚠ Quarry has no owner` | The quarry doesn't know its owner, so it can't check any rights. | Pick the quarry up with a pickaxe or wrench and place it again by hand. Its contents stay inside. Putting a Blueprint into the Blueprint slot, or taking it out and putting it back in, also makes you the owner. |
 | `⚠ Quarry unloaded or destroyed` | Monitor only: the quarry's chunk isn't loaded, or the quarry is gone. | Go near the quarry, or keep its chunk loaded with another mod. |
 
 ## Yellow warnings
