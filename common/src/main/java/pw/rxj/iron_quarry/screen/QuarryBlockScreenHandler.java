@@ -243,10 +243,10 @@ public class QuarryBlockScreenHandler extends AbstractContainerMenu {
     }
 
     private void takeOwnership() {
-        if(!(this.player instanceof ServerPlayer serverPlayer)) return;
+        if(!(this.player instanceof ServerPlayer)) return;
 
         QuarryBlockEntity quarryBlockEntity = this.getQuarryBlockEntity();
-        if(quarryBlockEntity != null) quarryBlockEntity.setOwner(serverPlayer.getUUID(), serverPlayer.getGameProfile().name());
+        if(quarryBlockEntity != null) quarryBlockEntity.setOwner(this.player);
     }
 
     //Shift + Player Inv Slot

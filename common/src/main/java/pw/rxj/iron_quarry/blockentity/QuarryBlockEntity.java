@@ -43,7 +43,6 @@ import pw.rxj.iron_quarry.types.IoState;
 import pw.rxj.iron_quarry.util.*;
 
 import java.util.Objects;
-import java.util.UUID;
 
 public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
     public QuarryBlockEntity(BlockPos pos, BlockState state) {
@@ -171,8 +170,11 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
     //Ownership
     private @Nullable QuarryOwnerComponent owner;
 
-    public void setOwner(UUID uuid, String name) {
-        this.owner = QuarryOwnerComponent.of(uuid, name);
+    public void setOwner(Player player) {
+        this.setOwner(QuarryOwnerComponent.from(player));
+    }
+    private void setOwner(QuarryOwnerComponent owner) {
+        this.owner = owner;
 
         this.setChanged();
         this.updateListeners();
@@ -190,7 +192,7 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
 
         NameAndId nameAndId = serverWorld.getServer().services().nameToIdCache().get(this.owner.getUuid()).orElse(null);
         if(nameAndId != null && !nameAndId.name().equals(this.owner.getName())) {
-            this.setOwner(this.owner.getUuid(), nameAndId.name());
+            this.setOwner(QuarryOwnerComponent.of(this.owner.getUuid(), nameAndId.name()));
         }
     }
 

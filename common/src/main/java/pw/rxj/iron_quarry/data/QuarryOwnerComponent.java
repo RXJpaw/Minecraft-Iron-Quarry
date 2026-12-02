@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.entity.player.Player;
 
 import java.util.Objects;
 import java.util.UUID;
@@ -19,6 +20,9 @@ public class QuarryOwnerComponent {
     }
     public static QuarryOwnerComponent of(UUID uuid, String name) {
         return new QuarryOwnerComponent(uuid, name);
+    }
+    public static QuarryOwnerComponent from(Player player) {
+        return new QuarryOwnerComponent(player.getUUID(), player.getGameProfile().name());
     }
 
     @Override

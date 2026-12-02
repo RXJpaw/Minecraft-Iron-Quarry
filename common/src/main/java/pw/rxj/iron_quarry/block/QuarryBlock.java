@@ -246,7 +246,7 @@ public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, IT
         if(world.isClientSide()) return;
 
         if(placer instanceof Player player && world.getBlockEntity(pos) instanceof QuarryBlockEntity quarryBlockEntity) {
-            quarryBlockEntity.setOwner(player.getUUID(), player.getGameProfile().name());
+            quarryBlockEntity.setOwner(player);
         }
     }
 
