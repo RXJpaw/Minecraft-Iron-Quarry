@@ -19,6 +19,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import org.jetbrains.annotations.NotNull;
 import pw.rxj.iron_quarry.augment.ZAugments;
 import pw.rxj.iron_quarry.data.AugmentCapacityUpgradesComponent;
@@ -26,6 +28,8 @@ import pw.rxj.iron_quarry.data.ZComponents;
 import pw.rxj.iron_quarry.gui.CustomTooltipData;
 import pw.rxj.iron_quarry.gui.TooltipInventoryData;
 import pw.rxj.iron_quarry.interfaces.*;
+import pw.rxj.iron_quarry.recipe.SmithingAugmentCapacityRecipe;
+import pw.rxj.iron_quarry.recipe.SmithingAugmentRecipe;
 import pw.rxj.iron_quarry.records.AugmentStack;
 import pw.rxj.iron_quarry.types.AugmentType;
 import pw.rxj.iron_quarry.types.DynamicText;
@@ -231,14 +235,22 @@ public class AugmentItem extends Item implements IHandledSmithing, IHandledItemE
         ItemStack base = inputInv.getItem(1).copy();
         if(AugmentItem.isNotOf(base)) return false;
 
+        if(player.level().isClientSide()) return true;
+
+        RecipeHolder<?> recipeUsed = outputInv.getRecipeUsed();
+        if(recipeUsed == null) return false;
+
+        Recipe<?> recipe = recipeUsed.value();
+        boolean isCapacityUpgrade = recipe instanceof SmithingAugmentCapacityRecipe;
+        if(!isCapacityUpgrade && !(recipe instanceof SmithingAugmentRecipe)) return false;
+
         ItemStack addition = inputInv.getItem(2).copy();
-        AugmentStack augmentStack = AugmentStack.from(addition);
 
         ItemStack outputStack = outputInv.getItem(0);
         outputStack.onCraftedBy(player, outputStack.getCount());
         outputInv.awardUsedRecipes(player, List.of(template, base, addition));
 
-        if(augmentStack == null) {
+        if(isCapacityUpgrade) {
             templateItem.use(template, this.getCapacityUpgradeCost());
             templateItem.breakIfUsedUp(template, player.position(), player.level());
             inputInv.setItem(0, template);

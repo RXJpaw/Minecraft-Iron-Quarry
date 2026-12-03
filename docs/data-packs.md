@@ -34,6 +34,7 @@ Things to know about the capacity slots:
 
 - A slot tag can hold several items. Any one of them fills the slot.
 - An item that is in several slot tags fills the first free one.
+- An item that is also in a speed or fortune tag only works as a capacity upgrade. It never fills an augment.
 - A slot whose tag is empty can never be filled. Augments then can't reach their full strength.
 - A filled slot stays filled when its item is later removed from the tag. Existing augments don't lose capacity.
 
