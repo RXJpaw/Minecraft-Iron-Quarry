@@ -44,7 +44,7 @@ As soon as there is enough energy, the quarry starts mining.
 
 ## 7. Collect the items
 
-Mined items go into the quarry's output inventory, which has 18 slots. Take them out by hand, or let the quarry push them into a chest or pipe as described in [Side settings](quarries.md#side-settings-io). When the output is full, the quarry stops and waits.
+Mined items go into the quarry's output inventory, which has 18 slots. Take them out by hand, or let the quarry push them into a chest or pipe as described in [Side settings](quarries.md#side-settings-io). When there isn't enough room in the output, the quarry stops and waits.
 
 ## Things to keep in mind
 

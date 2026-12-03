@@ -14,7 +14,7 @@ Red warnings mean the quarry has stopped. Yellow warnings mean it still runs, bu
 | `⚠ Blueprint not sealed` | The Blueprint in the quarry isn't sealed. | Take it out and [seal it](blueprints.md#sealing). |
 | `⚠ Drill slot empty` | There is no drill in the quarry, or it just broke. | Put a [drill](drills.md) into the Drill slot. |
 | `⚠ Energy fully depleted` | There isn't enough energy for a single block. | Connect an energy source or insert a charged battery. See [Energy](quarries.md#energy). |
-| `⚠ Output inventory full` | The next drop doesn't fit into the output inventory. | Empty the output, or let the quarry push items out of an orange side (see [Side settings](quarries.md#side-settings-io)). |
+| `⚠ Not enough room in output inventory` | The next drop doesn't fit into the output inventory, even if some slots are still free. | Empty the output, or let the quarry push items out of an orange side (see [Side settings](quarries.md#side-settings-io)). |
 | `⚠ Can't mine in other dimensions` | The Blueprint is from another dimension. | Add an [Interdimensional Expansion Card](expansion-cards.md#interdimensional-expansion-card), or use a Blueprint from the quarry's own dimension. |
 | `⚠ Mining is disabled in the blueprint's dimension` | The server doesn't allow quarries to mine in that dimension. | Use a Blueprint from another dimension. Server owners: see [Dimensions](configuration.md#dimensions). |
 | `⚠ Not allowed to mine at X, Y, Z` | The owner may not break the block at that position, usually because of a land claim or the spawn protection. Hold Shift to see the block. | Get permission in that claim, change the Blueprint area, or skip the chunk with Next Chunk. See [Ownership and land claims](quarries.md#ownership-and-land-claims). |

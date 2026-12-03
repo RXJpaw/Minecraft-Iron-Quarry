@@ -32,7 +32,7 @@ public class MachineWarningsUtil {
     public static final int WARNING_INTERDIMENSIONAL_EXPANSION_MISSING = 7;
     public static final int WARNING_DRILL_EMPTY = 8;
     public static final int WARNING_ENERGY_DEPLETED = 9;
-    public static final int WARNING_INV_FULL = 10;
+    public static final int WARNING_INV_NO_ROOM = 10;
     public static final int WARNING_ENERGY_30 = 11;
     public static final int WARNING_INV_70 = 12;
 
@@ -46,7 +46,7 @@ public class MachineWarningsUtil {
             WARNING_INTERDIMENSIONAL_EXPANSION_MISSING,
             WARNING_DRILL_EMPTY,
             WARNING_ENERGY_DEPLETED,
-            WARNING_INV_FULL
+            WARNING_INV_NO_ROOM
     );
     public static final int CRITICAL_FLAG = toFlag(CRITICAL_FLAG_LIST);
 
@@ -93,7 +93,7 @@ public class MachineWarningsUtil {
         }
 
         if(outputFull) {
-            flag += 1 << WARNING_INV_FULL;
+            flag += 1 << WARNING_INV_NO_ROOM;
         } else if(occupiedSlots >= slots * INV_WARNING_PCT) {
             flag += 1 << WARNING_INV_70;
         }
@@ -189,8 +189,8 @@ public class MachineWarningsUtil {
         if(hasWarning(this.flag, WARNING_ENERGY_DEPLETED)) {
             textConsumer.accept(ReadableString.translatable("item.iron_quarry.warning.quarry_energy_depleted"));
         }
-        if(hasWarning(this.flag, WARNING_INV_FULL)) {
-            textConsumer.accept(ReadableString.translatable("item.iron_quarry.warning.quarry_inv_full"));
+        if(hasWarning(this.flag, WARNING_INV_NO_ROOM)) {
+            textConsumer.accept(ReadableString.translatable("item.iron_quarry.warning.quarry_inv_no_room"));
         }
         if(hasWarning(this.flag, WARNING_ENERGY_30)) {
             textConsumer.accept(ReadableString.translatable("item.iron_quarry.warning.quarry_energy_30"));
