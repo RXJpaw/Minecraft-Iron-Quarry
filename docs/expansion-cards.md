@@ -45,7 +45,7 @@ Pattern cards work immediately. When you insert or remove one, the quarry starts
 
 ## Warnings
 
-Three warnings have to do with expansion cards. `⚠ Can't mine in other dimensions` and `⚠ Mining is disabled in the blueprint's dimension` stop the quarry. `⚠ Expansion Cards in locked slots are ignored` doesn't. See [Warnings and Troubleshooting](warnings.md).
+Three warnings have to do with expansion cards. `⚠ Can't mine in other dimensions` and `⚠ Mining disabled in blueprint's dimension` stop the quarry. `⚠ Expansion Cards in locked slots are ignored` doesn't. See [Warnings and Troubleshooting](warnings.md).
 
 ---
 
