@@ -322,6 +322,7 @@ public class QuarryMiner {
                 if(OutputInventory.canInsertAll(droppedStacks)) {
                     droppedStacks.forEach(OutputInventory::addItem);
                 } else {
+                    quarryBlockEntity.markOutputFull();
                     return drillResults;
                 }
             }
@@ -388,8 +389,11 @@ public class QuarryMiner {
             ItemStack stack = lootableContainer.getItem(slot);
             if(!this.isLootable(stack)) continue;
 
+            int insertableItems = OutputInventory.getInsertableCount(stack);
+            if(insertableItems == 0) this.ref.markOutputFull();
+
             long affordableItems = energyConsumption > 0 ? EnergyContainer.getStored() / energyConsumption : Long.MAX_VALUE;
-            int items = (int) Math.min(Math.min(stack.getCount(), maxItems - lootedItems), Math.min(affordableItems, OutputInventory.getInsertableCount(stack)));
+            int items = (int) Math.min(Math.min(stack.getCount(), maxItems - lootedItems), Math.min(affordableItems, insertableItems));
             if(items <= 0) break;
 
             OutputInventory.addItem(lootableContainer.removeItem(slot, items));

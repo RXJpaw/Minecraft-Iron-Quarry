@@ -67,6 +67,14 @@ public class QuarryInventory {
         public static Output ofRef(@Nullable QuarryBlockEntity ref) {
             return new Output(ref);
         }
+
+        @Override
+        public void setChanged() {
+            super.setChanged();
+
+            QuarryBlockEntity quarryBlockEntity = this.ref();
+            if(quarryBlockEntity != null) quarryBlockEntity.onOutputChanged();
+        }
     }
     public static class BatteryInput extends ReferencedQuarryInventory {
         public static DataComponentType<ItemContainerContents> COMPONENT = registerComponent("quarry_inventory_battery_input");

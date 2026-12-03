@@ -6,6 +6,8 @@ import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -31,6 +33,7 @@ public class QuarryBlockScreenHandler extends AbstractContainerMenu {
     private final ComplexEnergyContainer EnergyContainer;
     private final ComplexInventory MachineUpgradesInventory;
     private final ComplexInventory ExpansionsInventory;
+    private final ContainerData MenuData;
 
     private final Player player;
     private final QuarryBlock quarryBlock;
@@ -44,13 +47,13 @@ public class QuarryBlockScreenHandler extends AbstractContainerMenu {
     //sync this empty inventory with the inventory on the server.
     public QuarryBlockScreenHandler(int syncId, Inventory playerInventory, QuarryBlockScreenData data) {
         this(syncId, playerInventory, QuarryInventory.Output.noRef(), QuarryInventory.BatteryInput.noRef(), QuarryInventory.MachineUpgrades.noRef(), QuarryInventory.Expansions.noRef(),
-                QuarryInventory.Blueprint.noRef(), QuarryInventory.Drill.noRef(), QuarryEnergyContainer.noRef(data.getQuarryBlock()), MachineConfiguration.empty(), data.getQuarryBlock(), data.getBlockPos());
+                QuarryInventory.Blueprint.noRef(), QuarryInventory.Drill.noRef(), QuarryEnergyContainer.noRef(data.getQuarryBlock()), MachineConfiguration.empty(), new SimpleContainerData(QuarryBlockEntity.MENU_DATA_COUNT), data.getQuarryBlock(), data.getBlockPos());
     }
 
     //This constructor gets called from the BlockEntity on the server without calling the other constructor first, the server knows the inventory of the container
     //and can therefore directly provide it as an argument. This inventory will then be synced to the client.
     public QuarryBlockScreenHandler(int syncId, Inventory playerInventory, ComplexInventory outputInventory, ComplexInventory batteryInputInventory, ComplexInventory machineUpgradesInventory, ComplexInventory expansionsInventory,
-                                                ComplexInventory blueprintInventory, ComplexInventory drillInventory, ComplexEnergyContainer energyContainer, MachineConfiguration configuration, QuarryBlock quarryBlock, BlockPos blockPos) {
+                                                ComplexInventory blueprintInventory, ComplexInventory drillInventory, ComplexEnergyContainer energyContainer, MachineConfiguration configuration, ContainerData menuData, QuarryBlock quarryBlock, BlockPos blockPos) {
         super(Main.QUARRY_BLOCK_SCREEN_HANDLER, syncId);
 
         this.player = playerInventory.player;
@@ -64,6 +67,7 @@ public class QuarryBlockScreenHandler extends AbstractContainerMenu {
         checkContainerSize(drillInventory, 1);
         checkContainerSize(batteryInputInventory, 1);
         checkContainerSize(outputInventory, 18);
+        checkContainerDataCount(menuData, QuarryBlockEntity.MENU_DATA_COUNT);
 
         this.MachineUpgradesInventory = machineUpgradesInventory;
         this.ExpansionsInventory = expansionsInventory;
@@ -74,6 +78,7 @@ public class QuarryBlockScreenHandler extends AbstractContainerMenu {
 
         this.EnergyContainer = energyContainer;
         this.Configuration = configuration;
+        this.MenuData = menuData;
 
         //Some inventories do custom logic when a player opens it
         machineUpgradesInventory.startOpen(playerInventory.player);
@@ -145,6 +150,9 @@ public class QuarryBlockScreenHandler extends AbstractContainerMenu {
         for (var slot = 0; slot < 9; ++slot) {
             this.addSlot(new ManagedSlot(playerInventory, slot, 8 + slot * SLOT_SIZE, 201));
         }
+
+        //Menu Data
+        this.addDataSlots(menuData);
     }
 
     @Override
@@ -168,6 +176,9 @@ public class QuarryBlockScreenHandler extends AbstractContainerMenu {
 
     public ComplexEnergyContainer getEnergyContainer() {
         return this.EnergyContainer;
+    }
+    public boolean isOutputFull() {
+        return this.MenuData.get(QuarryBlockEntity.MENU_DATA_OUTPUT_FULL) != 0;
     }
     public ComplexInventory getOutputInventory() {
         return this.OutputInventory;

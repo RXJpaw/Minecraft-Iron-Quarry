@@ -21,6 +21,7 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
@@ -165,6 +166,19 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
 
             Platform.ITEM_TRANSFER.pushToNeighbor(this.level, this.worldPosition, direction, inventory);
         }
+    }
+
+    //Output
+    private boolean outputFull = false;
+
+    public boolean isOutputFull() {
+        return this.outputFull;
+    }
+    public void onOutputChanged() {
+        this.outputFull = false;
+    }
+    void markOutputFull() {
+        this.outputFull = true;
     }
 
     //Ownership
@@ -399,13 +413,36 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
         level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_CLIENTS);
     }
 
+    //Menu Data
+    public static final int MENU_DATA_OUTPUT_FULL = 0;
+    public static final int MENU_DATA_COUNT = 1;
+
+    private final ContainerData MenuData = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch(index) {
+                case MENU_DATA_OUTPUT_FULL -> QuarryBlockEntity.this.outputFull ? 1 : 0;
+                default -> 0;
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {
+        }
+
+        @Override
+        public int getCount() {
+            return MENU_DATA_COUNT;
+        }
+    };
+
     //Menu
     @Nullable
     @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         this.refreshOwnerName();
 
-        return new QuarryBlockScreenHandler(syncId, playerInventory, OutputInventory, BatteryInputInventory, MachineUpgradesInventory, ExpansionsInventory, BlueprintInventory, DrillInventory, EnergyContainer, Configuration, this.getQuarryBlock(), this.worldPosition);
+        return new QuarryBlockScreenHandler(syncId, playerInventory, OutputInventory, BatteryInputInventory, MachineUpgradesInventory, ExpansionsInventory, BlueprintInventory, DrillInventory, EnergyContainer, Configuration, MenuData, this.getQuarryBlock(), this.worldPosition);
     }
     @Override
     public Component getDisplayName() {

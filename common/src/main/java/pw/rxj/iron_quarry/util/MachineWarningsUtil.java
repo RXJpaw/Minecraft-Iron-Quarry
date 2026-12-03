@@ -64,7 +64,7 @@ public class MachineWarningsUtil {
         this.upgradesUtil = upgradesUtil;
         this.expansionsUtil = expansionsUtil;
     }
-    private MachineWarningsUtil(QuarryBlock quarryBlock, long energyStored, ComplexInventory outputInventory, ItemStack blueprintStack, ItemStack drillStack,
+    private MachineWarningsUtil(QuarryBlock quarryBlock, long energyStored, ComplexInventory outputInventory, boolean outputFull, ItemStack blueprintStack, ItemStack drillStack,
                                 MachineUpgradesUtil upgradesUtil, MachineExpansionsUtil expansionsUtil, @Nullable QuarryOwnerComponent owner, @Nullable QuarryBlockedDataComponent blocked) {
         long energyRequired = quarryBlock.getMaxEnergyConsumption(upgradesUtil);
         int occupiedSlots = outputInventory.occupiedSlots();
@@ -92,7 +92,7 @@ public class MachineWarningsUtil {
             flag += 1 << WARNING_ENERGY_30;
         }
 
-        if(occupiedSlots >= slots) {
+        if(outputFull) {
             flag += 1 << WARNING_INV_FULL;
         } else if(occupiedSlots >= slots * INV_WARNING_PCT) {
             flag += 1 << WARNING_INV_70;
@@ -110,7 +110,7 @@ public class MachineWarningsUtil {
         QuarryBlock quarryBlock = blockEntity.getQuarryBlock();
         if(quarryBlock == null) return UNKNOWN;
 
-        return new MachineWarningsUtil(quarryBlock, screenHandler.getEnergyContainer().getStored(), screenHandler.getOutputInventory(), screenHandler.getBlueprintInventory().getItem(0), screenHandler.getDrillInventory().getItem(0),
+        return new MachineWarningsUtil(quarryBlock, screenHandler.getEnergyContainer().getStored(), screenHandler.getOutputInventory(), screenHandler.isOutputFull(), screenHandler.getBlueprintInventory().getItem(0), screenHandler.getDrillInventory().getItem(0),
                 MachineUpgradesUtil.from(screenHandler), MachineExpansionsUtil.from(screenHandler), blockEntity.getOwner(), blockEntity.getBlocked());
     }
     public static MachineWarningsUtil from(ItemStack quarryMonitorStack) {
@@ -121,7 +121,7 @@ public class MachineWarningsUtil {
         ItemStack quarryStack = quarryMonitorItem.getCachedQuarryStack(quarryMonitorStack);
         if(!(ZUtil.getBlockOrItem(quarryStack) instanceof QuarryBlock quarryBlock)) return UNKNOWN;
 
-        return new MachineWarningsUtil(quarryBlock, quarryBlock.getEnergyStored(quarryStack), quarryBlock.getOutputInventory(quarryStack), quarryBlock.getBlueprintStack(quarryStack), quarryBlock.getDrillStack(quarryStack),
+        return new MachineWarningsUtil(quarryBlock, quarryBlock.getEnergyStored(quarryStack), quarryBlock.getOutputInventory(quarryStack), quarryMonitorItem.isCachedOutputFull(quarryMonitorStack), quarryBlock.getBlueprintStack(quarryStack), quarryBlock.getDrillStack(quarryStack),
                 MachineUpgradesUtil.from(quarryStack), MachineExpansionsUtil.from(quarryMonitorStack), quarryMonitorItem.getCachedOwner(quarryMonitorStack), quarryMonitorItem.getCachedBlockedData(quarryMonitorStack));
     }
 

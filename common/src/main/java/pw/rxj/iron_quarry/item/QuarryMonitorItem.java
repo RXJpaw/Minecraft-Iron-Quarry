@@ -223,6 +223,7 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
         stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_OWNER);
         stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_BLOCKED_DATA);
         stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_MINING_POS);
+        stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_OUTPUT_FULL);
         stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_OUT_OF_RANGE);
 
         return stackWithoutCache;
@@ -350,6 +351,12 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
         } else {
             stack.remove(ZComponents.QUARRY_MONITOR_CACHED_MINING_POS);
         }
+
+        if(blockEntity.isOutputFull()) {
+            stack.set(ZComponents.QUARRY_MONITOR_CACHED_OUTPUT_FULL, true);
+        } else {
+            stack.remove(ZComponents.QUARRY_MONITOR_CACHED_OUTPUT_FULL);
+        }
     }
     private void clearCachedQuarry(ItemStack stack) {
         ItemStack quarryStack = this.getCachedQuarryStack(stack);
@@ -359,6 +366,7 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
         stack.remove(ZComponents.QUARRY_MONITOR_CACHED_OWNER);
         stack.remove(ZComponents.QUARRY_MONITOR_CACHED_BLOCKED_DATA);
         stack.remove(ZComponents.QUARRY_MONITOR_CACHED_MINING_POS);
+        stack.remove(ZComponents.QUARRY_MONITOR_CACHED_OUTPUT_FULL);
         stack.set(ZComponents.QUARRY_MONITOR_CACHED_TIMESTAMP, System.currentTimeMillis());
     }
 
@@ -377,6 +385,9 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
     }
     public @Nullable BlockPos getCachedMiningPos(ItemStack stack) {
         return stack.get(ZComponents.QUARRY_MONITOR_CACHED_MINING_POS);
+    }
+    public boolean isCachedOutputFull(ItemStack stack) {
+        return stack.getOrDefault(ZComponents.QUARRY_MONITOR_CACHED_OUTPUT_FULL, false);
     }
 
     //Cached Quarry

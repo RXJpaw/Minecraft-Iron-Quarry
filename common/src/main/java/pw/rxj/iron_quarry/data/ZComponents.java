@@ -68,6 +68,9 @@ public class ZComponents {
     public static DataComponentType<BlockPos> QUARRY_MONITOR_CACHED_MINING_POS = register("quarry_monitor_cached_mining_pos", (builder) -> builder
             .persistent(BlockPos.CODEC)
             .networkSynchronized(BlockPos.STREAM_CODEC));
+    public static DataComponentType<Boolean> QUARRY_MONITOR_CACHED_OUTPUT_FULL = register("quarry_monitor_cached_output_full", (builder) -> builder
+            .persistent(Codec.BOOL)
+            .networkSynchronized(ByteBufCodecs.BOOL));
     public static DataComponentType<Boolean> QUARRY_MONITOR_OUT_OF_RANGE = register("quarry_monitor_out_of_range", (builder) -> builder
             .persistent(Codec.BOOL)
             .networkSynchronized(ByteBufCodecs.BOOL));
