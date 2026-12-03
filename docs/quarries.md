@@ -79,7 +79,8 @@ It skips and leaves in place:
 
 - blocks that can't be broken in survival, like bedrock or blocks outside the world border,
 - blocks on its skip list, which by default contains every block the Wither can't break, such as reinforced deepslate (modpacks can add more, see [Data Packs and Tags](data-packs.md#blocks)),
-- most blocks that store data, like chests, furnaces, spawners and beehives. With the [Chest Looting Augment](augments.md#chest-looting-augment) it empties containers that hold items, but still leaves the block. Some blocks that store data are mined anyway, such as bells, beds, banners, signs, heads and sculk blocks (modpacks can change this, see [Data Packs and Tags](data-packs.md#blocks)).
+- most blocks that store data, like chests, furnaces, spawners and beehives. With the [Chest Looting Augment](augments.md#chest-looting-augment) it empties containers that hold items, but still leaves the block. Some blocks that store data are mined anyway, such as bells, beds, banners, signs, heads and sculk blocks (modpacks can change this, see [Data Packs and Tags](data-packs.md#blocks)),
+- blocks that would drop something the output can't take. The output only takes items that fit into a shulker box, so no shulker boxes, quarries or similar items from other mods, like many backpacks (modpacks should put such blocks on the skip list, see [Data Packs and Tags](data-packs.md#blocks)).
 
 A block that needs a better tool than the drill is still removed, but drops nothing (see [Mining level](drills.md#mining-level)).
 

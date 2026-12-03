@@ -43,6 +43,9 @@ public class ComplexInventory extends SimpleContainer {
     public boolean canPlaceItem(int slot, ItemStack stack) {
         return super.canPlaceItem(slot, stack);
     }
+    public boolean canPlaceAll(List<ItemStack> stacks) {
+        return stacks.stream().allMatch(stack -> this.canPlaceItem(0, stack));
+    }
 
     protected ComplexInventory copy() {
         return Copy.of(this);

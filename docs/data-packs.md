@@ -54,7 +54,7 @@ For example, to accept a Block of Diamond or a Block of Emerald for slot 1, `iro
 
 | Block tag | Default | Meaning |
 |---|---|---|
-| `iron_quarry:ignored_by_quarry` | `#minecraft:wither_immune` (bedrock, reinforced deepslate, end portal frames and more) | Quarries skip these blocks and leave them in place. |
+| `iron_quarry:ignored_by_quarry` | `#minecraft:wither_immune` (bedrock, reinforced deepslate, end portal frames and more) | Quarries skip these blocks and leave them in place. Also use it for blocks that drop items the quarry's output can't take (see [What the quarry mines](quarries.md#what-the-quarry-mines)). |
 | `iron_quarry:mined_despite_block_entity` | Bells, beds, banners, signs, heads, sculk sensors, sculk shriekers, sculk catalysts, creaking hearts, beacons, conduits, enchanting tables, ender chests, daylight detectors, comparators, copper golem statues | Quarries mine these blocks even though they store data. Other blocks that store data are skipped. |
 | `iron_quarry:lootable_without_break_check` | Lootr containers (only if Lootr is installed) | With a [Chest Looting Augment](augments.md#chest-looting-augment), quarries empty these blocks without the [usual check](quarries.md#ownership-and-land-claims) whether the owner may break them, so land claims don't protect them. The spawn protection still applies. Use it for blocks that may be emptied but not broken. Lootr containers, for example, can only be broken while sneaking. |
 

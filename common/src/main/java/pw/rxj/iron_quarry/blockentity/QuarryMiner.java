@@ -319,6 +319,11 @@ public class QuarryMiner {
             if(!isLiquidBlock && blockActress.isCorrectForDrops(toolComponent)) {
                 List<ItemStack> droppedStacks = blockActress.getDroppedStacks(quarryBlockState, quarryPos, mockPickaxe);
 
+                if(!OutputInventory.canPlaceAll(droppedStacks)) {
+                    this.MiningQueue.removeFirst();
+                    continue;
+                }
+
                 if(OutputInventory.canInsertAll(droppedStacks)) {
                     droppedStacks.forEach(OutputInventory::addItem);
                 } else {
