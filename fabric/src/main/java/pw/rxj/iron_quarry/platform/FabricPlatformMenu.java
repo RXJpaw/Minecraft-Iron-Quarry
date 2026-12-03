@@ -20,8 +20,8 @@ public class FabricPlatformMenu implements IPlatformMenu {
     }
 
     @Override
-    public <D> void openMenu(ServerPlayer player, MenuProvider provider, D data, StreamCodec<? super RegistryFriendlyByteBuf, D> codec) {
-        player.openMenu(new ExtendedMenuProvider<D>() {
+    public <D> MenuProvider createMenuProvider(MenuProvider provider, D data, StreamCodec<? super RegistryFriendlyByteBuf, D> codec) {
+        return new ExtendedMenuProvider<D>() {
             @Override
             public D getScreenOpeningData(ServerPlayer player) {
                 return data;
@@ -41,6 +41,6 @@ public class FabricPlatformMenu implements IPlatformMenu {
             public boolean shouldCloseCurrentScreen() {
                 return provider.shouldCloseCurrentScreen();
             }
-        });
+        };
     }
 }

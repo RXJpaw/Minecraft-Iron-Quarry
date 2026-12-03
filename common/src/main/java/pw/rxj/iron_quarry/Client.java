@@ -35,6 +35,8 @@ public class Client {
         ResourceReloadListener.include(IoState.getTextureId());
 
         ClientInteractionCallback.PRE_ATTACK.register((player, clickCount) -> {
+            if(player.isSpectator()) return false;
+
             ItemStack stack = player.getMainHandItem();
 
             if(ZUtil.getBlockOrItem(stack) instanceof IHandledMainHandAttack handledMainHandAttack) {

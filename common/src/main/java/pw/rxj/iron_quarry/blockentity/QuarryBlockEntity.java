@@ -187,7 +187,7 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
 
         return Platform.LOADER.getFakePlayer(serverWorld, new GameProfile(this.owner.getUuid(), this.owner.getName()));
     }
-    public void refreshOwnerName() {
+    private void refreshOwnerName() {
         if(this.owner == null || !(this.level instanceof ServerLevel serverWorld)) return;
 
         NameAndId nameAndId = serverWorld.getServer().services().nameToIdCache().get(this.owner.getUuid()).orElse(null);
@@ -403,13 +403,15 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
     @Nullable
     @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
+        this.refreshOwnerName();
+
         return new QuarryBlockScreenHandler(syncId, playerInventory, OutputInventory, BatteryInputInventory, MachineUpgradesInventory, ExpansionsInventory, BlueprintInventory, DrillInventory, EnergyContainer, Configuration, this.getQuarryBlock(), this.worldPosition);
     }
     @Override
     public Component getDisplayName() {
         return Component.translatable(this.getBlockState().getBlock().getDescriptionId());
     }
-    public QuarryBlockScreenData getScreenOpeningData(ServerPlayer player) {
+    public QuarryBlockScreenData getScreenOpeningData() {
         return QuarryBlockScreenData.of(this.getQuarryBlock(), worldPosition);
     }
 }

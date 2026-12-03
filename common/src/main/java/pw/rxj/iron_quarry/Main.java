@@ -88,6 +88,8 @@ public class Main {
 		GameLifecycleCallback.IMMINENT_FIRST_RELOAD.register(ZLootTables::register);
 
 		PlayerInteractionCallback.ATTACK_BLOCK.register((player, world, hand, pos, direction) -> {
+			if(player.isSpectator()) return InteractionResult.PASS;
+
 			if(ZUtil.getBlockOrItem(player.getItemInHand(hand)) instanceof IHandledAttackOnBlock item) {
 				return item.handleAttackOnBlock(player, world, hand, pos, direction);
 			} else {
@@ -96,6 +98,8 @@ public class Main {
 		});
 
 		PlayerInteractionCallback.USE_BLOCK.register((player, world, hand, hitResult) -> {
+			if(player.isSpectator()) return InteractionResult.PASS;
+
 			if(world.getBlockState(hitResult.getBlockPos()).getBlock() instanceof IHandledBlockUse block) {
 				InteractionResult result = block.handleBlockUse(player, world, hand, hitResult);
 				if(!result.equals(InteractionResult.PASS)) return result;

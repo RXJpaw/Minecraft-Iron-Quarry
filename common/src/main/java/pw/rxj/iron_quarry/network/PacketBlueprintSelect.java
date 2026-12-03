@@ -37,6 +37,8 @@ public class PacketBlueprintSelect extends ByteBlockPosHashPacket {
 
     @Override
     protected void receiveFromClient(ByteBlockPosHashPacket payload, MinecraftServer server, ServerPlayer player) {
+        if(player.isSpectator()) return;
+
         DualPosition position = DualPosition.ID_TO_VALUE.apply(payload.data);
 
         Inventory playerInventory = player.getInventory();

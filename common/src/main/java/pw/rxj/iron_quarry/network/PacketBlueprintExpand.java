@@ -46,6 +46,7 @@ public class PacketBlueprintExpand extends DirectionByteHashPacket {
     @Override
     protected void receiveFromClient(DirectionByteHashPacket payload, MinecraftServer server, ServerPlayer player) {
         if(!this.checkPacket(player, payload)) return;
+        if(player.isSpectator()) return;
 
         Inventory playerInventory = player.getInventory();
         ItemStack holdingStack = playerInventory.getSelectedItem();

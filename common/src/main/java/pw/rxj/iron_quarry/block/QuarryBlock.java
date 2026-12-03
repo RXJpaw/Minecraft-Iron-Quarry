@@ -10,9 +10,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -218,13 +218,7 @@ public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, IT
             } else if(stack.getItem() instanceof QuarryMonitorItem) {
                 return InteractionResult.PASS;
             } else if(!player.isSecondaryUseActive()) {
-                if (!world.isClientSide()) {
-                    quarryBlockEntity.refreshOwnerName();
-
-                    if (player instanceof ServerPlayer serverPlayer) {
-                        Platform.MENU.openMenu(serverPlayer, quarryBlockEntity, quarryBlockEntity.getScreenOpeningData(serverPlayer), QuarryBlockScreenData.PACKET_CODEC);
-                    }
-                }
+                if(!world.isClientSide()) player.openMenu(blockState.getMenuProvider(world, blockPos));
 
                 return InteractionResult.SUCCESS;
             }
@@ -380,6 +374,12 @@ public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, IT
         return new TexturePosition(u, v, 16, 16);
     }
 
+    @Override
+    protected @Nullable MenuProvider getMenuProvider(BlockState state, Level world, BlockPos pos) {
+        if(!(world.getBlockEntity(pos) instanceof QuarryBlockEntity quarryBlockEntity)) return null;
+
+        return Platform.MENU.createMenuProvider(quarryBlockEntity, quarryBlockEntity.getScreenOpeningData(), QuarryBlockScreenData.PACKET_CODEC);
+    }
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
