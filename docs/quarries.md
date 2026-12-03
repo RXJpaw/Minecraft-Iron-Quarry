@@ -103,6 +103,8 @@ If the owner may not break a block, for example in someone else's claim or in th
 
 A quarry without an owner doesn't mine. This can happen when a machine from another mod places it. The quarry then shows `⚠ Quarry has no owner`. Place it again by hand or insert a Blueprint to become its owner.
 
+Augments and expansion cards don't change the owner. So anyone who can open the quarry can insert a [Chest Looting Augment](augments.md#chest-looting-augment). The quarry then empties the containers in its Blueprint area with the owner's rights, even those this player may not open themselves.
+
 ## Common questions
 
 **Does the quarry need to be next to the area?** No, it can stand anywhere in the same dimension. Mining in other dimensions needs an [Interdimensional Expansion Card](expansion-cards.md#interdimensional-expansion-card).
