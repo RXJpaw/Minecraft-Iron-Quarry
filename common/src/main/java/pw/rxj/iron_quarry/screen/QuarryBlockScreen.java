@@ -165,10 +165,8 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
                     : ReadableString.translatable("screen.iron_quarry.quarry_block.title.info_display.no_owner"));
             upgradesUtil.appendStatsTooltip(block, tooltip::add);
 
-            if(warningsUtil.hasWarnings()) {
-                tooltip.add(ReadableString.space());
-                warningsUtil.appendTooltip(tooltip::add);
-            }
+            tooltip.add(ReadableString.space());
+            warningsUtil.appendTooltip(tooltip::add);
 
             return tooltip;
         });

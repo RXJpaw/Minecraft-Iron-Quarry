@@ -415,13 +415,15 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
 
     //Menu Data
     public static final int MENU_DATA_OUTPUT_FULL = 0;
-    public static final int MENU_DATA_COUNT = 1;
+    public static final int MENU_DATA_STATUS = 1;
+    public static final int MENU_DATA_COUNT = 2;
 
     private final ContainerData MenuData = new ContainerData() {
         @Override
         public int get(int index) {
             return switch(index) {
                 case MENU_DATA_OUTPUT_FULL -> QuarryBlockEntity.this.outputFull ? 1 : 0;
+                case MENU_DATA_STATUS -> QuarryBlockEntity.this.Miner.getStatus().getId();
                 default -> 0;
             };
         }

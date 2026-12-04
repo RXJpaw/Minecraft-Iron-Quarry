@@ -14,6 +14,7 @@ import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.item.DrillItem;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreenHandler;
+import pw.rxj.iron_quarry.types.QuarryStatus;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -50,21 +51,23 @@ public class MachineWarningsUtil {
     );
     public static final int CRITICAL_FLAG = toFlag(CRITICAL_FLAG_LIST);
 
-    private static final MachineWarningsUtil UNKNOWN = new MachineWarningsUtil(1 << WARNING_QUARRY_UNKNOWN, null, MachineUpgradesUtil.empty(), MachineExpansionsUtil.empty());
-    private static final MachineWarningsUtil OUT_OF_RANGE = new MachineWarningsUtil(1 << WARNING_QUARRY_OUT_OF_RANGE, null, MachineUpgradesUtil.empty(), MachineExpansionsUtil.empty());
+    private static final MachineWarningsUtil UNKNOWN = new MachineWarningsUtil(1 << WARNING_QUARRY_UNKNOWN, null, null, MachineUpgradesUtil.empty(), MachineExpansionsUtil.empty());
+    private static final MachineWarningsUtil OUT_OF_RANGE = new MachineWarningsUtil(1 << WARNING_QUARRY_OUT_OF_RANGE, null, null, MachineUpgradesUtil.empty(), MachineExpansionsUtil.empty());
 
     private final int flag;
+    private final @Nullable QuarryStatus status;
     private final @Nullable QuarryBlockedDataComponent blocked;
     private final MachineUpgradesUtil upgradesUtil;
     private final MachineExpansionsUtil expansionsUtil;
 
-    private MachineWarningsUtil(int flag, @Nullable QuarryBlockedDataComponent blocked, MachineUpgradesUtil upgradesUtil, MachineExpansionsUtil expansionsUtil) {
+    private MachineWarningsUtil(int flag, @Nullable QuarryStatus status, @Nullable QuarryBlockedDataComponent blocked, MachineUpgradesUtil upgradesUtil, MachineExpansionsUtil expansionsUtil) {
         this.flag = flag;
+        this.status = status;
         this.blocked = blocked;
         this.upgradesUtil = upgradesUtil;
         this.expansionsUtil = expansionsUtil;
     }
-    private MachineWarningsUtil(QuarryBlock quarryBlock, long energyStored, ComplexInventory outputInventory, boolean outputFull, ItemStack blueprintStack, ItemStack drillStack,
+    private MachineWarningsUtil(QuarryBlock quarryBlock, @Nullable QuarryStatus status, long energyStored, ComplexInventory outputInventory, boolean outputFull, ItemStack blueprintStack, ItemStack drillStack,
                                 MachineUpgradesUtil upgradesUtil, MachineExpansionsUtil expansionsUtil, @Nullable QuarryOwnerComponent owner, @Nullable QuarryBlockedDataComponent blocked) {
         long energyRequired = quarryBlock.getMaxEnergyConsumption(upgradesUtil);
         int occupiedSlots = outputInventory.occupiedSlots();
@@ -99,6 +102,7 @@ public class MachineWarningsUtil {
         }
 
         this.flag = flag;
+        this.status = status;
         this.blocked = blocked;
         this.upgradesUtil = upgradesUtil;
         this.expansionsUtil = expansionsUtil;
@@ -110,7 +114,7 @@ public class MachineWarningsUtil {
         QuarryBlock quarryBlock = blockEntity.getQuarryBlock();
         if(quarryBlock == null) return UNKNOWN;
 
-        return new MachineWarningsUtil(quarryBlock, screenHandler.getEnergyContainer().getStored(), screenHandler.getOutputInventory(), screenHandler.isOutputFull(), screenHandler.getBlueprintInventory().getItem(0), screenHandler.getDrillInventory().getItem(0),
+        return new MachineWarningsUtil(quarryBlock, screenHandler.getStatus(), screenHandler.getEnergyContainer().getStored(), screenHandler.getOutputInventory(), screenHandler.isOutputFull(), screenHandler.getBlueprintInventory().getItem(0), screenHandler.getDrillInventory().getItem(0),
                 MachineUpgradesUtil.from(screenHandler), MachineExpansionsUtil.from(screenHandler), blockEntity.getOwner(), blockEntity.getBlocked());
     }
     public static MachineWarningsUtil from(ItemStack quarryMonitorStack) {
@@ -121,7 +125,7 @@ public class MachineWarningsUtil {
         ItemStack quarryStack = quarryMonitorItem.getCachedQuarryStack(quarryMonitorStack);
         if(!(ZUtil.getBlockOrItem(quarryStack) instanceof QuarryBlock quarryBlock)) return UNKNOWN;
 
-        return new MachineWarningsUtil(quarryBlock, quarryBlock.getEnergyStored(quarryStack), quarryBlock.getOutputInventory(quarryStack), quarryMonitorItem.isCachedOutputFull(quarryMonitorStack), quarryBlock.getBlueprintStack(quarryStack), quarryBlock.getDrillStack(quarryStack),
+        return new MachineWarningsUtil(quarryBlock, quarryMonitorItem.getCachedStatus(quarryMonitorStack), quarryBlock.getEnergyStored(quarryStack), quarryBlock.getOutputInventory(quarryStack), quarryMonitorItem.isCachedOutputFull(quarryMonitorStack), quarryBlock.getBlueprintStack(quarryStack), quarryBlock.getDrillStack(quarryStack),
                 MachineUpgradesUtil.from(quarryStack), MachineExpansionsUtil.from(quarryMonitorStack), quarryMonitorItem.getCachedOwner(quarryMonitorStack), quarryMonitorItem.getCachedBlockedData(quarryMonitorStack));
     }
 
@@ -158,6 +162,9 @@ public class MachineWarningsUtil {
     }
 
     public void appendTooltip(Consumer<Component> textConsumer) {
+        if(this.status != null) {
+            textConsumer.accept(ReadableString.translatable("item.iron_quarry.quarry_status", Component.translatable(this.status.getTranslationKey())));
+        }
         if(hasWarning(this.flag, WARNING_QUARRY_UNKNOWN)) {
             textConsumer.accept(ReadableString.translatable("item.iron_quarry.warning.quarry_status_unknown"));
         }

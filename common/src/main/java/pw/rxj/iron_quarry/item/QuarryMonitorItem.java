@@ -40,6 +40,7 @@ import pw.rxj.iron_quarry.interfaces.ISilentComponentUpdate;
 import pw.rxj.iron_quarry.interfaces.ITickingInventoryItem;
 import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.resource.config.server.QuarryMonitorConfig;
+import pw.rxj.iron_quarry.types.QuarryStatus;
 import pw.rxj.iron_quarry.util.ComplexInventory;
 import pw.rxj.iron_quarry.util.MachineConfiguration;
 import pw.rxj.iron_quarry.util.MachineWarningsUtil;
@@ -145,11 +146,8 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
                 textConsumer.accept(ReadableString.translatable("item.iron_quarry.quarry_monitor.lore.last_updated", ReadableString.toTimeAgo(this.getCachedTimestamp(stack))));
                 if(this.isInterdimensional()) textConsumer.accept(ReadableString.translatable("item.iron_quarry.quarry_monitor.lore.interdimensional"));
 
-                MachineWarningsUtil warningsUtil = MachineWarningsUtil.from(stack);
-                if(warningsUtil.hasWarnings()) {
-                    textConsumer.accept(ReadableString.space());
-                    warningsUtil.appendTooltip(textConsumer);
-                }
+                textConsumer.accept(ReadableString.space());
+                MachineWarningsUtil.from(stack).appendTooltip(textConsumer);
 
                 textConsumer.accept(ReadableString.space());
                 textConsumer.accept(ReadableString.translatable("item.iron_quarry.quarry_monitor.lore.details"));
@@ -224,6 +222,7 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
         stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_BLOCKED_DATA);
         stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_MINING_POS);
         stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_OUTPUT_FULL);
+        stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_STATUS);
         stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_OUT_OF_RANGE);
 
         return stackWithoutCache;
@@ -357,6 +356,8 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
         } else {
             stack.remove(ZComponents.QUARRY_MONITOR_CACHED_OUTPUT_FULL);
         }
+
+        stack.set(ZComponents.QUARRY_MONITOR_CACHED_STATUS, blockEntity.Miner.getStatus());
     }
     private void clearCachedQuarry(ItemStack stack) {
         ItemStack quarryStack = this.getCachedQuarryStack(stack);
@@ -367,6 +368,7 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
         stack.remove(ZComponents.QUARRY_MONITOR_CACHED_BLOCKED_DATA);
         stack.remove(ZComponents.QUARRY_MONITOR_CACHED_MINING_POS);
         stack.remove(ZComponents.QUARRY_MONITOR_CACHED_OUTPUT_FULL);
+        stack.remove(ZComponents.QUARRY_MONITOR_CACHED_STATUS);
         stack.set(ZComponents.QUARRY_MONITOR_CACHED_TIMESTAMP, System.currentTimeMillis());
     }
 
@@ -388,6 +390,9 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
     }
     public boolean isCachedOutputFull(ItemStack stack) {
         return stack.getOrDefault(ZComponents.QUARRY_MONITOR_CACHED_OUTPUT_FULL, false);
+    }
+    public @Nullable QuarryStatus getCachedStatus(ItemStack stack) {
+        return stack.get(ZComponents.QUARRY_MONITOR_CACHED_STATUS);
     }
 
     //Cached Quarry

@@ -20,6 +20,7 @@ import pw.rxj.iron_quarry.data.QuarryBlockScreenData;
 import pw.rxj.iron_quarry.network.PacketQuarryMenuEnergy;
 import pw.rxj.iron_quarry.network.ZNetwork;
 import pw.rxj.iron_quarry.types.Face;
+import pw.rxj.iron_quarry.types.QuarryStatus;
 import pw.rxj.iron_quarry.util.*;
 
 public class QuarryBlockScreenHandler extends AbstractContainerMenu {
@@ -179,6 +180,9 @@ public class QuarryBlockScreenHandler extends AbstractContainerMenu {
     }
     public boolean isOutputFull() {
         return this.MenuData.get(QuarryBlockEntity.MENU_DATA_OUTPUT_FULL) != 0;
+    }
+    public QuarryStatus getStatus() {
+        return QuarryStatus.ID_TO_VALUE.apply(this.MenuData.get(QuarryBlockEntity.MENU_DATA_STATUS));
     }
     public ComplexInventory getOutputInventory() {
         return this.OutputInventory;

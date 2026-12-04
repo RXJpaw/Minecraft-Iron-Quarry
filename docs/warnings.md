@@ -1,6 +1,6 @@
 # Warnings and Troubleshooting
 
-A quarry shows warnings when something is wrong. To see them, hover over the info icon in the quarry screen (the "!" next to the quarry's name). A linked [Quarry Monitor](quarry-monitor.md) shows them as well, in its tooltip and display.
+A quarry shows warnings when something is wrong. To see them, hover over the info icon in the quarry screen (the "!" next to the quarry's name). A linked [Quarry Monitor](quarry-monitor.md) shows them as well, in its tooltip and display. Above the warnings, the [status](quarries.md#status) shows what the quarry is doing.
 
 ![The info tooltip of the quarry screen with three red warnings and one yellow warning](images/quarry-warnings.png)
 
@@ -36,7 +36,7 @@ Red warnings mean the quarry has stopped. Yellow warnings mean it still runs, bu
 
 ## Problems without a warning
 
-**The quarry does nothing, but shows no warning.** Check whether the quarry's own chunk is loaded (see [Chunk loading](quarries.md#chunk-loading)) and whether the Blueprint is finished (see [Finished Blueprints](blueprints.md#finished-blueprints)).
+**The quarry does nothing, but shows no warning.** Its [status](quarries.md#status) shows whether it is finished or waiting for the next chunk. Also check whether the quarry's own chunk is loaded (see [Chunk loading](quarries.md#chunk-loading)).
 
 **Some ores give no items.** The drill's mining level is too low for them. See [Mining level](drills.md#mining-level).
 

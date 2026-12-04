@@ -32,7 +32,7 @@ While a linked monitor is in your inventory, a small display appears on your scr
 
 ## Tooltip
 
-The monitor's tooltip shows its range, when it was last updated and the current [warnings](warnings.md) of the quarry. While you hold Shift, the monitor shows the linked quarry instead: its icon, name and tooltip, with usage, speed, fortune, stored energy and a preview of its contents.
+The monitor's tooltip shows its range, when it was last updated, and the [status](quarries.md#status) and current [warnings](warnings.md) of the quarry. While you hold Shift, the monitor shows the linked quarry instead: its icon, name and tooltip, with usage, speed, fortune, stored energy and a preview of its contents.
 
 A small "!" on the monitor's icon shows a warning even without hovering, in the color of the [warning](warnings.md). The bar under the icon shows the progress of the quarry's Blueprint.
 

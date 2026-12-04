@@ -38,6 +38,12 @@ public class ChunkLoader {
         this.loadedChunks.clear();
         this.survey = null;
     }
+    public boolean isWaitingForGeneration(ChunkPos chunkPos) {
+        if(this.loadedChunks.contains(chunkPos) || this.survey == null || !this.survey.isOf(chunkPos)) return false;
+
+        ChunkStatus surveyedStatus = this.survey.getStatus();
+        return surveyedStatus != null && surveyedStatus != ChunkStatus.FULL;
+    }
 
     private void loadWantedChunks(ServerLevel loadedWorld) {
         for (ChunkPos chunkPos : this.wantedChunks) {

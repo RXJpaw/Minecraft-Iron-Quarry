@@ -38,7 +38,7 @@ Right-click a quarry to open its screen.
 3. **Blueprint slot.** Takes a sealed [Blueprint](blueprints.md).
 4. **Drill slot.** Takes a [drill](drills.md).
 5. **Previous Chunk and Next Chunk.** Jump back or skip ahead to another chunk of the Blueprint area, for example when the quarry is stuck on a chunk it can't mine.
-6. **Info icon.** Hover over it to see the owner, the current usage, speed and fortune, and all [warnings](warnings.md). It blinks red or yellow while there is a warning.
+6. **Info icon.** Hover over it to see the owner, the current usage, speed and fortune, the [status](#status) and all [warnings](warnings.md). It blinks red or yellow while there is a warning.
 7. **Output inventory.** Everything the quarry mines ends up in these 18 slots.
 8. **Configuration tab** with the [side settings](#side-settings-io).
 9. **Augmentation tab** with six slots for [augments](augments.md).
@@ -92,8 +92,24 @@ The quarry keeps the chunk it is mining and the next one loaded by itself, so yo
 
 While the quarry waits for energy, for space in its output or for a protected block, it keeps these two chunks loaded. It releases them about a second after it stops for good, for example when you take out the Blueprint or its own chunk unloads.
 
+Generating new terrain is a lot of work for the server. So a quarry starts generating at most one chunk every 5 seconds. Chunks that already exist, for example because players have been there, are not limited. If the quarry finishes chunks faster than that, for example over open air, it waits between them and its [status](#status) shows `Worldgen cooldown`.
+
 > [!IMPORTANT]
 > The quarry itself is not kept loaded. It only works while its own chunk is loaded, for example because you are nearby or because a chunk loader from another mod keeps it loaded.
+
+## Status
+
+The info icon and a linked [Quarry Monitor](quarry-monitor.md#tooltip) show what the quarry is doing, for example `Status: ⏺ (Mining)`. The color of the dot shows whether everything is fine. The text in parentheses gives the detail.
+
+| Status | Dot | Meaning |
+|---|---|---|
+| `Mining` | green | The quarry is mining. |
+| `Finished` | green | The quarry has mined the whole area (see [Finished Blueprints](blueprints.md#finished-blueprints)). |
+| `Loading chunk` | yellow | The quarry waits until the chunk it wants to mine is loaded or generated. It can show up for a moment when the quarry moves on to the next chunk. |
+| `Worldgen cooldown` | yellow | The next chunk has never been generated, and the quarry waits for the generation limit (see [Chunk loading](#chunk-loading)). |
+| `Stopped` | red | The quarry can't go on. A red [warning](warnings.md#red-warnings) below the status usually says why. |
+
+After you fix a problem, the status changes once the quarry tries again. This can take a few seconds.
 
 ## Ownership and land claims
 

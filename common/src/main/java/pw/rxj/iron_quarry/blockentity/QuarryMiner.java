@@ -29,6 +29,7 @@ import pw.rxj.iron_quarry.level.ChunkLoader;
 import pw.rxj.iron_quarry.network.PacketQuarryBlockBreak;
 import pw.rxj.iron_quarry.network.ZNetwork;
 import pw.rxj.iron_quarry.types.MiningPattern;
+import pw.rxj.iron_quarry.types.QuarryStatus;
 import pw.rxj.iron_quarry.util.*;
 
 import java.util.ArrayDeque;
@@ -59,64 +60,75 @@ public class QuarryMiner {
     private int cooldown = 0;
     private int blockedCooldown = 0;
 
+    private QuarryStatus status = QuarryStatus.STOPPED;
+    public QuarryStatus getStatus() {
+        return this.status;
+    }
+
     void tick(ServerLevel quarryWorld, BlockPos quarryPos, BlockState quarryBlockState, QuarryBlock quarryBlock) {
+        this.status = this.work(quarryWorld, quarryPos, quarryBlockState, quarryBlock);
+    }
+    private QuarryStatus work(ServerLevel quarryWorld, BlockPos quarryPos, BlockState quarryBlockState, QuarryBlock quarryBlock) {
         QuarryBlockEntity quarryBlockEntity = this.ref;
 
         ItemStack blueprintStack = quarryBlockEntity.BlueprintInventory.getItem(0);
         ItemStack drillStack = quarryBlockEntity.DrillInventory.getItem(0);
         this.resetIfDrillOrBlueprintChanged(blueprintStack, drillStack);
 
-        if(quarryBlockEntity.getOwner() == null) return;
+        if(!(blueprintStack.getItem() instanceof BlueprintItem blueprintItem)) return QuarryStatus.STOPPED;
+        if(blueprintItem.allChunksMined(blueprintStack)) return QuarryStatus.FINISHED;
 
-        if(!(drillStack.getItem() instanceof DrillItem drillItem)) return;
-        if(!(blueprintStack.getItem() instanceof BlueprintItem blueprintItem)) return;
-        if(!blueprintItem.isSealed(blueprintStack) || blueprintItem.allChunksMined(blueprintStack)) return;
+        if(quarryBlockEntity.getOwner() == null) return QuarryStatus.STOPPED;
+
+        if(!(drillStack.getItem() instanceof DrillItem drillItem)) return QuarryStatus.STOPPED;
+        if(!blueprintItem.isSealed(blueprintStack)) return QuarryStatus.STOPPED;
 
         BlockPos firstPos = blueprintItem.getFirstPos(blueprintStack).orElse(null);
-        if(firstPos == null) return;
+        if(firstPos == null) return QuarryStatus.STOPPED;
         BlockPos secondPos = blueprintItem.getSecondPos(blueprintStack).orElse(null);
-        if(secondPos == null) return;
+        if(secondPos == null) return QuarryStatus.STOPPED;
 
         ResourceKey<Level> worldRegistryKey = blueprintItem.getWorldRegistryKey(blueprintStack).orElse(null);
         ServerLevel serverWorldToBreak = quarryWorld.getServer().getLevel(worldRegistryKey);
-        if(serverWorldToBreak == null) return;
+        if(serverWorldToBreak == null) return QuarryStatus.STOPPED;
 
-        if(!Main.CONFIG.getDimensionsConfig().canMineIn(serverWorldToBreak.dimension())) return;
+        if(!Main.CONFIG.getDimensionsConfig().canMineIn(serverWorldToBreak.dimension())) return QuarryStatus.STOPPED;
 
         MachineExpansionsUtil expansionsUtil = MachineExpansionsUtil.from(quarryBlockEntity);
-        if(!expansionsUtil.canMineIn(serverWorldToBreak.dimension())) return;
+        if(!expansionsUtil.canMineIn(serverWorldToBreak.dimension())) return QuarryStatus.STOPPED;
 
         this.chunkLoader.tick(serverWorldToBreak);
 
         MachineUpgradesUtil upgradesUtil = MachineUpgradesUtil.from(quarryBlockEntity);
         long minimumEnergyConsumption = quarryBlock.getMinEnergyConsumption(upgradesUtil);
-        if(quarryBlockEntity.EnergyContainer.getStored() < minimumEnergyConsumption) return;
+        if(quarryBlockEntity.EnergyContainer.getStored() < minimumEnergyConsumption) return QuarryStatus.STOPPED;
 
         if(this.blockedCooldown > 0) {
-            this.blockedCooldown--; return;
+            this.blockedCooldown--; return QuarryStatus.STOPPED;
         }
         if(this.cooldown > 0) {
-            this.cooldown--; return;
+            this.cooldown--; return this.status;
         }
 
         int threads = this.rollThreads(quarryBlock, upgradesUtil, quarryWorld.getRandom());
 
         ChunkPos currentChunk = this.prepareCurrentChunk(serverWorldToBreak, quarryPos, blueprintStack, blueprintItem, expansionsUtil);
-        if(currentChunk == null) return;
+        if(currentChunk == null) return blueprintItem.allChunksMined(blueprintStack) ? QuarryStatus.FINISHED : QuarryStatus.STOPPED;
 
         LevelChunk worldChunk = serverWorldToBreak.getChunkSource().getChunkNow(currentChunk.x(), currentChunk.z());
         if(worldChunk == null) {
-            this.cooldown = 0; return;
+            this.cooldown = 0; return this.chunkLoader.isWaitingForGeneration(currentChunk) ? QuarryStatus.WORLDGEN_COOLDOWN : QuarryStatus.LOADING_CHUNK;
         }
 
         if(!this.fillMiningQueue(worldChunk, threads, upgradesUtil)) {
-            this.cooldown = 0; return;
+            this.cooldown = 0; return QuarryStatus.MINING;
         }
 
-        List<BlockPosState> drillResults = this.drillQueue(threads, quarryBlock, quarryBlockState, quarryPos, serverWorldToBreak, drillStack, drillItem, upgradesUtil);
-        if(drillResults.isEmpty()) return;
+        List<BlockPosState> breakEffects = new ArrayList<>();
+        QuarryStatus drillStatus = this.drillQueue(threads, quarryBlock, quarryBlockState, quarryPos, serverWorldToBreak, drillStack, drillItem, upgradesUtil, breakEffects);
+        if(!breakEffects.isEmpty()) sendBlockBreakEffectsToNearbyPlayers(serverWorldToBreak, breakEffects);
 
-        sendBlockBreakEffectsToNearbyPlayers(serverWorldToBreak, drillResults);
+        return drillStatus;
     }
     private void resetIfDrillOrBlueprintChanged(ItemStack blueprintStack, ItemStack drillStack) {
         int blueprintHash = ItemStack.hashItemAndComponents(blueprintStack);
@@ -194,13 +206,13 @@ public class QuarryMiner {
         this.MiningQueue.clear();
     }
 
-    private static void sendBlockBreakEffectsToNearbyPlayers(ServerLevel serverWorldToBreak, List<BlockPosState> drillResults) {
+    private static void sendBlockBreakEffectsToNearbyPlayers(ServerLevel serverWorldToBreak, List<BlockPosState> breakEffects) {
         ZNetwork.sendToAllInLevel(serverWorldToBreak, player -> {
-            List<BlockPosState> nearbyDrillResults = drillResults.stream()
-                    .filter(drill -> ZUtil.toVec3d(drill.blockPos).distanceTo(player.getEyePosition()) <= 64.0)
+            List<BlockPosState> nearbyBreakEffects = breakEffects.stream()
+                    .filter(breakEffect -> ZUtil.toVec3d(breakEffect.blockPos).distanceTo(player.getEyePosition()) <= 64.0)
                     .toList();
 
-            return nearbyDrillResults.isEmpty() ? null : PacketQuarryBlockBreak.bake(nearbyDrillResults);
+            return nearbyBreakEffects.isEmpty() ? null : PacketQuarryBlockBreak.bake(nearbyBreakEffects);
         });
     }
 
@@ -257,9 +269,9 @@ public class QuarryMiner {
 
         return false;
     }
-    private List<BlockPosState> drillQueue(int threads, QuarryBlock quarryBlock, BlockState quarryBlockState, BlockPos quarryPos, ServerLevel serverWorldToBreak,
-                                           ItemStack drillStack, DrillItem drillItem, MachineUpgradesUtil upgradesUtil) {
-        List<BlockPosState> drillResults = new ArrayList<>();
+    private QuarryStatus drillQueue(int threads, QuarryBlock quarryBlock, BlockState quarryBlockState, BlockPos quarryPos, ServerLevel serverWorldToBreak,
+                                    ItemStack drillStack, DrillItem drillItem, MachineUpgradesUtil upgradesUtil, List<BlockPosState> breakEffects) {
+        boolean drilledAny = false;
 
         QuarryBlockEntity quarryBlockEntity = this.ref;
         ComplexEnergyContainer EnergyContainer = quarryBlockEntity.EnergyContainer;
@@ -269,12 +281,12 @@ public class QuarryMiner {
         Tool toolComponent = drillItem.getToolComponent();
 
         for (int threadIndex = 0; threadIndex < threads; threadIndex++) {
-            if(drillStack.isEmpty()) return drillResults;
-            if(this.MiningQueue.isEmpty()) return drillResults;
+            if(drillStack.isEmpty()) return QuarryStatus.MINING;
+            if(this.MiningQueue.isEmpty()) return QuarryStatus.MINING;
 
             BlockPos blockPosToBreak = this.MiningQueue.getFirst();
             Optional<BlockActress> testActress = BlockActress.of(serverWorldToBreak, blockPosToBreak);
-            if(testActress.isEmpty()) return drillResults;
+            if(testActress.isEmpty()) return QuarryStatus.MINING;
 
             //enables block entity tracking / disables neighbor- and redstone updates to reduce lag!
             BlockActress blockActress = testActress.get().with(true, 0, 2);
@@ -285,7 +297,7 @@ public class QuarryMiner {
             }
 
             if(!quarryBlockEntity.canModify(serverWorldToBreak, blockActress)) {
-                this.blockedCooldown = BLOCKED_RETRY_TICKS; return drillResults;
+                this.blockedCooldown = BLOCKED_RETRY_TICKS; return statusAfterStall(drilledAny);
             }
             this.miningPos = blockPosToBreak;
 
@@ -294,17 +306,18 @@ public class QuarryMiner {
             if(blockActress.hasKeptBlockEntity()) {
                 int lootedItems = this.lootBlockEntity(blockActress.blockEntity, threads - threadIndex, quarryBlock, upgradesUtil);
                 //not enough space in quarry inventory
-                if(lootedItems == 0) return drillResults;
+                if(lootedItems == 0) return statusAfterStall(drilledAny);
 
                 //only one item per operation
                 threadIndex += lootedItems - 1;
+                drilledAny = true;
                 continue;
             }
             //non-block entities will fall through
 
             //energy consumption
             long energyConsumption = quarryBlock.getEnergyConsumption(upgradesUtil, blockActress.blockState);
-            if(EnergyContainer.getStored() < energyConsumption) return drillResults;
+            if(EnergyContainer.getStored() < energyConsumption) return statusAfterStall(drilledAny);
 
             //loot generation
             ItemStack mockPickaxe = this.createMockPickaxe(toolStack, serverWorldToBreak, upgradesUtil);
@@ -325,7 +338,7 @@ public class QuarryMiner {
                     droppedStacks.forEach(OutputInventory::addItem);
                 } else {
                     quarryBlockEntity.markOutputFull();
-                    return drillResults;
+                    return statusAfterStall(drilledAny);
                 }
             }
 
@@ -335,16 +348,20 @@ public class QuarryMiner {
             EnergyContainer.useEnergy(energyConsumption);
             blockActress.setBlockState(Blocks.AIR);
             this.MiningQueue.removeFirst();
+            drilledAny = true;
 
             if(!isLiquidBlock) {
                 boolean drillBroke = drillItem.cdamage(drillStack, 1, serverWorldToBreak, null);
                 if(drillBroke) drillItem.triggerBreakEvent(drillStack, quarryPos.getCenter(), serverWorldToBreak);
             }
 
-            if(hasBreakEffects) drillResults.add(blockPosState);
+            if(hasBreakEffects) breakEffects.add(blockPosState);
         }
 
-        return drillResults;
+        return QuarryStatus.MINING;
+    }
+    private static QuarryStatus statusAfterStall(boolean drilledAny) {
+        return drilledAny ? QuarryStatus.MINING : QuarryStatus.STOPPED;
     }
     private ItemStack createMockPickaxe(ItemStack toolStack, ServerLevel serverWorldToBreak, MachineUpgradesUtil upgradesUtil) {
         ItemStack mockPickaxe = toolStack.copy();

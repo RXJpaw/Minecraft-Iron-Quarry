@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.types.AugmentType;
+import pw.rxj.iron_quarry.types.QuarryStatus;
 import pw.rxj.iron_quarry.util.MachineConfiguration;
 import pw.rxj.iron_quarry.util.QuarryInventory;
 
@@ -71,6 +72,9 @@ public class ZComponents {
     public static DataComponentType<Boolean> QUARRY_MONITOR_CACHED_OUTPUT_FULL = register("quarry_monitor_cached_output_full", (builder) -> builder
             .persistent(Codec.BOOL)
             .networkSynchronized(ByteBufCodecs.BOOL));
+    public static DataComponentType<QuarryStatus> QUARRY_MONITOR_CACHED_STATUS = register("quarry_monitor_cached_status", (builder) -> builder
+            .persistent(QuarryStatus.CODEC)
+            .networkSynchronized(QuarryStatus.PACKET_CODEC));
     public static DataComponentType<Boolean> QUARRY_MONITOR_OUT_OF_RANGE = register("quarry_monitor_out_of_range", (builder) -> builder
             .persistent(Codec.BOOL)
             .networkSynchronized(ByteBufCodecs.BOOL));

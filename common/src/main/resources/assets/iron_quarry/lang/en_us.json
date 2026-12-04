@@ -132,6 +132,13 @@
     "item.iron_quarry.conflict.locked_augment": "§{RGB_WARNING ⚠ Augments in locked slots are ignored}",
     "item.iron_quarry.conflict.locked_expansion": "§{RGB_WARNING ⚠ Expansion Cards in locked slots are ignored}",
 
+    "item.iron_quarry.quarry_status": "§{RGB_LIGHT_GRAY Status:} %s",
+    "item.iron_quarry.quarry_status.mining": "§{RGB_BENEFIT ⏺} §{RGB_DARK_GRAY (Mining)}",
+    "item.iron_quarry.quarry_status.worldgen_cooldown": "§{RGB_PENDING ⏺} §{RGB_DARK_GRAY (Worldgen cooldown)}",
+    "item.iron_quarry.quarry_status.loading_chunk": "§{RGB_PENDING ⏺} §{RGB_DARK_GRAY (Loading chunk)}",
+    "item.iron_quarry.quarry_status.finished": "§{RGB_BENEFIT ⏺} §{RGB_DARK_GRAY (Finished)}",
+    "item.iron_quarry.quarry_status.stopped": "§{RGB_DRAWBACK ⏺} §{RGB_DARK_GRAY (Stopped)}",
+
     "item.iron_quarry.warning.quarry_status_unknown": "§{RGB_CRITICAL ⚠ Quarry unloaded or destroyed}",
     "item.iron_quarry.warning.quarry_energy_depleted": "§{RGB_CRITICAL ⚠ Energy fully depleted}",
     "item.iron_quarry.warning.quarry_energy_30": "§{RGB_WARNING ⚠ Energy almost depleted | <30%%}",
