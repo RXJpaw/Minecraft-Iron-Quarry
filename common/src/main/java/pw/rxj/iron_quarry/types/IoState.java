@@ -62,37 +62,7 @@ public enum IoState {
         return id >= 0 && id < ALL.size() ? ALL.get(id) : null;
     }
 
-    public static TexturePosition getTexturePosition(IoState ioState){
-        final int u;
-        final int v;
-
-        switch (ioState) {
-            case ORANGE -> {
-                u = 8;
-                v = 0;
-            }
-            case BLUE -> {
-                u = 16;
-                v = 0;
-            }
-            case GREEN -> {
-                u = 24;
-                v = 0;
-            }
-            case PURPLE -> {
-                u = 32;
-                v = 0;
-            }
-            case RED -> {
-                u = 40;
-                v = 0;
-            }
-            default -> {
-                u = 0;
-                v = 0;
-            }
-        }
-
-        return TexturePosition.of(u, v, 8, 8);
+    public TexturePosition getTexturePosition() {
+        return TexturePosition.of(this.id * 8, 0, 8, 8);
     }
 }

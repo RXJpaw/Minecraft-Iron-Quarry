@@ -297,8 +297,8 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
                 int bgY = ioOption.bgY;
                 Face face = ioOption.frontFace;
                 IoState ioState = MachineConfiguration.getIoState(face);
-                TexturePosition bgTexture = block.getTexturePosition(face, ioState != IoState.BLOCKED);
-                TexturePosition ioTexture = IoState.getTexturePosition(MachineConfiguration.getIoState(face));
+                TexturePosition bgTexture = QuarryBlock.getTexturePosition(face, ioState != IoState.BLOCKED);
+                TexturePosition ioTexture = ioState.getTexturePosition();
 
                 if(ioConfigWidth >= bgX && ioConfigHeight >= bgY){
                     RenderUtil.drawTexture(context, block.getTextureId(),

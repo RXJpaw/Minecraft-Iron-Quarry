@@ -37,13 +37,9 @@ public class QuarryModel implements BlockStateModel {
     protected final Material.Baked QUARRY_SPRITE;
     protected final Material.Baked IO_SPRITE;
 
-    protected final QuarryBlock quarryBlock;
-
     protected QuarryModel(QuarryBlock quarryBlock, ModelBaker baker) {
         MaterialBaker materialBaker = baker.materials();
         ModelDebugName modelSource = () -> BuiltInRegistries.BLOCK.getKey(quarryBlock).toString();
-
-        this.quarryBlock = quarryBlock;
 
         this.PARTICLE_SPRITE = bakeSprite(materialBaker, quarryBlock.getParticleSpriteId(), modelSource);
         this.QUARRY_SPRITE = bakeSprite(materialBaker, quarryBlock.getSpriteId(), modelSource);
@@ -100,18 +96,18 @@ public class QuarryModel implements BlockStateModel {
             Face face = Face.from(direction, frontDirection);
             if(face == null) continue;
 
-            Boolean isOpen = !configuration.getIoState(face).equals(IoState.BLOCKED);
+            boolean isOpen = !configuration.getIoState(face).equals(IoState.BLOCKED);
 
-            quads.add(Quad.of(direction, 0.0F, 0.0F, 1.0F, 1.0F, 0.0F, this.quarryBlock.getTexturePosition(face, isOpen), QUARRY_SPRITE, -1));
+            quads.add(Quad.of(direction, 0.0F, 0.0F, 1.0F, 1.0F, 0.0F, QuarryBlock.getTexturePosition(face, isOpen), QUARRY_SPRITE, -1));
 
             if(!isOpen) continue;
 
-            quads.add(Quad.of(direction, 0.25F, 0.25F, 0.75F, 0.75F, 0.0F, IoState.getTexturePosition(configuration.getIoState(face)), IO_SPRITE, -1));
+            quads.add(Quad.of(direction, 0.25F, 0.25F, 0.75F, 0.75F, 0.0F, configuration.getIoState(face).getTexturePosition(), IO_SPRITE, -1));
 
             if(!withBacking) continue;
 
             // black backing so sodium's UV inset doesn't reveal the world around the IO overlay
-            quads.add(Quad.of(direction, 0.0F, 0.0F, 1.0F, 1.0F, 0.0625F, IoState.getTexturePosition(configuration.getIoState(face)), IO_SPRITE, 0xFF000000));
+            quads.add(Quad.of(direction, 0.0F, 0.0F, 1.0F, 1.0F, 0.0625F, configuration.getIoState(face).getTexturePosition(), IO_SPRITE, 0xFF000000));
         }
 
         return quads;

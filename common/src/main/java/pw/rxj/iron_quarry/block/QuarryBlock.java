@@ -306,72 +306,18 @@ public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, IT
         ResourceReloadListener.include(this.getParticleTextureId());
     }
 
-    public TexturePosition getTexturePosition(Face face, Boolean alt){
-        final int u;
-        final int v;
-
-        switch (face) {
-            case TOP -> {
-                if(alt) {
-                    u = 16;
-                    v = 0;
-                } else {
-                    u = 64;
-                    v = 0;
-                }
-            }
-            case LEFT -> {
-                if(alt) {
-                    u = 0;
-                    v = 16;
-                } else {
-                    u = 48;
-                    v = 16;
-                }
-            }
-            case BACK -> {
-                if(alt) {
-                    u = 32;
-                    v = 32;
-                } else {
-                    u = 80;
-                    v = 32;
-                }
-            }
-            case RIGHT -> {
-                if(alt) {
-                    u = 32;
-                    v = 16;
-                } else {
-                    u = 80;
-                    v = 16;
-                }
-            }
-            case FRONT -> {
-                if(alt) {
-                    u = 16;
-                    v = 16;
-                } else {
-                    u = 64;
-                    v = 16;
-                }
-            }
-            case BOTTOM -> {
-                if(alt) {
-                    u = 16;
-                    v = 32;
-                } else {
-                    u = 64;
-                    v = 32;
-                }
-            }
-            default -> {
-                u = 0;
-                v = 0;
-            }
-        }
-
-        return TexturePosition.of(u, v, 16, 16);
+    public static TexturePosition getTexturePosition(Face face, boolean open) {
+        return switch (face) {
+            case TOP -> getCell(1, 0, open);
+            case LEFT -> getCell(0, 1, open);
+            case FRONT -> getCell(1, 1, open);
+            case RIGHT -> getCell(2, 1, open);
+            case BOTTOM -> getCell(1, 2, open);
+            case BACK -> getCell(2, 2, open);
+        };
+    }
+    private static TexturePosition getCell(int column, int row, boolean open) {
+        return TexturePosition.of((open ? column : column + 3) * 16, row * 16, 16, 16);
     }
 
     @Override
