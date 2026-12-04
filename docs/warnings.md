@@ -2,7 +2,7 @@
 
 A quarry shows warnings when something is wrong. To see them, hover over the info icon in the quarry screen (the "!" next to the quarry's name). A linked [Quarry Monitor](quarry-monitor.md) shows them as well, in its tooltip and display. Above the warnings, the [status](quarries.md#status) shows what the quarry is doing.
 
-![The info tooltip of the quarry screen with three red warnings and one yellow warning](images/quarry-warnings.png)
+![The info tooltip of the quarry screen with the status Stopped, three red warnings and one yellow warning](images/quarry-warnings.png)
 
 Red warnings mean the quarry has stopped. Yellow warnings mean it still runs, but something needs attention.
 
