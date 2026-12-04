@@ -25,6 +25,7 @@ import pw.rxj.iron_quarry.compat.Compat;
 import pw.rxj.iron_quarry.compat.lootr.LootrCompat;
 import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.item.DrillItem;
+import pw.rxj.iron_quarry.level.ChunkLoader;
 import pw.rxj.iron_quarry.network.PacketQuarryBlockBreak;
 import pw.rxj.iron_quarry.network.ZNetwork;
 import pw.rxj.iron_quarry.types.MiningPattern;
@@ -51,7 +52,7 @@ public class QuarryMiner {
     }
 
     //World Ticking
-    private List<ChunkPos> loadedChunks = List.of();
+    private final ChunkLoader chunkLoader = ChunkLoader.of();
     private @Nullable ChunkPos currentChunk;
     private int blueprintHash = 0;
     private int drillHash = 0;
@@ -85,7 +86,7 @@ public class QuarryMiner {
         MachineExpansionsUtil expansionsUtil = MachineExpansionsUtil.from(quarryBlockEntity);
         if(!expansionsUtil.canMineIn(serverWorldToBreak.dimension())) return;
 
-        ChunkLoadingManager.keepLoaded(serverWorldToBreak, this.loadedChunks);
+        this.chunkLoader.tick(serverWorldToBreak);
 
         MachineUpgradesUtil upgradesUtil = MachineUpgradesUtil.from(quarryBlockEntity);
         long minimumEnergyConsumption = quarryBlock.getMinEnergyConsumption(upgradesUtil);
@@ -130,7 +131,7 @@ public class QuarryMiner {
         this.blockedCooldown = 0;
         this.miningPos = null;
 
-        this.loadedChunks = List.of();
+        this.chunkLoader.clear();
     }
     private int rollThreads(QuarryBlock quarryBlock, MachineUpgradesUtil upgradesUtil, RandomSource random) {
         int threads = 1;
@@ -157,8 +158,6 @@ public class QuarryMiner {
 
     private @Nullable ChunkPos prepareCurrentChunk(ServerLevel serverWorldToBreak, BlockPos quarryPos, ItemStack blueprintStack, BlueprintItem blueprintItem, MachineExpansionsUtil expansionsUtil) {
         if(this.isCurrentChunkFinished()) {
-            this.loadedChunks = List.of();
-
             blueprintItem.increaseMinedChunks(blueprintStack);
             this.blueprintHash = ItemStack.hashItemAndComponents(blueprintStack);
             this.ref.setChanged();
@@ -170,15 +169,13 @@ public class QuarryMiner {
 
         if(this.currentChunk == null) {
             List<ChunkPos> chunkPosList = blueprintItem.getNextChunkPos(blueprintStack, 2);
+            this.chunkLoader.want(serverWorldToBreak, chunkPosList);
             if(chunkPosList.isEmpty()) return null;
 
             ChunkPos chunkPos = chunkPosList.getFirst();
             if(chunkPos == null) return null;
             BoundingBox chunkBox = blueprintItem.getChunkBox(blueprintStack, chunkPos).orElse(null);
             if(chunkBox == null) return null;
-
-            this.loadedChunks = List.copyOf(chunkPosList);
-            ChunkLoadingManager.keepLoaded(serverWorldToBreak, this.loadedChunks);
 
             MiningPattern miningPattern = expansionsUtil.getMiningPattern(chunkPos);
             this.miningIterator = miningPattern.create(chunkBox, IMiningIterator.seedOf(quarryPos, chunkPos));

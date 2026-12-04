@@ -34,6 +34,7 @@ import pw.rxj.iron_quarry.interfaces.IHandledItemEntity;
 import pw.rxj.iron_quarry.interfaces.IHandledUseOnBlock;
 import pw.rxj.iron_quarry.interfaces.ITickingInventoryItem;
 import pw.rxj.iron_quarry.item.ZItems;
+import pw.rxj.iron_quarry.level.ChunkTickets;
 import pw.rxj.iron_quarry.network.ZNetwork;
 import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.recipe.HandledCraftingRecipe;
@@ -45,7 +46,6 @@ import pw.rxj.iron_quarry.resource.SnakePatternTradingCondition;
 import pw.rxj.iron_quarry.resource.config.ConfigHandler;
 import pw.rxj.iron_quarry.resource.config.ConfigSide;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreenHandler;
-import pw.rxj.iron_quarry.util.ChunkLoadingManager;
 import pw.rxj.iron_quarry.util.ZUtil;
 
 public class Main {
@@ -79,7 +79,7 @@ public class Main {
 		CONFIG.read(ConfigSide.SERVER);
 		CONFIG.registerServer();
 
-		ChunkLoadingManager.register();
+		ChunkTickets.register();
 		ZComponents.register();
 		ZBlocks.register();
 		ZBlockEntities.register();
