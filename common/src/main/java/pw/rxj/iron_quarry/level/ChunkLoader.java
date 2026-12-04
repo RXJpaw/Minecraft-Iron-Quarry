@@ -7,18 +7,20 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.IntSupplier;
 
 public class ChunkLoader {
-    private static final int GENERATION_COOLDOWN_TICKS = 100;
-
+    private final IntSupplier generationCooldownTicks;
     private final List<ChunkPos> wantedChunks = new ArrayList<>();
     private final List<ChunkPos> loadedChunks = new ArrayList<>();
     private @Nullable ChunkSurvey survey;
-    private long nextGenerationTime = 0;
+    private long lastGenerationTime = -1;
 
-    private ChunkLoader() { }
-    public static ChunkLoader of() {
-        return new ChunkLoader();
+    private ChunkLoader(IntSupplier generationCooldownTicks) {
+        this.generationCooldownTicks = generationCooldownTicks;
+    }
+    public static ChunkLoader of(IntSupplier generationCooldownTicks) {
+        return new ChunkLoader(generationCooldownTicks);
     }
 
     public void tick(ServerLevel loadedWorld) {
@@ -63,9 +65,9 @@ public class ChunkLoader {
         if(surveyedStatus == ChunkStatus.FULL) return true;
 
         long gameTime = loadedWorld.getGameTime();
-        if(gameTime < this.nextGenerationTime) return false;
+        if(this.lastGenerationTime != -1 && gameTime < this.lastGenerationTime + this.generationCooldownTicks.getAsInt()) return false;
 
-        this.nextGenerationTime = gameTime + GENERATION_COOLDOWN_TICKS;
+        this.lastGenerationTime = gameTime;
         return true;
     }
     private @Nullable ChunkStatus getSurveyedStatus(ServerLevel loadedWorld, ChunkPos chunkPos) {

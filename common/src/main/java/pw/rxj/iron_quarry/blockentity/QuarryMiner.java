@@ -53,7 +53,7 @@ public class QuarryMiner {
     }
 
     //World Ticking
-    private final ChunkLoader chunkLoader = ChunkLoader.of();
+    private final ChunkLoader chunkLoader = ChunkLoader.of(Main.CONFIG.getWorldgenConfig()::getQuarryCooldownTicks);
     private @Nullable ChunkPos currentChunk;
     private int blueprintHash = 0;
     private int drillHash = 0;

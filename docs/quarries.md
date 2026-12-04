@@ -92,7 +92,7 @@ The quarry keeps the chunk it is mining and the next one loaded by itself, so yo
 
 While the quarry waits for energy, for space in its output or for a protected block, it keeps these two chunks loaded. It releases them about a second after it stops for good, for example when you take out the Blueprint or its own chunk unloads.
 
-Generating new terrain is a lot of work for the server. So a quarry starts generating at most one chunk every 5 seconds. Chunks that already exist, for example because players have been there, are not limited. If the quarry finishes chunks faster than that, for example over open air, it waits between them and its [status](#status) shows `Worldgen cooldown`.
+Generating new terrain is a lot of work for the server. So by default, a quarry starts generating at most one chunk every 5 seconds (modpacks and servers can change this, see [Configuration](configuration.md#worldgen)). Chunks that already exist, for example because players have been there, are not limited. If the quarry finishes chunks faster than that, for example over open air, it waits between them and its [status](#status) shows `Worldgen cooldown`.
 
 > [!IMPORTANT]
 > The quarry itself is not kept loaded. It only works while its own chunk is loaded, for example because you are nearby or because a chunk loader from another mod keeps it loaded.

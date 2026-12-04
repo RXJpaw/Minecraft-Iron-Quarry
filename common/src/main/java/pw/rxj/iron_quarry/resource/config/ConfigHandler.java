@@ -78,6 +78,9 @@ public class ConfigHandler {
     public DimensionsConfig.Handler getDimensionsConfig() {
         return DimensionsConfig.Handler.of(this);
     }
+    public WorldgenConfig.Handler getWorldgenConfig() {
+        return WorldgenConfig.Handler.of(this);
+    }
     public AugmentsConfig.Handler getAugmentsConfig() {
         return AugmentsConfig.Handler.of(this);
     }

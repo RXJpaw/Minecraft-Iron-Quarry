@@ -1,6 +1,6 @@
 # Configuration
 
-Iron Quarry has two config files in the `config/iron_quarry/` folder of the game or server. `server.jsonc` holds the balancing: quarry stats, dimensions, augments, expansion cards, monitors and drills. It is used by the server, and in single player by your game for all your worlds. `client.jsonc` holds each player's own settings for sounds, particles and other visuals.
+Iron Quarry has two config files in the `config/iron_quarry/` folder of the game or server. `server.jsonc` holds the gameplay settings: quarry stats, dimensions, chunk generation, augments, expansion cards, monitors and drills. It is used by the server, and in single player by your game for all your worlds. `client.jsonc` holds each player's own settings for sounds, particles and other visuals.
 
 Both files are created with the default values when the game starts for the first time. Each option has a comment in the file that explains it and shows its default value and its allowed range or values.
 
@@ -27,6 +27,7 @@ The player pages of this documentation show the default values and point players
 These changes are not visible in the game until a player runs into them, so you may want to mention them in your modpack's notes:
 
 - the `dimensions` list (players only see a warning once a quarry stops),
+- the `worldgen` limit (players only see the status `Worldgen cooldown`, not how long it lasts),
 - loot tables that contain the Chest Looting Augment and the Gilbert Pattern Expansion Card,
 - villager trades that you turned off, moved or repriced,
 - blocks you added to the `iron_quarry:ignored_by_quarry` tag ([Data Packs and Tags](data-packs.md#blocks)).
@@ -86,6 +87,14 @@ Mining only in a special mining dimension:
 ```
 
 A quarry with a Blueprint from a forbidden dimension stops with the red warning `⚠ Mining disabled in blueprint's dimension`. Any other `mode` is replaced by `"blacklist"`, and invalid entries are reported in the log.
+
+### `worldgen`
+
+Limits how fast quarries generate new terrain, see [Chunk loading](quarries.md#chunk-loading).
+
+| Option | Default | Meaning |
+|---|---|---|
+| `quarryCooldownTicks` | `100` | Ticks before a quarry may start generating another new chunk. 20 ticks = 1 second. `0` turns the limit off. Lower values let quarries over open air finish sooner, but put more load on the server. |
 
 ### `augments`
 

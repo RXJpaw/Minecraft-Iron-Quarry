@@ -52,6 +52,9 @@ public class Config {
         @Comment("Dimensions quarries are allowed to mine in.")
         public final DimensionsConfig dimensions = new DimensionsConfig();
 
+        @Comment("Limits for generating new chunks.")
+        public final WorldgenConfig worldgen = new WorldgenConfig();
+
         @Comment("Augments that improve quarries.")
         public final AugmentsConfig augments = new AugmentsConfig();
 
