@@ -148,6 +148,7 @@ The Celestial Augmenting Template never breaks, no matter what you set here.
 | Option | Default | Meaning |
 |---|---|---|
 | `interdimensional.enabled` | `true` | Turns the Interdimensional Expansion Card on: if `false`, it has no effect, is hidden from the creative inventory and can't be crafted. Quarries then only mine in their own dimension. |
+| `chunkAnchor.enabled` | `true` | Turns the Chunk Anchor Expansion Card on: if `false`, it has no effect, is hidden from the creative inventory and can't be crafted. Quarries then only work while players or other mods keep their chunk loaded. |
 | `snakePattern.tradingEnabled` | `true` | Lets Cartographers sell the Snake Pattern Expansion Card. Only checked when a villager's trades are created. |
 | `gilbertPattern.lootTables` | Ancient City and End City treasure, 5% each | Loot tables that can contain the Gilbert Pattern Expansion Card, see [Loot tables](#loot-tables). An empty list removes it from all loot. |
 

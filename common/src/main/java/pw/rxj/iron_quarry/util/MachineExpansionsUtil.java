@@ -20,6 +20,7 @@ import java.util.function.Consumer;
 
 public class MachineExpansionsUtil {
     private boolean isInterdimensional = false;
+    private boolean isChunkAnchored = false;
     private boolean hasLockedExpansions = false;
     private final EnumSet<MiningPattern> miningPatterns = EnumSet.noneOf(MiningPattern.class);
     private final @Nullable ResourceKey<Level> quarryWorldKey;
@@ -42,6 +43,7 @@ public class MachineExpansionsUtil {
 
                 switch (expansionCardItem.getType()) {
                     case INTERDIMENSIONAL -> this.isInterdimensional = true;
+                    case CHUNK_ANCHOR -> this.isChunkAnchored = true;
                     case MINING_PATTERN -> this.miningPatterns.add(expansionCardItem.getMiningPattern());
                 }
             }
@@ -77,6 +79,9 @@ public class MachineExpansionsUtil {
     }
     public boolean canMineIn(ResourceKey<Level> miningWorldKey) {
         return this.isInterdimensional() || miningWorldKey.equals(this.quarryWorldKey);
+    }
+    public boolean isChunkAnchored() {
+        return this.isChunkAnchored;
     }
     public MiningPattern getMiningPattern(ChunkPos chunkPos) {
         if(this.miningPatterns.isEmpty()) return MiningPattern.COLUMN;

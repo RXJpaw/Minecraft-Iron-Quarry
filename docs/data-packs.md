@@ -111,7 +111,7 @@ The upgrade recipe of the Iron Quarry (`iron_quarry/recipe/quarry_iron.json`, sh
 ```
 
 > [!TIP]
-> Turning off an augment or the Interdimensional Expansion Card in the [config](configuration.md#augments) already disables its recipes; no data pack is needed for that.
+> Turning off an augment or an expansion card in the [config](configuration.md#augments) already disables its recipes; no data pack is needed for that.
 
 ---
 

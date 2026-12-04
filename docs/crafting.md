@@ -312,6 +312,16 @@ E C E
 
 `O` 5× Crying Obsidian, `M` 1× Blank Expansion Card, `E` 2× Eye of Ender, `C` 1× Supreme Circuit Board.
 
+#### Chunk Anchor Expansion Card
+
+```
+H L H
+H M H
+S C S
+```
+
+`H` 4× Creaking Heart, `L` 1× Lodestone, `M` 1× Blank Expansion Card, `S` 2× Heart of the Sea, `C` 1× Divine Circuit Board.
+
 ## Quarry Monitors
 
 Each monitor is crafted from the one before it (see [Quarry Monitor](quarry-monitor.md#the-four-monitors)).

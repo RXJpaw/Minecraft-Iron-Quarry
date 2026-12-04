@@ -1,0 +1,19 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "HLH",
+        "HMH",
+        "SCS"
+    ],
+    "key": {
+        "H": "minecraft:creaking_heart",
+        "L": "minecraft:lodestone",
+        "M": "iron_quarry:blank_expansion_card",
+        "S": "minecraft:heart_of_the_sea",
+        "C": "iron_quarry:circuit_mk4"
+    },
+    "result": {
+        "count": 1,
+        "id": "iron_quarry:chunk_anchor_expansion_card"
+    }
+}

@@ -82,4 +82,8 @@ public class ChunkLoader {
 
         return surveyedStatus;
     }
+
+    public void anchor(ServerLevel anchoredWorld, ChunkPos chunkPos) {
+        ChunkTickets.keepAnchored(anchoredWorld, chunkPos);
+    }
 }

@@ -21,6 +21,21 @@ The card's recipe is on the [Crafting Recipes](crafting.md#expansion-cards) page
 > [!NOTE]
 > Modpacks and servers can turn the card off. Quarries then only mine in their own dimension. Servers can also forbid mining in some dimensions altogether, with or without the card (see [Configuration](configuration.md#dimensions)).
 
+## Chunk Anchor Expansion Card
+
+Without this card, a quarry only works while its own chunk is loaded (see [Chunk loading](quarries.md#chunk-loading)). With it, the quarry keeps its own chunk loaded, like the `/forceload` command. It keeps working when nobody is nearby, even in a dimension without players.
+
+The card works as long as it is in a usable slot, even when the quarry is finished, stopped or out of energy.
+
+In the quarry's chunk, plants grow, animals move and machines work, but no new mobs spawn. In the eight chunks around it, only furnaces, hoppers, redstone and machines from other mods keep running. A generator right next to the quarry keeps working, but plants and animals there stand still.
+
+When you take the card out or break the quarry, the chunk stays loaded for about 5 more seconds.
+
+The card's recipe is on the [Crafting Recipes](crafting.md#expansion-cards) page.
+
+> [!NOTE]
+> Modpacks and servers can turn the card off. Quarries then pause whenever nobody is nearby, unless a chunk loader from another mod keeps their chunk loaded.
+
 ## Mining pattern cards
 
 Without a pattern card, a quarry digs each chunk column by column: one column from top to bottom, then the next. A pattern card makes it dig layer by layer instead. Each layer follows a path, and the next layer starts right below the block where the last one ended.

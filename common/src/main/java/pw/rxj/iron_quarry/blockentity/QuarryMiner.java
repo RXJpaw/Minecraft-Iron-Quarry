@@ -71,6 +71,9 @@ public class QuarryMiner {
     private QuarryStatus work(ServerLevel quarryWorld, BlockPos quarryPos, BlockState quarryBlockState, QuarryBlock quarryBlock) {
         QuarryBlockEntity quarryBlockEntity = this.ref;
 
+        MachineExpansionsUtil expansionsUtil = MachineExpansionsUtil.from(quarryBlockEntity);
+        if(expansionsUtil.isChunkAnchored()) this.chunkLoader.anchor(quarryWorld, ChunkPos.containing(quarryPos));
+
         ItemStack blueprintStack = quarryBlockEntity.BlueprintInventory.getItem(0);
         ItemStack drillStack = quarryBlockEntity.DrillInventory.getItem(0);
         this.resetIfDrillOrBlueprintChanged(blueprintStack, drillStack);
@@ -94,7 +97,6 @@ public class QuarryMiner {
 
         if(!Main.CONFIG.getDimensionsConfig().canMineIn(serverWorldToBreak.dimension())) return QuarryStatus.STOPPED;
 
-        MachineExpansionsUtil expansionsUtil = MachineExpansionsUtil.from(quarryBlockEntity);
         if(!expansionsUtil.canMineIn(serverWorldToBreak.dimension())) return QuarryStatus.STOPPED;
 
         this.chunkLoader.tick(serverWorldToBreak);

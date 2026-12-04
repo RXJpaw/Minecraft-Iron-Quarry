@@ -34,6 +34,9 @@ public abstract class RecipeManagerMixin {
         if(ZExpansions.INTERDIMENSIONAL.isDisabled()) {
             disabled.add(Identifier.fromNamespaceAndPath(Main.MOD_ID, "expansion_card_interdimensional"));
         }
+        if(ZExpansions.CHUNK_ANCHOR.isDisabled()) {
+            disabled.add(Identifier.fromNamespaceAndPath(Main.MOD_ID, "expansion_card_chunk_anchor"));
+        }
 
         if(disabled.isEmpty()) return preparedRecipes;
 

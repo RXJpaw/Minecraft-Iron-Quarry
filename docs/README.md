@@ -15,7 +15,7 @@ For players:
 - [Blueprints](blueprints.md): marking the area a quarry mines
 - [Drills](drills.md): mining levels, durability and enchantments
 - [Augments](augments.md): Speed, Fortune, Silk Touch and Chest Looting
-- [Expansion Cards](expansion-cards.md): mining in other dimensions and mining patterns
+- [Expansion Cards](expansion-cards.md): mining in other dimensions, keeping the quarry loaded and mining patterns
 - [Quarry Monitor](quarry-monitor.md): watching a quarry from far away
 - [Warnings and Troubleshooting](warnings.md): what each warning means and how to fix it
 - [Crafting Recipes](crafting.md): all default recipes

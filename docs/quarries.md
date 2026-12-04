@@ -95,7 +95,7 @@ While the quarry waits for energy, for space in its output or for a protected bl
 Generating new terrain is a lot of work for the server. So by default, a quarry starts generating at most one chunk every 5 seconds (modpacks and servers can change this, see [Configuration](configuration.md#worldgen)). Chunks that already exist, for example because players have been there, are not limited. If the quarry finishes chunks faster than that, for example over open air, it waits between them and its [status](#status) shows `Worldgen cooldown`.
 
 > [!IMPORTANT]
-> The quarry itself is not kept loaded. It only works while its own chunk is loaded, for example because you are nearby or because a chunk loader from another mod keeps it loaded.
+> The quarry only works while its own chunk is loaded, for example because you are nearby. To keep it working while you are away, use a [Chunk Anchor Expansion Card](expansion-cards.md#chunk-anchor-expansion-card) or a chunk loader from another mod.
 
 ## Status
 
