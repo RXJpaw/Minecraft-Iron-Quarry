@@ -7,8 +7,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.loot.LootPool;
 import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.compat.Compat;
-import pw.rxj.iron_quarry.factory.ZLootTables;
 import pw.rxj.iron_quarry.item.ZItems;
+import pw.rxj.iron_quarry.resource.ZLootTables;
 import pw.rxj.iron_quarry.resource.config.server.AugmentsConfig;
 import pw.rxj.iron_quarry.util.ReadableString;
 

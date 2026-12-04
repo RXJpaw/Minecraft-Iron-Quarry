@@ -1,4 +1,4 @@
-package pw.rxj.iron_quarry.factory;
+package pw.rxj.iron_quarry.resource;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ItemLike;
