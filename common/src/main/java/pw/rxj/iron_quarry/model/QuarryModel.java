@@ -19,8 +19,8 @@ import net.minecraft.world.item.ItemStack;
 import org.joml.Vector3f;
 import pw.rxj.iron_quarry.block.QuarryBlock;
 import pw.rxj.iron_quarry.platform.Platform;
-import pw.rxj.iron_quarry.records.TexturePosition;
 import pw.rxj.iron_quarry.render.RenderUtil;
+import pw.rxj.iron_quarry.render.TexturePosition;
 import pw.rxj.iron_quarry.types.Face;
 import pw.rxj.iron_quarry.types.IoState;
 import pw.rxj.iron_quarry.util.MachineConfiguration;
@@ -196,10 +196,10 @@ public class QuarryModel implements BlockStateModel {
             }
         }
         private void computeUVs(int spriteSize) {
-            float minU = (float) this.texturePosition.u() / spriteSize;
-            float minV = (float) this.texturePosition.v() / spriteSize;
-            float maxU = (float) (this.texturePosition.u() + this.texturePosition.width()) / spriteSize;
-            float maxV = (float) (this.texturePosition.v() + this.texturePosition.height()) / spriteSize;
+            float minU = (float) this.texturePosition.u / spriteSize;
+            float minV = (float) this.texturePosition.v / spriteSize;
+            float maxU = (float) (this.texturePosition.u + this.texturePosition.width) / spriteSize;
+            float maxV = (float) (this.texturePosition.v + this.texturePosition.height) / spriteSize;
 
             this.setUV(0, minU, minV); //top left
             this.setUV(1, minU, maxV); //bottom left
@@ -226,10 +226,10 @@ public class QuarryModel implements BlockStateModel {
         private Transparency computeTransparency() {
             if(this.material.forceTranslucent()) return Transparency.TRANSLUCENT;
 
-            float minU = (float) this.texturePosition.u() / 256;
-            float minV = (float) this.texturePosition.v() / 256;
-            float maxU = (float) (this.texturePosition.u() + this.texturePosition.width()) / 256;
-            float maxV = (float) (this.texturePosition.v() + this.texturePosition.height()) / 256;
+            float minU = (float) this.texturePosition.u / 256;
+            float minV = (float) this.texturePosition.v / 256;
+            float maxU = (float) (this.texturePosition.u + this.texturePosition.width) / 256;
+            float maxV = (float) (this.texturePosition.v + this.texturePosition.height) / 256;
 
             return this.material.sprite().contents().computeTransparency(minU, minV, maxU, maxV);
         }

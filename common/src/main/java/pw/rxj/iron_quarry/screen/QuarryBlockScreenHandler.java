@@ -231,17 +231,17 @@ public class QuarryBlockScreenHandler extends AbstractContainerMenu {
             return false;
         }
 
-        int type = item.id();
+        int type = item.id;
         if(type == 0) {
-            int faceId = item.first();
+            int faceId = item.first;
             if(faceId > 5) return false;
-            int buttonId = item.second();
+            int buttonId = item.second;
             if(buttonId > 1) return false;
 
             Face face = Face.from(faceId);
             Configuration.setIoState(face, buttonId == 0 ? this.Configuration.getNextIoState(face) : this.Configuration.getPreviousIoState(face));
         } else if(type == 1) {
-            int directionId = item.first();
+            int directionId = item.first;
             if(directionId > 1) return false;
 
             QuarryBlockEntity quarryBlockEntity = this.getQuarryBlockEntity();

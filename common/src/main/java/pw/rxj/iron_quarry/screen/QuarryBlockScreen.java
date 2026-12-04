@@ -19,9 +19,8 @@ import pw.rxj.iron_quarry.blockentity.QuarryBlockEntity;
 import pw.rxj.iron_quarry.compat.Compat;
 import pw.rxj.iron_quarry.data.QuarryOwnerComponent;
 import pw.rxj.iron_quarry.item.BlueprintItem;
-import pw.rxj.iron_quarry.records.IoOption;
-import pw.rxj.iron_quarry.records.TexturePosition;
 import pw.rxj.iron_quarry.render.RenderUtil;
+import pw.rxj.iron_quarry.render.TexturePosition;
 import pw.rxj.iron_quarry.types.Face;
 import pw.rxj.iron_quarry.types.IoState;
 import pw.rxj.iron_quarry.util.*;
@@ -69,12 +68,12 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
     private final BlockPos blockPos;
 
     private final List<IoOption> IO_OPTIONS = List.of(
-            new IoOption(Face.TOP, Face.TOP, 40, 24),
-            new IoOption(Face.LEFT, Face.RIGHT, 20, 44),
-            new IoOption(Face.FRONT, Face.FRONT, 40, 44),
-            new IoOption(Face.RIGHT, Face.LEFT,60, 44),
-            new IoOption(Face.BOTTOM, Face.BOTTOM, 40, 64),
-            new IoOption(Face.BACK, Face.BACK, 60, 64)
+            IoOption.of(Face.TOP, Face.TOP, 40, 24),
+            IoOption.of(Face.LEFT, Face.RIGHT, 20, 44),
+            IoOption.of(Face.FRONT, Face.FRONT, 40, 44),
+            IoOption.of(Face.RIGHT, Face.LEFT,60, 44),
+            IoOption.of(Face.BOTTOM, Face.BOTTOM, 40, 64),
+            IoOption.of(Face.BACK, Face.BACK, 60, 64)
     );
     private final List<ManagedSlot> AUGMENT_SLOTS = new ArrayList<>();
     private final List<ManagedSlot> EXPANSION_SLOTS = new ArrayList<>();
@@ -294,9 +293,9 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
             });
 
             IO_OPTIONS.forEach(ioOption -> {
-                int bgX = ioOption.bgX();
-                int bgY = ioOption.bgY();
-                Face face = ioOption.frontFace();
+                int bgX = ioOption.bgX;
+                int bgY = ioOption.bgY;
+                Face face = ioOption.frontFace;
                 IoState ioState = MachineConfiguration.getIoState(face);
                 TexturePosition bgTexture = block.getTexturePosition(face, ioState != IoState.BLOCKED);
                 TexturePosition ioTexture = IoState.getTexturePosition(MachineConfiguration.getIoState(face));
@@ -304,19 +303,19 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
                 if(ioConfigWidth >= bgX && ioConfigHeight >= bgY){
                     RenderUtil.drawTexture(context, block.getTextureId(),
                             ioConfigX + bgX, ioConfigY + bgY,
-                            bgTexture.u(), bgTexture.v(),
-                            Math.min(bgTexture.width(), ioConfigWidth - bgX), Math.min(bgTexture.height(), ioConfigHeight - bgY));
+                            bgTexture.u, bgTexture.v,
+                            Math.min(bgTexture.width, ioConfigWidth - bgX), Math.min(bgTexture.height, ioConfigHeight - bgY));
                 }
 
                 if(ioConfigWidth >= bgX + 4 && ioConfigHeight >= bgY + 4){
                     RenderUtil.drawTexture(context, IoState.getTextureId(),
                             ioConfigX + bgX + 4, ioConfigY + bgY + 4,
-                            ioTexture.u(), ioTexture.v(),
-                            Math.min(ioTexture.width(), ioConfigWidth - (bgX + 4)), Math.min(ioTexture.height(), ioConfigHeight - (bgY + 4)));
+                            ioTexture.u, ioTexture.v,
+                            Math.min(ioTexture.width, ioConfigWidth - (bgX + 4)), Math.min(ioTexture.height, ioConfigHeight - (bgY + 4)));
 
                 }
 
-                if(TrackableZone.isMouseOver(ioConfigX + bgX, ioConfigY + bgY, bgTexture.width(), bgTexture.height(), mouseX, mouseY)) {
+                if(TrackableZone.isMouseOver(ioConfigX + bgX, ioConfigY + bgY, bgTexture.width, bgTexture.height, mouseX, mouseY)) {
                     drawIoHighlight(context, ioConfigX + bgX, ioConfigY + bgY);
                 }
             });
@@ -439,8 +438,8 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
         if(IoConfig.isUsed()) {
             IO_OPTIONS.forEach(ioOption -> {
                 TrackableZone.Zone ioButtonZone = TrackableZone.Zone.from(
-                        IoConfig.zone.x + ioOption.bgX(),
-                        IoConfig.zone.y + ioOption.bgY(),
+                        IoConfig.zone.x + ioOption.bgX,
+                        IoConfig.zone.y + ioOption.bgY,
                         16,
                         16
                 );
@@ -450,7 +449,7 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
                 if(ioButton.isMouseOver()) {
                     this.minecraft.getCameraEntity().playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.2F, 1.0F);
 
-                    Optional<Byte> id = QuarryBlockScreenHandler.Buttons.toByte(0, ioOption.frontFace().getId(), button);
+                    Optional<Byte> id = QuarryBlockScreenHandler.Buttons.toByte(0, ioOption.frontFace.getId(), button);
                     if(id.isEmpty()) return;
 
                     this.minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id.get());
@@ -495,5 +494,23 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
 
     public static void drawIoHighlight(GuiGraphicsExtractor context, int x, int y) {
         context.fillGradient(x, y, x + 16, y + 16, 1612718112, 1612718112);
+    }
+
+    private static class IoOption {
+        public final Face face;
+        public final Face frontFace;
+        public final int bgX;
+        public final int bgY;
+
+        private IoOption(Face face, Face frontFace, int bgX, int bgY) {
+            this.face = face;
+            this.frontFace = frontFace;
+            this.bgX = bgX;
+            this.bgY = bgY;
+        }
+
+        public static IoOption of(Face face, Face frontFace, int bgX, int bgY) {
+            return new IoOption(face, frontFace, bgX, bgY);
+        }
     }
 }

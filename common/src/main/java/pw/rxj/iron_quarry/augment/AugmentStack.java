@@ -1,11 +1,18 @@
-package pw.rxj.iron_quarry.records;
+package pw.rxj.iron_quarry.augment;
 
 import net.minecraft.world.item.ItemStack;
-import pw.rxj.iron_quarry.augment.ZAugments;
 import pw.rxj.iron_quarry.item.ZItemTags;
 import pw.rxj.iron_quarry.types.AugmentType;
 
-public record AugmentStack(AugmentType type, int amount) {
+public class AugmentStack {
+    public final AugmentType type;
+    public final int amount;
+
+    private AugmentStack(AugmentType type, int amount) {
+        this.type = type;
+        this.amount = amount;
+    }
+
     public static AugmentStack from(ItemStack stack) {
         int amount = stack.getCount();
 

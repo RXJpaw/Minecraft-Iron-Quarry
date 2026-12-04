@@ -1,7 +1,5 @@
 package pw.rxj.iron_quarry.util;
 
-import pw.rxj.iron_quarry.records.IndexedValue;
-
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -13,7 +11,7 @@ public class IndexedMap<K, V> {
     public IndexedMap() { }
 
     public void put(K key, V value){
-        hashMap.put(key, new IndexedValue<>(nextIndex, value));
+        hashMap.put(key, IndexedValue.of(nextIndex, value));
         nextIndex++;
     }
 
@@ -21,10 +19,10 @@ public class IndexedMap<K, V> {
         return hashMap.get(key);
     }
     public int getIndex(K key){
-        return hashMap.get(key).index();
+        return hashMap.get(key).index;
     }
     public V getValue(K key){
-        return hashMap.get(key).value();
+        return hashMap.get(key).value;
     }
 
     public List<K> keys(){

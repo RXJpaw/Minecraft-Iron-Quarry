@@ -1,7 +1,7 @@
 package pw.rxj.iron_quarry.types;
 
 import pw.rxj.iron_quarry.Main;
-import pw.rxj.iron_quarry.records.TexturePosition;
+import pw.rxj.iron_quarry.render.TexturePosition;
 
 import java.util.List;
 import net.minecraft.client.resources.model.sprite.SpriteId;
@@ -93,6 +93,6 @@ public enum IoState {
             }
         }
 
-        return new TexturePosition(u, v, 8, 8);
+        return TexturePosition.of(u, v, 8, 8);
     }
 }

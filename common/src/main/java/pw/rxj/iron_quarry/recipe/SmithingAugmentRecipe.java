@@ -1,8 +1,8 @@
 package pw.rxj.iron_quarry.recipe;
 
+import pw.rxj.iron_quarry.augment.AugmentStack;
 import pw.rxj.iron_quarry.item.AugmentItem;
 import pw.rxj.iron_quarry.item.AugmentingTemplateItem;
-import pw.rxj.iron_quarry.records.AugmentStack;
 
 import java.util.List;
 import java.util.Optional;
@@ -52,8 +52,8 @@ public class SmithingAugmentRecipe extends HandledSmithingRecipe {
         AugmentStack augmentStack = AugmentStack.from(addition.get());
         if(augmentStack == null) return List.of(preview);
 
-        augmentItem.setType(preview, augmentStack.type());
-        augmentItem.setAmount(preview, augmentStack.amount());
+        augmentItem.setType(preview, augmentStack.type);
+        augmentItem.setAmount(preview, augmentStack.amount);
 
         return List.of(preview);
     }

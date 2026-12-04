@@ -22,6 +22,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import org.jetbrains.annotations.NotNull;
+import pw.rxj.iron_quarry.augment.AugmentStack;
 import pw.rxj.iron_quarry.augment.ZAugments;
 import pw.rxj.iron_quarry.data.AugmentCapacityUpgradesComponent;
 import pw.rxj.iron_quarry.data.ZComponents;
@@ -30,7 +31,6 @@ import pw.rxj.iron_quarry.gui.TooltipInventoryData;
 import pw.rxj.iron_quarry.interfaces.*;
 import pw.rxj.iron_quarry.recipe.SmithingAugmentCapacityRecipe;
 import pw.rxj.iron_quarry.recipe.SmithingAugmentRecipe;
-import pw.rxj.iron_quarry.records.AugmentStack;
 import pw.rxj.iron_quarry.types.AugmentType;
 import pw.rxj.iron_quarry.types.DynamicText;
 import pw.rxj.iron_quarry.util.ReadableString;
@@ -208,13 +208,13 @@ public class AugmentItem extends Item implements IHandledSmithing, IHandledItemE
 
             AugmentStack augmentStack = AugmentStack.from(stack);
             if(augmentStack == null) return new SimpleContainer(template, input, addition, ItemStack.EMPTY);
-            int augmentStackAmount = augmentStack.amount();
+            int augmentStackAmount = augmentStack.amount;
 
             if(!templateItem.canUse(template, augmentStackAmount)) break;
 
             if(!this.canInsert(input, augmentStack)) break;
             this.addAmount(input, augmentStackAmount);
-            this.setType(input, augmentStack.type());
+            this.setType(input, augmentStack.type);
 
             templateItem.use(template, augmentStackAmount);
             addition.shrink(1);
@@ -289,9 +289,9 @@ public class AugmentItem extends Item implements IHandledSmithing, IHandledItemE
         int stackFreeSpace = this.getFreeSpace(stack);
 
         if(stackType.isEmpty()) return true;
-        if(!stackType.equals(augmentStack.type())) return false;
+        if(!stackType.equals(augmentStack.type)) return false;
 
-        return augmentStack.amount() <= stackFreeSpace;
+        return augmentStack.amount <= stackFreeSpace;
     }
 
     public AugmentType getType(@NotNull ItemStack stack) {

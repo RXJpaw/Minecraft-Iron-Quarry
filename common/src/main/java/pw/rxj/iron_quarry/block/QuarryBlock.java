@@ -48,7 +48,7 @@ import pw.rxj.iron_quarry.interfaces.IHandledBlockUse;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
 import pw.rxj.iron_quarry.item.ZItemTags;
 import pw.rxj.iron_quarry.platform.Platform;
-import pw.rxj.iron_quarry.records.TexturePosition;
+import pw.rxj.iron_quarry.render.TexturePosition;
 import pw.rxj.iron_quarry.resource.ResourceReloadListener;
 import pw.rxj.iron_quarry.resource.config.server.QuarryStatsConfig;
 import pw.rxj.iron_quarry.types.Face;
@@ -371,7 +371,7 @@ public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, IT
             }
         }
 
-        return new TexturePosition(u, v, 16, 16);
+        return TexturePosition.of(u, v, 16, 16);
     }
 
     @Override

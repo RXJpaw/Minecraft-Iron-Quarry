@@ -8,7 +8,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.data.ZComponents;
-import pw.rxj.iron_quarry.records.IndexedValue;
 import pw.rxj.iron_quarry.types.Face;
 import pw.rxj.iron_quarry.types.IoState;
 
@@ -59,7 +58,7 @@ public class MachineConfiguration {
         IndexedValue<Object> ioStateCheck = this.getUsedIoStates().get(ioState);
         if(ioStateCheck == null) return null;
 
-        return ioStateCheck.value();
+        return ioStateCheck.value;
     }
     public Object getLinkedIo(Face face) {
         return this.getLinkedIo(this.getIoState(face));
@@ -83,16 +82,16 @@ public class MachineConfiguration {
         if(indexedValue == null) return null;
 
         List<IoState> availableIoStates = usedIoStates.keys();
-        int ioStateIndex = indexedValue.index();
+        int ioStateIndex = indexedValue.index;
 
-        return new IndexedValue<>(ioStateIndex, availableIoStates);
+        return IndexedValue.of(ioStateIndex, availableIoStates);
     }
     public IoState getNextIoState(Face face){
         IndexedValue<List<IoState>> indexedValue = this.getAvailableIoStatesAndIndex(face);
         if(indexedValue == null) return IoState.BLOCKED;
 
-        List<IoState> availableIoStates = indexedValue.value();
-        int ioStateIndex = indexedValue.index();
+        List<IoState> availableIoStates = indexedValue.value;
+        int ioStateIndex = indexedValue.index;
 
         return ioStateIndex + 1 == availableIoStates.size() ? availableIoStates.get(0) : availableIoStates.get(ioStateIndex + 1);
     }
@@ -100,8 +99,8 @@ public class MachineConfiguration {
         IndexedValue<List<IoState>> indexedValue = this.getAvailableIoStatesAndIndex(face);
         if(indexedValue == null) return IoState.BLOCKED;
 
-        List<IoState> availableIoStates = indexedValue.value();
-        int ioStateIndex = indexedValue.index();
+        List<IoState> availableIoStates = indexedValue.value;
+        int ioStateIndex = indexedValue.index;
 
         return ioStateIndex == 0 ? availableIoStates.get(availableIoStates.size() - 1) : availableIoStates.get(ioStateIndex - 1);
     }
