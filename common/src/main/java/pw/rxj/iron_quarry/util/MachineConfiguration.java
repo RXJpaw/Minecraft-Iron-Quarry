@@ -126,7 +126,7 @@ public class MachineConfiguration {
         return config;
     }
     public void read(CompoundTag config) {
-        HashMap<Face, IoState> previousSidedIoConfig = new HashMap<>(this.SidedIoConfig);
+        Map<Face, IoState> previousSidedIoConfig = Map.copyOf(this.SidedIoConfig);
         CompoundTag sidedIoConfig = config.getCompoundOrEmpty("SidedIo");
 
         this.SidedIoConfig.clear();
@@ -142,13 +142,7 @@ public class MachineConfiguration {
             SidedIoConfig.put(face, ioState);
         }
 
-        for (Face face : Face.values()) {
-            IoState ioState = this.getIoState(face);
-
-            if(!ioState.equals(previousSidedIoConfig.getOrDefault(face, IoState.BLOCKED))) {
-                onIoUpdated(face, ioState);
-            }
-        }
+        this.notifyChangedFaces(previousSidedIoConfig);
     }
 
     //components
@@ -208,8 +202,20 @@ public class MachineConfiguration {
     public void read(@Nullable MachineConfiguration machineConfiguration) {
         if(machineConfiguration == null) return;
 
+        Map<Face, IoState> previousSidedIoConfig = Map.copyOf(this.SidedIoConfig);
         this.SidedIoConfig.clear();
         this.SidedIoConfig.putAll(machineConfiguration.SidedIoConfig);
+
+        this.notifyChangedFaces(previousSidedIoConfig);
+    }
+    private void notifyChangedFaces(Map<Face, IoState> previousSidedIoConfig) {
+        for (Face face : Face.values()) {
+            IoState ioState = this.getIoState(face);
+
+            if(!ioState.equals(previousSidedIoConfig.getOrDefault(face, IoState.BLOCKED))) {
+                onIoUpdated(face, ioState);
+            }
+        }
     }
     public MachineConfiguration snapshot() {
         return new MachineConfiguration(Map.copyOf(this.SidedIoConfig));
