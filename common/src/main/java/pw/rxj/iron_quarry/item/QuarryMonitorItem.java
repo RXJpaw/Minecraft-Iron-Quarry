@@ -193,7 +193,8 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
         if(ZUtil.getBlockOrItem(stack) instanceof QuarryMonitorItem quarryMonitorItem) {
             boolean held = playerEntity.getMainHandItem() == stack || playerEntity.getOffhandItem() == stack;
             long updateInterval = held ? HELD_UPDATE_INTERVAL : INVENTORY_UPDATE_INTERVAL;
-            if(System.currentTimeMillis() - quarryMonitorItem.getCachedTimestamp(stack) < updateInterval) return;
+            long elapsed = System.currentTimeMillis() - quarryMonitorItem.getCachedTimestamp(stack);
+            if(elapsed >= 0 && elapsed < updateInterval) return;
 
             boolean inRange = quarryMonitorItem.isInRange(minecraftServer, stack, world, playerEntity.position());
             quarryMonitorItem.setOutOfRange(stack, !inRange);
