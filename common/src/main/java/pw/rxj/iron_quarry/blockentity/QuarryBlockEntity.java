@@ -244,7 +244,11 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
     //World Ticking
     private boolean deferringChanges = false;
     private boolean hasDeferredChanges = false;
+    private long lastTickTimestamp = -1;
 
+    public long getLastTickTimestamp() {
+        return this.lastTickTimestamp;
+    }
     @Override
     public void setChanged() {
         if(this.deferringChanges) {
@@ -274,6 +278,7 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
         QuarryBlock thisBlock = thisBlockEntity.getQuarryBlock();
         if(thisBlock == null) return;
 
+        thisBlockEntity.lastTickTimestamp = System.currentTimeMillis();
         thisBlockEntity.attemptCharge();
         thisBlockEntity.attemptPushIo(IoState.ORANGE);
 

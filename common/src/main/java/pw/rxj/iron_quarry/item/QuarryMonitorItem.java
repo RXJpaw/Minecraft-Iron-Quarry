@@ -201,7 +201,7 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
 
             QuarryBlockEntity quarryBlockEntity = inRange ? quarryMonitorItem.fetchQuarryBlockEntity(minecraftServer, stack) : null;
 
-            if(quarryBlockEntity == null) {
+            if(quarryBlockEntity == null || quarryBlockEntity.getLastTickTimestamp() == -1) {
                 quarryMonitorItem.clearCachedQuarry(stack);
             } else {
                 quarryMonitorItem.setCachedQuarry(stack, quarryBlockEntity);
@@ -315,6 +315,9 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
         QuarryBlock quarryBlock = blockEntity.getQuarryBlock();
         if(quarryBlock == null) return;
 
+        long lastTickTimestamp = blockEntity.getLastTickTimestamp();
+        if(this.hasCachedQuarry(stack) && this.getCachedTimestamp(stack) == lastTickTimestamp) return;
+
         DataComponentMap components = blockEntity.collectComponents();
 
         ItemStack itemStack = new ItemStack(quarryBlock);
@@ -329,7 +332,7 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
         itemStack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(QuarryBlock.FACING, blockEntity.getBlockState()));
 
         stack.set(ZComponents.QUARRY_MONITOR_CACHED_QUARRY, ItemStackTemplate.fromNonEmptyStack(itemStack));
-        stack.set(ZComponents.QUARRY_MONITOR_CACHED_TIMESTAMP, System.currentTimeMillis());
+        stack.set(ZComponents.QUARRY_MONITOR_CACHED_TIMESTAMP, lastTickTimestamp);
 
         QuarryOwnerComponent owner = blockEntity.getOwner();
         if(owner != null) {
