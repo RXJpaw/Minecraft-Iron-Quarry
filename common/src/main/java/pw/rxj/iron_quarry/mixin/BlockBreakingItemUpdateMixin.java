@@ -24,6 +24,6 @@ public abstract class BlockBreakingItemUpdateMixin {
         if(player == null) return;
 
         ItemStack mainHandStack = player.getMainHandItem();
-        if(ISilentComponentUpdate.isSilent(this.destroyingItem, mainHandStack)) this.destroyingItem = mainHandStack;
+        if(ISilentComponentUpdate.isSilentForHolder(this.destroyingItem, mainHandStack)) this.destroyingItem = mainHandStack;
     }
 }

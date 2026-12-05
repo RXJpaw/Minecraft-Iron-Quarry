@@ -211,7 +211,14 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
 
     //Silent Updates
     @Override
-    public boolean isSilentComponentUpdate(ItemStack oldStack, ItemStack newStack) {
+    public boolean isSilentHeldItemUpdate(ItemStack oldStack, ItemStack newStack) {
+        return this.matchesWithoutCache(oldStack, newStack);
+    }
+    @Override
+    public boolean isSilentBystanderUpdate(ItemStack oldStack, ItemStack newStack) {
+        return this.matchesWithoutCache(oldStack, newStack);
+    }
+    private boolean matchesWithoutCache(ItemStack oldStack, ItemStack newStack) {
         return ItemStack.matches(this.withoutCache(oldStack), this.withoutCache(newStack));
     }
     private ItemStack withoutCache(ItemStack stack) {

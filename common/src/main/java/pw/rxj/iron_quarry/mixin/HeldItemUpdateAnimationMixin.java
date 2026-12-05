@@ -24,9 +24,9 @@ public abstract class HeldItemUpdateAnimationMixin {
         if(player == null) return;
 
         ItemStack mainHandStack = player.getMainHandItem();
-        if(ISilentComponentUpdate.isSilent(this.mainHandItem, mainHandStack)) this.mainHandItem = mainHandStack;
+        if(ISilentComponentUpdate.isSilentForHolder(this.mainHandItem, mainHandStack)) this.mainHandItem = mainHandStack;
 
         ItemStack offHandStack = player.getOffhandItem();
-        if(ISilentComponentUpdate.isSilent(this.offHandItem, offHandStack)) this.offHandItem = offHandStack;
+        if(ISilentComponentUpdate.isSilentForHolder(this.offHandItem, offHandStack)) this.offHandItem = offHandStack;
     }
 }

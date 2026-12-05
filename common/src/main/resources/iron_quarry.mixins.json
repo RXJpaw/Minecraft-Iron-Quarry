@@ -6,6 +6,7 @@
     "mixins": [
         "BootstrapResourceMixin",
         "BootstrapServerMixin",
+        "EquipmentUpdateBroadcastMixin",
         "GrindstoneInsertionMixin",
         "GrindstoneScreenHandlerMixin",
         "RecipeManagerMixin",
