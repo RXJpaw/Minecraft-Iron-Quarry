@@ -195,36 +195,46 @@ public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, IT
     @Override
     public InteractionResult handleBlockUse(Player player, Level world, InteractionHand hand, BlockHitResult hitResult) {
         BlockPos blockPos = hitResult.getBlockPos();
-        Direction side = hitResult.getDirection();
 
         BlockEntity blockEntity = world.getBlockEntity(blockPos);
         BlockState blockState = world.getBlockState(blockPos);
         ItemStack stack = player.getItemInHand(hand);
 
-        if (blockEntity instanceof QuarryBlockEntity quarryBlockEntity) {
-            if(stack.is(ZItemTags.C_WRENCHES)) {
-                if(!world.isClientSide()) {
-                    if(player.isSecondaryUseActive()) {
-                        this.dismantle(world, blockPos, blockState, player, stack);
-                    } else {
-                        MachineConfiguration Configuration = quarryBlockEntity.Configuration;
-                        Face face = Face.from(side, blockState.getValue(FACING));
+        if (blockEntity instanceof QuarryBlockEntity && stack.is(ZItemTags.C_WRENCHES) && player.isSecondaryUseActive()) {
+            if(!world.isClientSide()) this.dismantle(world, blockPos, blockState, player, stack);
 
-                        Configuration.setIoState(face, Configuration.getNextIoState(face));
-                    }
-                }
-
-                return InteractionResult.SUCCESS;
-            } else if(stack.getItem() instanceof QuarryMonitorItem) {
-                return InteractionResult.PASS;
-            } else if(!player.isSecondaryUseActive()) {
-                if(!world.isClientSide()) player.openMenu(blockState.getMenuProvider(world, blockPos));
-
-                return InteractionResult.SUCCESS;
-            }
+            return InteractionResult.SUCCESS;
         }
 
         return InteractionResult.PASS;
+    }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if(stack.getItem() instanceof QuarryMonitorItem) return InteractionResult.PASS;
+
+        if(stack.is(ZItemTags.C_WRENCHES) && player.getAbilities().mayBuild) {
+            if(!world.isClientSide() && world.getBlockEntity(pos) instanceof QuarryBlockEntity quarryBlockEntity) {
+                MachineConfiguration Configuration = quarryBlockEntity.Configuration;
+                Face face = Face.from(hitResult.getDirection(), state.getValue(FACING));
+
+                Configuration.setIoState(face, Configuration.getNextIoState(face));
+            }
+
+            return InteractionResult.SUCCESS;
+        }
+
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if(!world.isClientSide()) {
+            MenuProvider menuProvider = state.getMenuProvider(world, pos);
+            if(menuProvider != null) player.openMenu(menuProvider);
+        }
+
+        return InteractionResult.SUCCESS;
     }
 
     private void dismantle(Level world, BlockPos blockPos, BlockState blockState, Player player, ItemStack stack) {
