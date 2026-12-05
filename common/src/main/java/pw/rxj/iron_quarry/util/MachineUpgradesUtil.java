@@ -93,7 +93,7 @@ public class MachineUpgradesUtil {
         return 1 + this.getFortuneLevel() * ZAugments.FORTUNE.getEnergyPerLevel();
     }
     public float getSpeedMultiplier() {
-        return Math.min(this.speedMultiplier / this.slowness, ZAugments.SPEED.getSpeedLimit());
+        return Math.min(this.speedMultiplier, ZAugments.SPEED.getSpeedLimit()) / this.slowness;
     }
     public float getSpeedEnergyMultiplier() {
         float speedBonus = this.speedMultiplier - 1;
