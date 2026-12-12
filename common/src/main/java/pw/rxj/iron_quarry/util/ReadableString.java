@@ -1,10 +1,18 @@
 package pw.rxj.iron_quarry.util;
 
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import pw.rxj.iron_quarry.Global;
 import pw.rxj.iron_quarry.render.Cuboid;
 import pw.rxj.iron_quarry.types.DynamicText;
-import com.mojang.blaze3d.platform.InputConstants;
+
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
@@ -14,22 +22,20 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import net.minecraft.client.KeyMapping;
-import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.Style;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.phys.Vec3;
 
 public class ReadableString {
     public static Component ERROR = Component.nullToEmpty("<error>");
+    private static final double MAX_DECIMAL_DISTANCE = 100.0;
 
-    public static DecimalFormat getDecimalFormatter(String pattern) {
-        return new DecimalFormat(pattern, DecimalFormatSymbols.getInstance(Locale.ROOT));
-    }
     public static <T extends Number> String intFrom(T number) {
         DecimalFormat formatter = new DecimalFormat("#,##0", DecimalFormatSymbols.getInstance(Locale.ROOT));
+
+        return formatter.format(number);
+    }
+    public static <T extends Number> String decimalFrom(T number, int decimals) {
+        DecimalFormat formatter = new DecimalFormat("#,##0", DecimalFormatSymbols.getInstance(Locale.ROOT));
+        formatter.setMinimumFractionDigits(decimals);
+        formatter.setMaximumFractionDigits(decimals);
 
         return formatter.format(number);
     }
@@ -130,6 +136,12 @@ public class ReadableString {
         } else {
             return Component.translatable("time.unit.c.day.plural", seconds / 86_400);
         }
+    }
+    public static MutableComponent toDistance(double distance) {
+        double decimalDistance = Math.round(distance * 10.0) / 10.0;
+        String text = decimalDistance < MAX_DECIMAL_DISTANCE ? decimalFrom(decimalDistance, 1) : intFrom(Math.round(distance));
+
+        return Component.translatable("distance.unit.c.meter", text);
     }
 
     public static MutableComponent translatable(String key, Object... args) {

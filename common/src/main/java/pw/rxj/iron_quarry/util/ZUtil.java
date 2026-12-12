@@ -41,15 +41,15 @@ public class ZUtil {
     }
 
     public static String expandableFixedFloat(float input) {
-        if(Minecraft.getInstance().hasShiftDown()) return ReadableString.getDecimalFormatter("#,##0.00").format(input);
+        if(Minecraft.getInstance().hasShiftDown()) return ReadableString.decimalFrom(input, 2);
 
         float inputAbs = Math.abs(input);
         String inputSign = input >= 0 ? "" : "-";
 
-        String _10 = ReadableString.getDecimalFormatter("#,##0.00").format(inputAbs);
+        String _10 = ReadableString.decimalFrom(inputAbs, 2);
         if(_10.length() <= 4) return inputSign + _10;
 
-        String _100 = ReadableString.getDecimalFormatter("#,##0.0").format(inputAbs);
+        String _100 = ReadableString.decimalFrom(inputAbs, 1);
         if(_100.length() <= 4) return inputSign + _100;
 
         return ReadableString.cIntFrom(input);
