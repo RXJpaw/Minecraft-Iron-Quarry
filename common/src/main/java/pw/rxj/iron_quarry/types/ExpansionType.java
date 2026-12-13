@@ -6,7 +6,8 @@ import pw.rxj.iron_quarry.expansion.ZExpansions;
 public enum ExpansionType {
     INTERDIMENSIONAL("interdimensional"),
     CHUNK_ANCHOR("chunk_anchor"),
-    MINING_PATTERN("mining_pattern");
+    MINING_PATTERN("mining_pattern"),
+    VOID_FILTER("void_filter");
 
     private final String name;
 
@@ -23,6 +24,7 @@ public enum ExpansionType {
             case INTERDIMENSIONAL -> ZExpansions.INTERDIMENSIONAL;
             case CHUNK_ANCHOR -> ZExpansions.CHUNK_ANCHOR;
             case MINING_PATTERN -> ZExpansions.MINING_PATTERN;
+            case VOID_FILTER -> ZExpansions.VOID_FILTER;
         };
     }
 }

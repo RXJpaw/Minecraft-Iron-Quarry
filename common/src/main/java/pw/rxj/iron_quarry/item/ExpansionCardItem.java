@@ -19,7 +19,7 @@ public class ExpansionCardItem extends Item implements IModifyCreativeTabEntries
     private final ExpansionType type;
     private final @Nullable MiningPattern miningPattern;
 
-    private ExpansionCardItem(Item.Properties settings, ExpansionType type, @Nullable MiningPattern miningPattern) {
+    protected ExpansionCardItem(Item.Properties settings, ExpansionType type, @Nullable MiningPattern miningPattern) {
         super(settings);
 
         this.type = type;
@@ -27,6 +27,7 @@ public class ExpansionCardItem extends Item implements IModifyCreativeTabEntries
     }
     public static ExpansionCardItem of(Item.Properties settings, ExpansionType type) {
         if(type == ExpansionType.MINING_PATTERN) throw new IllegalArgumentException("Mining pattern expansion cards have to be created with ExpansionCardItem#ofMiningPattern.");
+        if(type == ExpansionType.VOID_FILTER) throw new IllegalArgumentException("Void filter expansion cards have to be created with VoidFilterExpansionCardItem#of.");
 
         return new ExpansionCardItem(settings, type, null);
     }
@@ -45,6 +46,9 @@ public class ExpansionCardItem extends Item implements IModifyCreativeTabEntries
 
         return this.miningPattern;
     }
+    public boolean isDisabled() {
+        return this.type.getExpansion().isDisabled();
+    }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay displayComponent, Consumer<Component> textConsumer, TooltipFlag options) {
@@ -55,17 +59,20 @@ public class ExpansionCardItem extends Item implements IModifyCreativeTabEntries
             textConsumer.accept(ReadableString.translatable("item.iron_quarry.expansion.lore.benefit." + this.type.getName()));
         }
 
-        if(this.type.getExpansion().isDisabled()) {
+        this.appendTypeTooltip(stack, textConsumer);
+
+        if(this.isDisabled()) {
             MutableComponent LORE_DISABLED = ReadableString.translatable("item.iron_quarry.lore.disabled");
 
             textConsumer.accept(ReadableString.space());
             textConsumer.accept(LORE_DISABLED);
         }
     }
+    protected void appendTypeTooltip(ItemStack stack, Consumer<Component> textConsumer) { }
 
     @Override
     public void modifyCreativeTabEntries(CreativeModeTab.Output entries) {
-        if(this.type.getExpansion().isDisabled()) return;
+        if(this.isDisabled()) return;
 
         entries.accept(this);
     }

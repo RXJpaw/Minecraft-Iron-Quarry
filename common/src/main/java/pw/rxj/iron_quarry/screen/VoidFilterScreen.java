@@ -1,0 +1,285 @@
+package pw.rxj.iron_quarry.screen;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.CommonColors;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
+import pw.rxj.iron_quarry.Main;
+import pw.rxj.iron_quarry.data.VoidFilterComponent;
+import pw.rxj.iron_quarry.gui.CustomTooltipData;
+import pw.rxj.iron_quarry.gui.TooltipVoidFilterData;
+import pw.rxj.iron_quarry.render.RenderUtil;
+import pw.rxj.iron_quarry.types.VoidFilterMode;
+import pw.rxj.iron_quarry.util.ReadableString;
+import pw.rxj.iron_quarry.util.TrackableZone;
+import pw.rxj.iron_quarry.util.ZUtil;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHandler> {
+    private static final Identifier INVENTORY_LOCATION = Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/gui/void_filter_interface.png");
+    private static final Identifier TAG_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/tag");
+    private static final Identifier SWITCH_DESTROY_LISTED_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/switch_destroy_listed");
+    private static final Identifier SWITCH_KEEP_LISTED_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/switch_keep_listed");
+
+    private static final int MAX_MATCH_OPTION_WIDTH = 200;
+    private static final int MATCH_OPTION_LINES = 7;
+    private static final String TRUNCATION = "…";
+
+    private final TrackableZone ModeButton = TrackableZone.empty();
+
+    private @Nullable Holder<Item> tooltipWidthItem = null;
+    private int tooltipWidth = 0;
+    private @Nullable TagKey<Item> tagItemsTag = null;
+    private int tagItemsSlot = -1;
+    private int tagItemsRow = 0;
+
+    public VoidFilterScreen(VoidFilterScreenHandler handler, Inventory inventory, Component title) {
+        super(handler, inventory, title, 176, 114 + VoidFilterComponent.ROWS * 18);
+
+        this.inventoryLabelY = this.imageHeight - 94;
+    }
+
+    @Override
+    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+        super.extractBackground(context, mouseX, mouseY, delta);
+
+        int backgroundX = this.leftPos;
+        int backgroundY = this.topPos;
+
+        RenderUtil.drawTexture(context, INVENTORY_LOCATION, backgroundX, backgroundY, 0, 0, this.imageWidth, this.imageHeight);
+
+        //Mode Button
+        ModeButton.consume(TrackableZone.Zone.from(backgroundX + this.imageWidth - 8 - 12, backgroundY + 4, 12, 12), mouseX, mouseY);
+
+        TrackableZone.Zone zone = ModeButton.zone;
+        RenderUtil.drawSprite(context, ModeButton.isMouseOver(mouseX, mouseY) ? QuarryBlockScreen.BUTTON_HIGHLIGHTED_SPRITE : QuarryBlockScreen.BUTTON_SPRITE, zone.x, zone.y, zone.width, zone.height);
+        RenderUtil.drawSprite(context, this.menu.getMode() == VoidFilterMode.KEEP_LISTED ? SWITCH_KEEP_LISTED_SPRITE : SWITCH_DESTROY_LISTED_SPRITE, zone.x + 1, zone.y + 1, 9, 8);
+    }
+
+    @Override
+    protected void extractLabels(GuiGraphicsExtractor context, int mouseX, int mouseY) {
+        Component modeText = ReadableString.translatable("screen.iron_quarry.void_filter." + this.menu.getMode().getName());
+        context.text(this.font, modeText, this.titleLabelX, this.titleLabelY, CommonColors.DARK_GRAY, false);
+
+        context.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, CommonColors.DARK_GRAY, false);
+    }
+
+    @Override
+    protected void extractSlot(GuiGraphicsExtractor context, Slot slot, int mouseX, int mouseY) {
+        if(!this.menu.isFilterSlot(slot.index)) {
+            super.extractSlot(context, slot, mouseX, mouseY); return;
+        }
+
+        VoidFilterComponent.Entry entry = this.menu.getEntry(slot.getContainerSlot());
+        if(entry == null) return;
+
+        ItemStack stack = slot == this.hoveredSlot ? entry.getStack() : entry.getDisplayStack();
+
+        context.item(stack, slot.x, slot.y, slot.x + slot.y * this.imageWidth);
+        context.itemDecorations(this.font, stack, slot.x, slot.y);
+        drawTagMarker(context, entry, slot.x, slot.y);
+    }
+
+    @Override
+    protected void extractTooltip(GuiGraphicsExtractor context, int mouseX, int mouseY) {
+        if(!this.isHoveringFilterSlot()) this.tagItemsSlot = -1;
+        if(!this.menu.getCarried().isEmpty()) return;
+
+        if(ModeButton.isMouseOver(mouseX, mouseY)) {
+            context.setTooltipForNextFrame(this.font, ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.switch_to_" + this.menu.getMode().toggled().getName()), mouseX, mouseY);
+        } else if(this.isHoveringFilterSlot()) {
+            VoidFilterComponent.Entry entry = this.menu.getEntry(this.hoveredSlot.getContainerSlot());
+            if(entry == null) return;
+
+            List<TagKey<Item>> tags = VoidFilterComponent.getSortedTags(entry.getItem());
+            List<Component> tooltip = new ArrayList<>();
+            tooltip.add(entry.getStack().getStyledHoverName());
+            if(this.minecraft.options.advancedItemTooltips) tooltip.add(Component.literal(entry.getItem().getRegisteredName()).withStyle(ChatFormatting.DARK_GRAY));
+            tooltip.add(ReadableString.space());
+
+            if(tags.isEmpty()) {
+                tooltip.add(ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.item"));
+                context.setComponentTooltipForNextFrame(this.font, tooltip, mouseX, mouseY); return;
+            }
+
+            this.appendMatchOptions(entry, tags, tooltip);
+
+            int width = this.getTooltipWidth(entry.getItem(), tags);
+            TagKey<Item> tag = entry.getTag();
+            TooltipVoidFilterData tooltipData = TooltipVoidFilterData.spacer(width);
+
+            tooltip.add(ReadableString.space());
+
+            if(tag == null) {
+                tooltip.add(ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.scroll"));
+            } else if(this.minecraft.hasShiftDown()) {
+                int firstRow = this.getTagItemsRow(this.hoveredSlot.getContainerSlot(), tag);
+
+                tooltip.add(this.getTagItemsLine(ZUtil.getItemsIn(tag).size(), firstRow));
+
+                tooltipData = TooltipVoidFilterData.from(tag, firstRow, width);
+            } else {
+                tooltip.add(ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.tag_items.hint"));
+            }
+
+            tooltip.add(CustomTooltipData.MARKER);
+
+            context.setTooltipForNextFrame(this.font, tooltip, Optional.of(tooltipData), mouseX, mouseY);
+        } else {
+            super.extractTooltip(context, mouseX, mouseY);
+        }
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
+        if(click.button() == 0 && ModeButton.isMouseOver((int) click.x(), (int) click.y())) {
+            this.pressModeButton();
+
+            return true;
+        }
+
+        return super.mouseClicked(click, doubled);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if(scrollY != 0 && this.isHoveringFilterSlot() && this.menu.hasEntry(this.hoveredSlot.getContainerSlot())) {
+            if(this.minecraft.hasShiftDown()) {
+                this.scrollTagItems(scrollY > 0);
+            } else {
+                this.pressCycleTagButton(this.hoveredSlot.getContainerSlot(), scrollY > 0);
+            }
+
+            return true;
+        }
+
+        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+    }
+
+    private void appendMatchOptions(VoidFilterComponent.Entry entry, List<TagKey<Item>> tags, List<Component> tooltip) {
+        int options = tags.size() + 1;
+        int selected = entry.hasTag() ? tags.indexOf(entry.getTag()) + 1 : 0;
+        int first = Mth.clamp(selected - MATCH_OPTION_LINES / 2, 0, Math.max(0, options - MATCH_OPTION_LINES));
+        int last = Math.min(options, first + MATCH_OPTION_LINES) - 1;
+
+        tooltip.add(this.getMatchesLine(selected, options));
+
+        for (int option = first; option <= last; option++) {
+            if(option == first && first > 0) {
+                tooltip.add(this.getMoreAboveLine(first + 1));
+            } else if(option == last && last < options - 1) {
+                tooltip.add(this.getMoreBelowLine(options - last));
+            } else {
+                tooltip.add(this.getMatchOptionLine(tags, option, option == selected));
+            }
+        }
+    }
+    private void scrollTagItems(boolean backwards) {
+        VoidFilterComponent.Entry entry = this.menu.getEntry(this.hoveredSlot.getContainerSlot());
+        if(entry == null || !entry.hasTag()) return;
+
+        int row = this.getTagItemsRow(this.hoveredSlot.getContainerSlot(), entry.getTag());
+        this.tagItemsRow = Mth.clamp(row + (backwards ? -1 : 1), 0, getMaxTagItemsRow(entry.getTag()));
+    }
+    private int getTagItemsRow(int slot, TagKey<Item> tag) {
+        if(slot != this.tagItemsSlot || !tag.equals(this.tagItemsTag)) {
+            this.tagItemsSlot = slot;
+            this.tagItemsTag = tag;
+            this.tagItemsRow = 0;
+        }
+
+        return this.tagItemsRow;
+    }
+    private static int getMaxTagItemsRow(TagKey<Item> tag) {
+        return Math.max(0, TooltipVoidFilterData.getRows(ZUtil.getItemsIn(tag).size()) - TooltipVoidFilterData.TAG_PREVIEW_ROWS);
+    }
+    private int getTooltipWidth(Holder<Item> item, List<TagKey<Item>> tags) {
+        if(item.equals(this.tooltipWidthItem)) return this.tooltipWidth;
+
+        int options = tags.size() + 1;
+        int width = Math.max(this.font.width(ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.scroll")), this.font.width(ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.tag_items.hint")));
+
+        for (int option = 0; option < options; option++) {
+            width = Math.max(width, this.font.width(this.getMatchesLine(option, options)));
+            width = Math.max(width, this.font.width(this.getMatchOptionLine(tags, option, true)));
+            width = Math.max(width, this.font.width(this.getMatchOptionLine(tags, option, false)));
+            width = Math.max(width, Math.max(this.font.width(this.getMoreAboveLine(option + 1)), this.font.width(this.getMoreBelowLine(option + 1))));
+        }
+        for (TagKey<Item> tag : tags) {
+            int tagItems = ZUtil.getItemsIn(tag).size();
+
+            width = Math.max(width, Math.min(tagItems, TooltipVoidFilterData.COLUMNS) * 18);
+            for (int row = 0; row <= getMaxTagItemsRow(tag); row++) {
+                width = Math.max(width, this.font.width(this.getTagItemsLine(tagItems, row)));
+            }
+        }
+
+        this.tooltipWidthItem = item;
+        this.tooltipWidth = width;
+
+        return width;
+    }
+    private Component getMatchesLine(int selected, int options) {
+        return ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.matches", selected + 1, options);
+    }
+    private Component getMatchOptionLine(List<TagKey<Item>> tags, int option, boolean selected) {
+        String name = option == 0 ? Component.translatable("screen.iron_quarry.void_filter.tooltip.matches.item").getString() : this.truncate("#" + tags.get(option - 1).location());
+
+        return ReadableString.translatable(selected ? "screen.iron_quarry.void_filter.tooltip.matches.option.selected" : "screen.iron_quarry.void_filter.tooltip.matches.option", name);
+    }
+    private Component getMoreAboveLine(int hiddenOptions) {
+        return ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.matches.more_above", hiddenOptions);
+    }
+    private Component getMoreBelowLine(int hiddenOptions) {
+        return ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.matches.more_below", hiddenOptions);
+    }
+    private Component getTagItemsLine(int tagItems, int firstRow) {
+        if(tagItems <= TooltipVoidFilterData.TAG_PREVIEW_SIZE) return ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.tag_items");
+
+        int first = firstRow * TooltipVoidFilterData.COLUMNS;
+        int last = Math.min(tagItems, first + TooltipVoidFilterData.TAG_PREVIEW_SIZE);
+
+        return ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.tag_items.range", first + 1, last, tagItems);
+    }
+    private String truncate(String text) {
+        if(this.font.width(text) <= MAX_MATCH_OPTION_WIDTH) return text;
+
+        return this.font.plainSubstrByWidth(text, MAX_MATCH_OPTION_WIDTH - this.font.width(TRUNCATION)) + TRUNCATION;
+    }
+    private boolean isHoveringFilterSlot() {
+        return this.hoveredSlot != null && this.menu.isFilterSlot(this.hoveredSlot.index);
+    }
+    private void pressModeButton() {
+        if(this.minecraft.gameMode == null || this.minecraft.getCameraEntity() == null) return;
+
+        this.minecraft.getCameraEntity().playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.2F, 1.0F);
+
+        Optional<Byte> buttonId = VoidFilterScreenHandler.Buttons.toByte(VoidFilterScreenHandler.MODE_BUTTON, 0, 0);
+        buttonId.ifPresent(id -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, id));
+    }
+    private void pressCycleTagButton(int slot, boolean backwards) {
+        if(this.minecraft.gameMode == null) return;
+
+        Optional<Byte> buttonId = VoidFilterScreenHandler.Buttons.toByte(VoidFilterScreenHandler.CYCLE_TAG_BUTTON, slot, backwards ? 1 : 0);
+        buttonId.ifPresent(id -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, id));
+    }
+
+    public static void drawTagMarker(GuiGraphicsExtractor context, VoidFilterComponent.Entry entry, int itemX, int itemY) {
+        if(entry.hasTag()) RenderUtil.drawSprite(context, TAG_SPRITE, itemX + 9, itemY, 7, 7);
+    }
+}

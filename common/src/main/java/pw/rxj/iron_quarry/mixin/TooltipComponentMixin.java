@@ -10,6 +10,8 @@ import pw.rxj.iron_quarry.gui.TooltipInventoryComponent;
 import pw.rxj.iron_quarry.gui.TooltipInventoryData;
 import pw.rxj.iron_quarry.gui.TooltipQuarryInventoryComponent;
 import pw.rxj.iron_quarry.gui.TooltipQuarryInventoryData;
+import pw.rxj.iron_quarry.gui.TooltipVoidFilterComponent;
+import pw.rxj.iron_quarry.gui.TooltipVoidFilterData;
 
 @Mixin(ClientTooltipComponent.class)
 public interface TooltipComponentMixin {
@@ -20,6 +22,8 @@ public interface TooltipComponentMixin {
             cir.setReturnValue(TooltipQuarryInventoryComponent.of(augmentInventoryData));
         } else if(data instanceof TooltipInventoryData inventoryData) {
             cir.setReturnValue(TooltipInventoryComponent.of(inventoryData));
+        } else if(data instanceof TooltipVoidFilterData voidFilterData) {
+            cir.setReturnValue(TooltipVoidFilterComponent.of(voidFilterData));
         }
     }
 }

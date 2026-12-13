@@ -37,6 +37,9 @@ public abstract class RecipeManagerMixin {
         if(ZExpansions.CHUNK_ANCHOR.isDisabled()) {
             disabled.add(Identifier.fromNamespaceAndPath(Main.MOD_ID, "expansion_card_chunk_anchor"));
         }
+        if(ZExpansions.VOID_FILTER.isDisabled()) {
+            disabled.add(Identifier.fromNamespaceAndPath(Main.MOD_ID, "expansion_card_void_filter"));
+        }
 
         if(disabled.isEmpty()) return preparedRecipes;
 

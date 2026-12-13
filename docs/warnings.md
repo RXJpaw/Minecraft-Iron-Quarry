@@ -40,6 +40,8 @@ Red warnings mean the quarry has stopped. Yellow warnings mean it still runs, bu
 
 **Some ores give no items.** The drill's mining level is too low for them. See [Mining level](drills.md#mining-level).
 
+**Some items never show up in the output.** Check the quarry for a [Void Filter Expansion Card](expansion-cards.md#void-filter-expansion-card) that destroys them.
+
 **The quarry leaves blocks behind.** That is intended. [What the quarry mines](quarries.md#what-the-quarry-mines) lists the blocks it skips.
 
 **The quarry stays on one chunk for a long time.** A large area can be very deep; the Blueprint's tooltip shows the progress. If a chunk can't be mined at all, for example because of a claim, use Next Chunk.

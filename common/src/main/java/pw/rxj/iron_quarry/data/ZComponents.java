@@ -35,6 +35,11 @@ public class ZComponents {
             .networkSynchronized(AugmentCapacityUpgradesComponent.PACKET_CODEC)
             .cacheEncoding());
 
+    public static DataComponentType<VoidFilterComponent> VOID_FILTER = register("void_filter", (builder) -> builder
+            .persistent(VoidFilterComponent.CODEC)
+            .networkSynchronized(VoidFilterComponent.PACKET_CODEC)
+            .cacheEncoding());
+
     public static DataComponentType<Boolean> BLUEPRINT_SEALED = register("blueprint_sealed", (builder) -> builder
             .persistent(Codec.BOOL)
             .networkSynchronized(ByteBufCodecs.BOOL));

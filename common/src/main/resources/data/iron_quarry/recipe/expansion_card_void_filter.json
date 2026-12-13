@@ -1,0 +1,19 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "OHO",
+        "OMO",
+        "LCL"
+    ],
+    "key": {
+        "O": "#c:obsidians/normal",
+        "H": "minecraft:hopper",
+        "M": "iron_quarry:blank_expansion_card",
+        "L": "#c:buckets/lava",
+        "C": "iron_quarry:circuit_mk2e"
+    },
+    "result": {
+        "count": 1,
+        "id": "iron_quarry:void_filter_expansion_card"
+    }
+}

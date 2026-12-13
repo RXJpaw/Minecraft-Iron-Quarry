@@ -84,7 +84,7 @@ It skips and leaves in place:
 
 A block that needs a better tool than the drill is still removed, but drops nothing (see [Mining level](drills.md#mining-level)).
 
-When the next drop doesn't fit into the output, the quarry waits. It never drops items on the ground.
+When the next drop doesn't fit into the output, the quarry waits. It never drops items on the ground. A [Void Filter Expansion Card](expansion-cards.md#void-filter-expansion-card) can destroy unwanted drops before they reach the output.
 
 ## Chunk loading
 

@@ -127,7 +127,7 @@ public class QuarryMiner {
         }
 
         List<BlockPosState> breakEffects = new ArrayList<>();
-        QuarryStatus drillStatus = this.drillQueue(threads, quarryBlock, quarryBlockState, quarryPos, serverWorldToBreak, drillStack, drillItem, upgradesUtil, breakEffects);
+        QuarryStatus drillStatus = this.drillQueue(threads, quarryBlock, quarryBlockState, quarryPos, serverWorldToBreak, drillStack, drillItem, upgradesUtil, expansionsUtil, breakEffects);
         if(!breakEffects.isEmpty()) sendBlockBreakEffectsToNearbyPlayers(serverWorldToBreak, breakEffects);
 
         return drillStatus;
@@ -272,7 +272,7 @@ public class QuarryMiner {
         return false;
     }
     private QuarryStatus drillQueue(int threads, QuarryBlock quarryBlock, BlockState quarryBlockState, BlockPos quarryPos, ServerLevel serverWorldToBreak,
-                                    ItemStack drillStack, DrillItem drillItem, MachineUpgradesUtil upgradesUtil, List<BlockPosState> breakEffects) {
+                                    ItemStack drillStack, DrillItem drillItem, MachineUpgradesUtil upgradesUtil, MachineExpansionsUtil expansionsUtil, List<BlockPosState> breakEffects) {
         boolean drilledAny = false;
 
         QuarryBlockEntity quarryBlockEntity = this.ref;
@@ -306,7 +306,7 @@ public class QuarryMiner {
             //handle special block entities
             //will only work if canDrill conditions are met! like if the container is not empty
             if(blockActress.hasKeptBlockEntity()) {
-                int lootedItems = this.lootBlockEntity(blockActress.blockEntity, threads - threadIndex, quarryBlock, upgradesUtil);
+                int lootedItems = this.lootBlockEntity(blockActress.blockEntity, threads - threadIndex, quarryBlock, upgradesUtil, expansionsUtil);
                 //not enough space in quarry inventory
                 if(lootedItems == 0) return statusAfterStall(drilledAny);
 
@@ -329,7 +329,9 @@ public class QuarryMiner {
 
             //only drop item if required mining level is present
             if(!isLiquidBlock && blockActress.isCorrectForDrops(toolComponent)) {
-                List<ItemStack> droppedStacks = blockActress.getDroppedStacks(quarryBlockState, quarryPos, mockPickaxe);
+                List<ItemStack> droppedStacks = blockActress.getDroppedStacks(quarryBlockState, quarryPos, mockPickaxe).stream()
+                        .filter(stack -> !expansionsUtil.isVoided(stack))
+                        .toList();
 
                 if(!OutputInventory.canPlaceAll(droppedStacks)) {
                     this.MiningQueue.removeFirst();
@@ -390,16 +392,16 @@ public class QuarryMiner {
 
         LootrCompat.markOpened(blockEntity, () -> this.ref.getOwnerPlayer(blockEntity.getLevel()));
     }
-    private int lootBlockEntity(BlockEntity blockEntity, int maxItems, QuarryBlock quarryBlock, MachineUpgradesUtil upgradesUtil) {
+    private int lootBlockEntity(BlockEntity blockEntity, int maxItems, QuarryBlock quarryBlock, MachineUpgradesUtil upgradesUtil, MachineExpansionsUtil expansionsUtil) {
         Container lootableContainer = this.getLootableContainer(blockEntity);
         if(lootableContainer == null) return 0;
 
-        int lootedItems = this.lootContainer(lootableContainer, maxItems, quarryBlock, upgradesUtil);
+        int lootedItems = this.lootContainer(lootableContainer, maxItems, quarryBlock, upgradesUtil, expansionsUtil);
         if(lootedItems > 0) this.markLooted(blockEntity);
 
         return lootedItems;
     }
-    private int lootContainer(Container lootableContainer, int maxItems, QuarryBlock quarryBlock, MachineUpgradesUtil upgradesUtil) {
+    private int lootContainer(Container lootableContainer, int maxItems, QuarryBlock quarryBlock, MachineUpgradesUtil upgradesUtil, MachineExpansionsUtil expansionsUtil) {
         ComplexEnergyContainer EnergyContainer = this.ref.EnergyContainer;
         ComplexInventory OutputInventory = this.ref.OutputInventory;
 
@@ -410,14 +412,16 @@ public class QuarryMiner {
             ItemStack stack = lootableContainer.getItem(slot);
             if(!this.isLootable(stack)) continue;
 
-            int insertableItems = OutputInventory.getInsertableCount(stack);
+            boolean voided = expansionsUtil.isVoided(stack);
+            int insertableItems = voided ? stack.getCount() : OutputInventory.getInsertableCount(stack);
             if(insertableItems == 0) this.ref.markOutputFull();
 
             long affordableItems = energyConsumption > 0 ? EnergyContainer.getStored() / energyConsumption : Long.MAX_VALUE;
             int items = (int) Math.min(Math.min(stack.getCount(), maxItems - lootedItems), Math.min(affordableItems, insertableItems));
             if(items <= 0) break;
 
-            OutputInventory.addItem(lootableContainer.removeItem(slot, items));
+            ItemStack lootedStack = lootableContainer.removeItem(slot, items);
+            if(!voided) OutputInventory.addItem(lootedStack);
             EnergyContainer.useEnergy(energyConsumption * items);
             lootedItems += items;
 

@@ -22,6 +22,7 @@ import pw.rxj.iron_quarry.resource.ResourceReloadListener;
 import pw.rxj.iron_quarry.resource.config.ConfigSide;
 import pw.rxj.iron_quarry.screen.ClientConfigScreen;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreen;
+import pw.rxj.iron_quarry.screen.VoidFilterScreen;
 import pw.rxj.iron_quarry.types.IoState;
 import pw.rxj.iron_quarry.util.ZUtil;
 
@@ -56,6 +57,7 @@ public class Client {
         HandledModelPredicateProperty.register();
 
         Platform.CLIENT.registerMenuScreen(Main.QUARRY_BLOCK_SCREEN_HANDLER, QuarryBlockScreen::new);
+        Platform.CLIENT.registerMenuScreen(Main.VOID_FILTER_SCREEN_HANDLER, VoidFilterScreen::new);
         Platform.CLIENT.registerConfigScreen(ClientConfigScreen::new);
 
         ZNetwork.registerClient();

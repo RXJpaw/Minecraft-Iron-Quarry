@@ -9,11 +9,13 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.block.QuarryBlock;
 import pw.rxj.iron_quarry.blockentity.QuarryBlockEntity;
+import pw.rxj.iron_quarry.data.VoidFilterComponent;
 import pw.rxj.iron_quarry.item.ExpansionCardItem;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreenHandler;
 import pw.rxj.iron_quarry.types.MiningPattern;
 
+import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.function.Consumer;
@@ -23,6 +25,8 @@ public class MachineExpansionsUtil {
     private boolean isChunkAnchored = false;
     private boolean hasLockedExpansions = false;
     private final EnumSet<MiningPattern> miningPatterns = EnumSet.noneOf(MiningPattern.class);
+    private final List<VoidFilterComponent> destroyFilters = new ArrayList<>();
+    private final List<VoidFilterComponent> keepFilters = new ArrayList<>();
     private final @Nullable ResourceKey<Level> quarryWorldKey;
 
     private MachineExpansionsUtil() {
@@ -39,12 +43,13 @@ public class MachineExpansionsUtil {
                     this.hasLockedExpansions = true; continue;
                 }
 
-                if(expansionCardItem.getType().getExpansion().isDisabled()) continue;
+                if(expansionCardItem.isDisabled()) continue;
 
                 switch (expansionCardItem.getType()) {
                     case INTERDIMENSIONAL -> this.isInterdimensional = true;
                     case CHUNK_ANCHOR -> this.isChunkAnchored = true;
                     case MINING_PATTERN -> this.miningPatterns.add(expansionCardItem.getMiningPattern());
+                    case VOID_FILTER -> this.addVoidFilter(VoidFilterComponent.from(stack));
                 }
             }
         }
@@ -73,6 +78,14 @@ public class MachineExpansionsUtil {
     private static @Nullable ResourceKey<Level> dimensionOf(@Nullable Level world) {
         return world == null ? null : world.dimension();
     }
+    private void addVoidFilter(VoidFilterComponent voidFilter) {
+        if(voidFilter.isEmpty()) return;
+
+        switch (voidFilter.getMode()) {
+            case DESTROY_LISTED -> this.destroyFilters.add(voidFilter);
+            case KEEP_LISTED -> this.keepFilters.add(voidFilter);
+        }
+    }
 
     public boolean isInterdimensional() {
         return this.isInterdimensional;
@@ -87,6 +100,12 @@ public class MachineExpansionsUtil {
         if(this.miningPatterns.isEmpty()) return MiningPattern.COLUMN;
 
         return List.copyOf(this.miningPatterns).get(Math.floorMod(chunkPos.x() + chunkPos.z(), this.miningPatterns.size()));
+    }
+
+    public boolean isVoided(ItemStack stack) {
+        if(this.destroyFilters.stream().anyMatch(voidFilter -> voidFilter.matches(stack))) return true;
+
+        return !this.keepFilters.isEmpty() && this.keepFilters.stream().noneMatch(voidFilter -> voidFilter.matches(stack));
     }
 
     public boolean hasLockedExpansions() {

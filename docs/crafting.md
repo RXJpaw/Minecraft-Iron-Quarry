@@ -322,6 +322,16 @@ S C S
 
 `H` 4× Creaking Heart, `L` 1× Lodestone, `M` 1× Blank Expansion Card, `S` 2× Heart of the Sea, `C` 1× Divine Circuit Board.
 
+#### Void Filter Expansion Card
+
+```
+O H O
+O M O
+L C L
+```
+
+`O` 4× Obsidian, `H` 1× Hopper, `M` 1× Blank Expansion Card, `L` 2× Lava Bucket, `C` 1× Refined Circuit Board.
+
 ## Quarry Monitors
 
 Each monitor is crafted from the one before it (see [Quarry Monitor](quarry-monitor.md#the-four-monitors)).

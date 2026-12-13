@@ -9,6 +9,8 @@ public class ExpansionsConfig {
     public final Interdimensional interdimensional = new Interdimensional();
     @Comment("Chunk Anchor Expansion Card: Keeps the quarry's chunk loaded and ticking like /forceload, even without players nearby.")
     public final ChunkAnchor chunkAnchor = new ChunkAnchor();
+    @Comment("Void Filter Expansion Card: Destroys items before they enter the quarry's output inventory, based on a list set in the card.")
+    public final VoidFilter voidFilter = new VoidFilter();
     @Comment("Snake Pattern Expansion Card: Quarries mine each layer along a random winding path instead of column by column.")
     public final SnakePattern snakePattern = new SnakePattern();
     @Comment("Gilbert Pattern Expansion Card: Quarries mine each layer along a space-filling curve instead of column by column.")
@@ -27,6 +29,14 @@ public class ExpansionsConfig {
         public final boolean enabled;
 
         public ChunkAnchor() {
+            this.enabled = true;
+        }
+    }
+    public static class VoidFilter {
+        @Comment("Turns the expansion card on: If false, it has no effect, is hidden from the creative inventory and can't be crafted.")
+        public final boolean enabled;
+
+        public VoidFilter() {
             this.enabled = true;
         }
     }
@@ -59,6 +69,9 @@ public class ExpansionsConfig {
         }
         public ExpansionsConfig.ChunkAnchor getChunkAnchor() {
             return this.getServer().expansions.chunkAnchor;
+        }
+        public ExpansionsConfig.VoidFilter getVoidFilter() {
+            return this.getServer().expansions.voidFilter;
         }
         public ExpansionsConfig.SnakePattern getSnakePattern() {
             return this.getServer().expansions.snakePattern;

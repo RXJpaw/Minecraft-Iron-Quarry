@@ -5,6 +5,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
@@ -46,6 +47,7 @@ import pw.rxj.iron_quarry.resource.ZLootTables;
 import pw.rxj.iron_quarry.resource.config.ConfigHandler;
 import pw.rxj.iron_quarry.resource.config.ConfigSide;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreenHandler;
+import pw.rxj.iron_quarry.screen.VoidFilterScreenHandler;
 import pw.rxj.iron_quarry.util.ZUtil;
 
 public class Main {
@@ -69,6 +71,7 @@ public class Main {
 	public static final ConfigHandler CONFIG = ConfigHandler.bake(Platform.LOADER.getConfigDir().resolve(MOD_ID));
 
 	public static final MenuType<QuarryBlockScreenHandler> QUARRY_BLOCK_SCREEN_HANDLER = Platform.MENU.createMenuType(QuarryBlockScreenHandler::new, QuarryBlockScreenData.PACKET_CODEC);
+	public static final MenuType<VoidFilterScreenHandler> VOID_FILTER_SCREEN_HANDLER = Platform.MENU.createMenuType(VoidFilterScreenHandler::new, InteractionHand.STREAM_CODEC);
 
 	public static final ResourceKey<CreativeModeTab> ITEM_GROUP = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MOD_ID, "universal"));
 
@@ -143,6 +146,7 @@ public class Main {
 		});
 
 		Platform.REGISTRY.register(Registries.MENU, Identifier.fromNamespaceAndPath(MOD_ID, "quarry_block_screen_handler"), () -> QUARRY_BLOCK_SCREEN_HANDLER);
+		Platform.REGISTRY.register(Registries.MENU, Identifier.fromNamespaceAndPath(MOD_ID, "void_filter_screen_handler"), () -> VOID_FILTER_SCREEN_HANDLER);
 
 		Platform.REGISTRY.register(Registries.RECIPE_SERIALIZER, Identifier.fromNamespaceAndPath(MOD_ID, "handled_crafting_recipe"), () -> HandledCraftingRecipe.SERIALIZER);
 		Platform.REGISTRY.register(Registries.RECIPE_SERIALIZER, Identifier.fromNamespaceAndPath(MOD_ID, "smithing_augment"), () -> SmithingAugmentRecipe.SERIALIZER);
