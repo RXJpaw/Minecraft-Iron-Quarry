@@ -25,7 +25,7 @@ public abstract class MouseScrollMixin {
 
         ItemStack stack = this.minecraft.player.getItemInHand(InteractionHand.MAIN_HAND);
         if (ZUtil.getBlockOrItem(stack) instanceof IHandledMainHandScroll handledMainHandScroll) {
-            if(handledMainHandScroll.handleMainHandScroll(this.minecraft.player, stack, ScrollDirection.from(vertical))) ci.cancel();
+            if(handledMainHandScroll.handleMainHandScroll(this.minecraft.player, stack, ScrollDirection.from(ZUtil.getScrollAmount(horizontal, vertical)))) ci.cancel();
         }
     }
 }

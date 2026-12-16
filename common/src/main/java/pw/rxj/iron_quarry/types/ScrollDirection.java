@@ -13,8 +13,8 @@ public enum ScrollDirection {
         this.name = name;
     }
 
-    public static ScrollDirection from(double signum) {
-        return switch ((int) signum) {
+    public static ScrollDirection from(double scroll) {
+        return switch ((int) Math.signum(scroll)) {
             case 1 -> FORWARDS;
             case -1 -> BACKWARDS;
             default -> UNKNOWN;
