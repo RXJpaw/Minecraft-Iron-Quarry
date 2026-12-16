@@ -124,13 +124,14 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
         if(stack.isEmpty()) return null;
 
         VoidFilterComponent.Entry storedEntry = this.getVoidFilter().getEntry(slot);
-        if(storedEntry != null && stack.is(storedEntry.getItem())) return storedEntry;
+        if(storedEntry != null && ItemStack.isSameItem(stack, storedEntry.getStack())) return storedEntry;
 
         return VoidFilterComponent.Entry.of(stack.typeHolder(), null);
     }
     public List<TagKey<Item>> getTagOptions(int slot) {
         VoidFilterComponent.Entry entry = this.getEntry(slot);
         if(entry == null) return List.of();
+        if(entry.isMissingItem()) return entry.hasTag() ? List.of(entry.getTag()) : List.of();
 
         List<TagKey<Item>> tags = new ArrayList<>(ZUtil.getSortedTags(entry.getItem()));
         TagKey<Item> staleTag = this.staleTags.get(slot);
@@ -171,7 +172,7 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
     }
     private boolean cycleTag(int slot, boolean backwards) {
         VoidFilterComponent.Entry entry = this.getEntry(slot);
-        if(entry == null) return false;
+        if(entry == null || entry.isMissingItem()) return false;
 
         List<TagKey<Item>> tags = this.getTagOptions(slot);
         if(tags.isEmpty()) return false;
@@ -184,7 +185,8 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
     }
     private boolean containsItem(ItemStack stack) {
         for (int slot = 0; slot < VoidFilterComponent.SIZE; slot++) {
-            if(ItemStack.isSameItem(this.FilterInventory.getItem(slot), stack)) return true;
+            VoidFilterComponent.Entry entry = this.getEntry(slot);
+            if(entry != null && stack.is(entry.getItem())) return true;
         }
 
         return false;

@@ -81,7 +81,7 @@ public class MachineExpansionsUtil {
         return world == null ? null : world.dimension();
     }
     private void addVoidFilter(VoidFilterComponent voidFilter) {
-        if(voidFilter.isEmpty()) return;
+        if(!voidFilter.hasUsableEntries()) return;
         if(voidFilter.hasChangedTags()) {
             this.hasInactiveVoidFilters = true; return;
         }

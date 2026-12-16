@@ -69,6 +69,9 @@ public class VoidFilterComponent {
     }
 
     //Filtering
+    public boolean hasUsableEntries() {
+        return this.entries.values().stream().anyMatch(Entry::isUsable);
+    }
     public boolean matches(ItemStack stack) {
         return this.entries.values().stream().anyMatch(entry -> entry.matches(stack));
     }
@@ -125,12 +128,12 @@ public class VoidFilterComponent {
             int slot = buf.readVarInt();
             if(slot < 0 || slot >= SIZE) throw new DecoderException("Invalid void filter slot: " + slot);
 
-            Holder<Item> item = Item.STREAM_CODEC.decode(buf);
+            Identifier itemId = Identifier.STREAM_CODEC.decode(buf);
             TagKey<Item> tag = buf.readBoolean() ? TagKey.create(Registries.ITEM, Identifier.STREAM_CODEC.decode(buf)) : null;
             Integer tagHash = null;
             if(tag != null && buf.readBoolean()) tagHash = buf.readInt();
 
-            Entry entry = Entry.of(item, tag, tagHash);
+            Entry entry = Entry.of(itemId, tag, tagHash);
             if(!entry.isAir()) slots.put(slot, entry);
         }
 
@@ -145,7 +148,7 @@ public class VoidFilterComponent {
             Integer tagHash = entry.getSecond().getTagHash();
 
             buf.writeVarInt(entry.getFirst());
-            Item.STREAM_CODEC.encode(buf, entry.getSecond().getItem());
+            Identifier.STREAM_CODEC.encode(buf, entry.getSecond().getItemId());
             buf.writeBoolean(tag != null);
             if(tag != null) {
                 Identifier.STREAM_CODEC.encode(buf, tag.location());
@@ -157,16 +160,12 @@ public class VoidFilterComponent {
         VoidFilterMode.PACKET_CODEC.encode(buf, this.getMode());
     }
 
-    private static final Codec<Holder<Item>> ITEM_OR_AIR_CODEC = Identifier.CODEC.xmap(
-            itemId -> BuiltInRegistries.ITEM.wrapAsHolder(BuiltInRegistries.ITEM.getOptional(itemId).orElse(Items.AIR)),
-            item -> BuiltInRegistries.ITEM.getKey(item.value())
-    );
     private static final Codec<Pair<Integer, Entry>> ENTRY_CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ExtraCodecs.intRange(0, SIZE - 1).fieldOf("slot").forGetter(Pair::getFirst),
-            ITEM_OR_AIR_CODEC.fieldOf("item").forGetter(entry -> entry.getSecond().getItem()),
+            Identifier.CODEC.fieldOf("item").forGetter(entry -> entry.getSecond().getItemId()),
             TagKey.codec(Registries.ITEM).optionalFieldOf("tag").forGetter(entry -> Optional.ofNullable(entry.getSecond().getTag())),
             Codec.INT.optionalFieldOf("tag_hash").forGetter(entry -> Optional.ofNullable(entry.getSecond().getTagHash()))
-            ).apply(instance, (slot, item, tag, tagHash) -> Pair.of(slot, Entry.of(item, tag.orElse(null), tagHash.orElse(null))))
+            ).apply(instance, (slot, itemId, tag, tagHash) -> Pair.of(slot, Entry.of(itemId, tag.orElse(null), tagHash.orElse(null))))
     );
     public static final Codec<VoidFilterComponent> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ENTRY_CODEC.listOf().fieldOf("entries").forGetter(VoidFilterComponent::toEntries),
@@ -176,37 +175,45 @@ public class VoidFilterComponent {
     public static final StreamCodec<RegistryFriendlyByteBuf, VoidFilterComponent> PACKET_CODEC = StreamCodec.ofMember(VoidFilterComponent::write, VoidFilterComponent::read);
 
     public static class Entry {
+        private final Identifier itemId;
         private final Holder<Item> item;
         private final @Nullable TagKey<Item> tag;
         private final @Nullable Integer tagHash;
 
-        private Entry(Holder<Item> item, @Nullable TagKey<Item> tag, @Nullable Integer tagHash) {
-            this.item = item;
+        private Entry(Identifier itemId, @Nullable TagKey<Item> tag, @Nullable Integer tagHash) {
+            this.itemId = itemId;
+            this.item = BuiltInRegistries.ITEM.wrapAsHolder(BuiltInRegistries.ITEM.getValue(itemId));
             this.tag = tag;
             this.tagHash = tag == null ? null : tagHash;
         }
         public static Entry of(Holder<Item> item, @Nullable TagKey<Item> tag) {
-            return new Entry(item, tag, tag == null ? null : ItemTagHashes.get(tag));
+            return new Entry(BuiltInRegistries.ITEM.getKey(item.value()), tag, tag == null ? null : ItemTagHashes.get(tag));
         }
-        public static Entry of(Holder<Item> item, @Nullable TagKey<Item> tag, @Nullable Integer tagHash) {
-            return new Entry(item, tag, tagHash);
+        public static Entry of(Identifier itemId, @Nullable TagKey<Item> tag, @Nullable Integer tagHash) {
+            return new Entry(itemId, tag, tagHash);
         }
 
         @Override
         public boolean equals(Object o) {
             if(this == o) return true;
-            return o instanceof Entry other && this.item.equals(other.item) && Objects.equals(this.tag, other.tag) && Objects.equals(this.tagHash, other.tagHash);
+            return o instanceof Entry other && this.itemId.equals(other.itemId) && Objects.equals(this.tag, other.tag) && Objects.equals(this.tagHash, other.tagHash);
         }
         @Override
         public int hashCode() {
-            return Objects.hash(this.item, this.tag, this.tagHash);
+            return Objects.hash(this.itemId, this.tag, this.tagHash);
         }
 
+        public Identifier getItemId() {
+            return this.itemId;
+        }
         public Holder<Item> getItem() {
             return this.item;
         }
         public boolean isAir() {
-            return this.item.value() == Items.AIR;
+            return this.itemId.equals(BuiltInRegistries.ITEM.getDefaultKey());
+        }
+        public boolean isMissingItem() {
+            return this.item.value() == Items.AIR && !this.isAir();
         }
 
         //Tags
@@ -223,23 +230,26 @@ public class VoidFilterComponent {
             return this.hasTag() && !Objects.equals(this.tagHash, ItemTagHashes.get(this.tag));
         }
         public boolean isTagStale() {
-            return this.hasTag() && !this.item.is(this.tag);
+            return this.hasTag() && !this.isMissingItem() && !this.item.is(this.tag);
         }
         public Entry withConfirmedTag() {
-            return this.hasTag() ? of(this.item, this.tag) : this;
+            return this.hasTag() ? of(this.itemId, this.tag, ItemTagHashes.get(this.tag)) : this;
         }
 
         //Filtering
+        public boolean isUsable() {
+            return this.hasTag() || !this.isMissingItem();
+        }
         public boolean matches(ItemStack stack) {
             return this.hasTag() ? stack.is(this.tag) : stack.is(this.item);
         }
 
         //Display
         public ItemStack getStack() {
-            return this.item.value().getDefaultInstance();
+            return this.isMissingItem() ? Items.BARRIER.getDefaultInstance() : this.item.value().getDefaultInstance();
         }
         public ItemStack getDisplayStack() {
-            if(!this.hasTag()) return this.getStack();
+            if(!this.hasTag() || this.isMissingItem()) return this.getStack();
 
             List<Item> tagItems = ZUtil.getItemsIn(this.tag);
             if(tagItems.isEmpty()) return this.getStack();
