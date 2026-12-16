@@ -177,8 +177,8 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
     public void onOutputChanged() {
         this.outputFull = false;
     }
-    void markOutputFull() {
-        this.outputFull = true;
+    void setOutputFull(boolean outputFull) {
+        this.outputFull = outputFull;
     }
 
     //Ownership

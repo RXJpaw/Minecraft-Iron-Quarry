@@ -328,23 +328,23 @@ public class QuarryMiner {
             boolean hasBreakEffects = blockActress.hasBreakEffects();
 
             //only drop item if required mining level is present
-            if(!isLiquidBlock && blockActress.isCorrectForDrops(toolComponent)) {
-                List<ItemStack> droppedStacks = blockActress.getDroppedStacks(quarryBlockState, quarryPos, mockPickaxe).stream()
-                        .filter(stack -> !expansionsUtil.isVoided(stack))
-                        .toList();
+            boolean canDrop = !isLiquidBlock && blockActress.isCorrectForDrops(toolComponent);
+            List<ItemStack> droppedStacks = canDrop
+                    ? blockActress.getDroppedStacks(quarryBlockState, quarryPos, mockPickaxe).stream()
+                            .filter(stack -> !expansionsUtil.isVoided(stack))
+                            .toList()
+                    : List.of();
 
-                if(!OutputInventory.canPlaceAll(droppedStacks)) {
-                    this.MiningQueue.removeFirst();
-                    continue;
-                }
-
-                if(OutputInventory.canInsertAll(droppedStacks)) {
-                    droppedStacks.forEach(OutputInventory::addItem);
-                } else {
-                    quarryBlockEntity.markOutputFull();
-                    return statusAfterStall(drilledAny);
-                }
+            if(!OutputInventory.canPlaceAll(droppedStacks)) {
+                this.MiningQueue.removeFirst();
+                continue;
             }
+
+            boolean hasRoom = OutputInventory.canInsertAll(droppedStacks);
+            quarryBlockEntity.setOutputFull(!hasRoom);
+            if(!hasRoom) return statusAfterStall(drilledAny);
+
+            droppedStacks.forEach(OutputInventory::addItem);
 
             //mining
             BlockPosState blockPosState = blockActress.toBlockPosState();
@@ -414,7 +414,7 @@ public class QuarryMiner {
 
             boolean voided = expansionsUtil.isVoided(stack);
             int insertableItems = voided ? stack.getCount() : OutputInventory.getInsertableCount(stack);
-            if(insertableItems == 0) this.ref.markOutputFull();
+            this.ref.setOutputFull(insertableItems == 0);
 
             long affordableItems = energyConsumption > 0 ? EnergyContainer.getStored() / energyConsumption : Long.MAX_VALUE;
             int items = (int) Math.min(Math.min(stack.getCount(), maxItems - lootedItems), Math.min(affordableItems, insertableItems));
