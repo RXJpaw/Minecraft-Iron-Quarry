@@ -72,7 +72,7 @@ Hover over an entry to see the item you put in and everything the entry can matc
 
 ### Changed tags and missing items
 
-The items in a tag can change, for example after a mod update. The card then shows `⚠ Inactive | tags changed` and destroys nothing until you confirm the new tags. To do that, use the card and click the check mark button in the top right corner. Entries with a changed tag have a yellow background.
+The items in a tag can change, for example after a mod update. The card then shows `⚠ Inactive | tags changed`. Until you confirm its new tags, no Void Filter card in the same quarry destroys anything. To confirm them, use the card and click the check mark button in the top right corner. Entries with a changed tag have a yellow background.
 
 If a tag no longer contains the item you put in, the tag is marked with `⚠`. The entry still matches the tag until you switch it to something else.
 
@@ -102,7 +102,7 @@ Pattern cards work immediately. When you insert or remove one, the quarry starts
 
 ## Warnings
 
-Four warnings have to do with expansion cards. `⚠ Can't mine in other dimensions` and `⚠ Mining disabled in blueprint's dimension` stop the quarry. `⚠ Expansion Cards in locked slots are ignored` and `⚠ Void Filter inactive | tags changed` don't. See [Warnings and Troubleshooting](warnings.md).
+Four warnings have to do with expansion cards. `⚠ Can't mine in other dimensions` and `⚠ Mining disabled in blueprint's dimension` stop the quarry. `⚠ Expansion Cards in locked slots are ignored` and `⚠ Void Filters inactive | tags changed` don't. See [Warnings and Troubleshooting](warnings.md).
 
 ---
 

@@ -140,7 +140,7 @@
     "item.iron_quarry.conflict.silk_touch_fortune": "§{RGB_WARNING ⚠ Silk Touch overrides Fortune Augment}",
     "item.iron_quarry.conflict.locked_augment": "§{RGB_WARNING ⚠ Augments in locked slots are ignored}",
     "item.iron_quarry.conflict.locked_expansion": "§{RGB_WARNING ⚠ Expansion Cards in locked slots are ignored}",
-    "item.iron_quarry.conflict.void_filter_inactive": "§{RGB_WARNING ⚠ Void Filter inactive | tags changed}",
+    "item.iron_quarry.conflict.void_filter_inactive": "§{RGB_WARNING ⚠ Void Filters inactive | tags changed}",
     "item.iron_quarry.conflict.void_filter_inactive.hint": "§{RGB_DARK_GRAY ℹ Use the card to confirm the new tags}",
 
     "item.iron_quarry.quarry_status": "§{RGB_LIGHT_GRAY Status:} %s",

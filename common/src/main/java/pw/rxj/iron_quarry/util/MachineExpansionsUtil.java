@@ -108,6 +108,8 @@ public class MachineExpansionsUtil {
     }
 
     public boolean isVoided(ItemStack stack) {
+        if(this.hasInactiveVoidFilters()) return false;
+
         if(this.destroyFilters.stream().anyMatch(voidFilter -> voidFilter.matches(stack))) return true;
 
         return !this.keepFilters.isEmpty() && this.keepFilters.stream().noneMatch(voidFilter -> voidFilter.matches(stack));
