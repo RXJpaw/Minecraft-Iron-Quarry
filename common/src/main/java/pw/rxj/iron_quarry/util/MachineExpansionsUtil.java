@@ -1,5 +1,6 @@
 package pw.rxj.iron_quarry.util;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.Container;
@@ -24,6 +25,7 @@ public class MachineExpansionsUtil {
     private boolean isInterdimensional = false;
     private boolean isChunkAnchored = false;
     private boolean hasLockedExpansions = false;
+    private boolean hasInactiveVoidFilters = false;
     private final EnumSet<MiningPattern> miningPatterns = EnumSet.noneOf(MiningPattern.class);
     private final List<VoidFilterComponent> destroyFilters = new ArrayList<>();
     private final List<VoidFilterComponent> keepFilters = new ArrayList<>();
@@ -80,6 +82,9 @@ public class MachineExpansionsUtil {
     }
     private void addVoidFilter(VoidFilterComponent voidFilter) {
         if(voidFilter.isEmpty()) return;
+        if(voidFilter.hasChangedTags()) {
+            this.hasInactiveVoidFilters = true; return;
+        }
 
         switch (voidFilter.getMode()) {
             case DESTROY_LISTED -> this.destroyFilters.add(voidFilter);
@@ -111,12 +116,19 @@ public class MachineExpansionsUtil {
     public boolean hasLockedExpansions() {
         return this.hasLockedExpansions;
     }
+    public boolean hasInactiveVoidFilters() {
+        return this.hasInactiveVoidFilters;
+    }
     public boolean hasConflicts() {
-        return this.hasLockedExpansions();
+        return this.hasLockedExpansions() || this.hasInactiveVoidFilters();
     }
     public void appendConflictTooltip(Consumer<Component> textConsumer) {
         if(this.hasLockedExpansions()) {
             textConsumer.accept(ReadableString.translatable("item.iron_quarry.conflict.locked_expansion"));
+        }
+        if(this.hasInactiveVoidFilters()) {
+            textConsumer.accept(ReadableString.translatable("item.iron_quarry.conflict.void_filter_inactive"));
+            if(Minecraft.getInstance().hasShiftDown()) textConsumer.accept(ReadableString.translatable("item.iron_quarry.conflict.void_filter_inactive.hint"));
         }
     }
 }

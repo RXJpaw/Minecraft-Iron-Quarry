@@ -22,10 +22,19 @@ public interface GameLifecycleCallback {
         }
     });
 
+    Event<TagsLoaded> TAGS_LOADED = Event.createArrayBacked(TagsLoaded.class, (listeners) -> () -> {
+        for (TagsLoaded event : listeners) {
+            event.onTagsLoaded();
+        }
+    });
+
     interface ImminentFirstReload {
         void onImminentFirstReload();
     }
     interface ImminentRegistryFreeze {
         void onImminentRegistryFreeze();
+    }
+    interface TagsLoaded {
+        void onTagsLoaded();
     }
 }

@@ -48,6 +48,7 @@ import pw.rxj.iron_quarry.resource.config.ConfigHandler;
 import pw.rxj.iron_quarry.resource.config.ConfigSide;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreenHandler;
 import pw.rxj.iron_quarry.screen.VoidFilterScreenHandler;
+import pw.rxj.iron_quarry.util.ItemTagHashes;
 import pw.rxj.iron_quarry.util.ZUtil;
 
 public class Main {
@@ -89,6 +90,7 @@ public class Main {
 		ZItems.register();
 
 		GameLifecycleCallback.IMMINENT_FIRST_RELOAD.register(ZLootTables::register);
+		GameLifecycleCallback.TAGS_LOADED.register(ItemTagHashes::clear);
 
 		PlayerInteractionCallback.ATTACK_BLOCK.register((player, world, hand, pos, direction) -> {
 			if(player.isSpectator()) return InteractionResult.PASS;

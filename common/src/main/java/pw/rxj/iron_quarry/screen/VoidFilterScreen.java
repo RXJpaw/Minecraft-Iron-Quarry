@@ -35,12 +35,14 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
     private static final Identifier TAG_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/tag");
     private static final Identifier SWITCH_DESTROY_LISTED_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/switch_destroy_listed");
     private static final Identifier SWITCH_KEEP_LISTED_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/switch_keep_listed");
+    private static final Identifier CONFIRM_TAGS_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/confirm_tags");
 
     private static final int MAX_MATCH_OPTION_WIDTH = 200;
     private static final int MATCH_OPTION_LINES = 7;
     private static final String TRUNCATION = "…";
 
     private final TrackableZone ModeButton = TrackableZone.empty();
+    private final TrackableZone ConfirmTagsButton = TrackableZone.empty();
 
     private @Nullable Holder<Item> tooltipWidthItem = null;
     private int tooltipWidth = 0;
@@ -69,6 +71,17 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
         TrackableZone.Zone zone = ModeButton.zone;
         RenderUtil.drawSprite(context, ModeButton.isMouseOver(mouseX, mouseY) ? QuarryBlockScreen.BUTTON_HIGHLIGHTED_SPRITE : QuarryBlockScreen.BUTTON_SPRITE, zone.x, zone.y, zone.width, zone.height);
         RenderUtil.drawSprite(context, this.menu.getMode() == VoidFilterMode.KEEP_LISTED ? SWITCH_KEEP_LISTED_SPRITE : SWITCH_DESTROY_LISTED_SPRITE, zone.x + 1, zone.y + 1, 9, 8);
+
+        //Confirm Tags Button
+        if(!this.menu.hasChangedTags()) {
+            ConfirmTagsButton.consume(TrackableZone.Zone.empty(), mouseX, mouseY); return;
+        }
+
+        ConfirmTagsButton.consume(TrackableZone.Zone.from(zone.x - 2 - 12, zone.y, 12, 12), mouseX, mouseY);
+
+        TrackableZone.Zone confirmZone = ConfirmTagsButton.zone;
+        RenderUtil.drawSprite(context, ConfirmTagsButton.isMouseOver(mouseX, mouseY) ? QuarryBlockScreen.BUTTON_HIGHLIGHTED_SPRITE : QuarryBlockScreen.BUTTON_SPRITE, confirmZone.x, confirmZone.y, confirmZone.width, confirmZone.height);
+        RenderUtil.drawSprite(context, CONFIRM_TAGS_SPRITE, confirmZone.x + 1, confirmZone.y + 1, 9, 8);
     }
 
     @Override
@@ -102,6 +115,8 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
 
         if(ModeButton.isMouseOver(mouseX, mouseY)) {
             context.setTooltipForNextFrame(this.font, ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.switch_to_" + this.menu.getMode().toggled().getName()), mouseX, mouseY);
+        } else if(ConfirmTagsButton.isMouseOver(mouseX, mouseY)) {
+            context.setTooltipForNextFrame(this.font, ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.confirm_tags"), mouseX, mouseY);
         } else if(this.isHoveringFilterSlot()) {
             VoidFilterComponent.Entry entry = this.menu.getEntry(this.hoveredSlot.getContainerSlot());
             if(entry == null) return;
@@ -149,6 +164,11 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
     public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
         if(click.button() == 0 && ModeButton.isMouseOver((int) click.x(), (int) click.y())) {
             this.pressModeButton();
+
+            return true;
+        }
+        if(click.button() == 0 && ConfirmTagsButton.isMouseOver((int) click.x(), (int) click.y())) {
+            this.pressConfirmTagsButton();
 
             return true;
         }
@@ -270,6 +290,14 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
         this.minecraft.getCameraEntity().playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.2F, 1.0F);
 
         Optional<Byte> buttonId = VoidFilterScreenHandler.Buttons.toByte(VoidFilterScreenHandler.MODE_BUTTON, 0, 0);
+        buttonId.ifPresent(id -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, id));
+    }
+    private void pressConfirmTagsButton() {
+        if(this.minecraft.gameMode == null || this.minecraft.getCameraEntity() == null) return;
+
+        this.minecraft.getCameraEntity().playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.2F, 1.0F);
+
+        Optional<Byte> buttonId = VoidFilterScreenHandler.Buttons.toByte(VoidFilterScreenHandler.CONFIRM_TAGS_BUTTON, 0, 0);
         buttonId.ifPresent(id -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, id));
     }
     private void pressCycleTagButton(int slot, boolean backwards) {

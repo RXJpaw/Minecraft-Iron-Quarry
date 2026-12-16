@@ -52,6 +52,8 @@ An entry matches its item no matter its enchantments, damage or other data. Scro
 
 A tag entry shows a small tag symbol in its top right corner and cycles through the items of the tag. Hover over an entry to see the item you put in and everything the entry can match, with the current choice marked by `»`. On a tag entry, hold Shift to see the items in the tag, and scroll while holding Shift to see more of a large tag.
 
+The items in a tag can change, for example after a mod update. The card then shows `⚠ Inactive | tags changed` and destroys nothing until you confirm the new tags. To do that, use the card and click the check mark button in the top right corner.
+
 The card covers everything that would go into the output: the drops of mined blocks and, with the [Chest Looting Augment](augments.md#chest-looting-augment), the items taken out of containers. A destroyed item from a container still counts as one operation and costs energy. Destroyed items need no room in the output: if the card destroys every drop of a block, the quarry mines it even when the output is full or can't take that drop. Batteries that the quarry moves from the battery slot into the output are never destroyed.
 
 With two or more cards, a card in `Destroys these items` mode always wins: the items on its list are destroyed, even if another card keeps them. Cards in `Keeps only these items` mode add up: the quarry keeps everything that is on at least one of their lists.
@@ -88,7 +90,7 @@ Pattern cards work immediately. When you insert or remove one, the quarry starts
 
 ## Warnings
 
-Three warnings have to do with expansion cards. `⚠ Can't mine in other dimensions` and `⚠ Mining disabled in blueprint's dimension` stop the quarry. `⚠ Expansion Cards in locked slots are ignored` doesn't. See [Warnings and Troubleshooting](warnings.md).
+Four warnings have to do with expansion cards. `⚠ Can't mine in other dimensions` and `⚠ Mining disabled in blueprint's dimension` stop the quarry. `⚠ Expansion Cards in locked slots are ignored` and `⚠ Void Filter inactive | tags changed` don't. See [Warnings and Troubleshooting](warnings.md).
 
 ---
 

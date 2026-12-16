@@ -54,6 +54,12 @@ public class VoidFilterExpansionCardItem extends ExpansionCardItem implements IT
 
         textConsumer.accept(LORE_COMBINE);
 
+        if(voidFilter.hasChangedTags() && !this.isDisabled()) {
+            MutableComponent LORE_INACTIVE = ReadableString.translatable("item.iron_quarry.expansion.lore.void_filter.inactive");
+
+            textConsumer.accept(LORE_INACTIVE);
+        }
+
         if(!voidFilter.isEmpty()) {
             MutableComponent LORE_LISTED = ReadableString.translatable("item.iron_quarry.expansion.lore.void_filter." + voidFilter.getMode().getName());
 

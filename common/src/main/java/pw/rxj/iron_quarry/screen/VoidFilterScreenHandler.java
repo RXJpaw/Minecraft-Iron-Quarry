@@ -1,5 +1,6 @@
 package pw.rxj.iron_quarry.screen;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Util;
 import net.minecraft.world.Container;
@@ -26,7 +27,8 @@ import java.util.List;
 public class VoidFilterScreenHandler extends AbstractContainerMenu {
     public static final int MODE_BUTTON = 0;
     public static final int CYCLE_TAG_BUTTON = 1;
-    public static final SingleByteMap Buttons = new SingleByteMap().with(1, 1).with(VoidFilterComponent.SIZE, 2);
+    public static final int CONFIRM_TAGS_BUTTON = 2;
+    public static final SingleByteMap Buttons = new SingleByteMap().with(1, 1).with(VoidFilterComponent.SIZE, 2).with(1, 1);
     private static final int NO_TAG = -1;
 
     private final SimpleContainer FilterInventory = new SimpleContainer(VoidFilterComponent.SIZE);
@@ -34,6 +36,7 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
     private final DataSlot mode;
 
     private final Player player;
+    private final InteractionHand hand;
     private final ItemStack cardStack;
     private final int heldCardSwapButton;
 
@@ -41,6 +44,7 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
         super(Main.VOID_FILTER_SCREEN_HANDLER, syncId);
 
         this.player = playerInventory.player;
+        this.hand = hand;
         this.cardStack = this.player.getItemInHand(hand);
         this.heldCardSwapButton = hand == InteractionHand.MAIN_HAND ? playerInventory.getSelectedSlot() : Inventory.SLOT_OFFHAND;
 
@@ -113,6 +117,9 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
     public VoidFilterMode getMode() {
         return VoidFilterMode.ID_TO_VALUE.apply(this.mode.get());
     }
+    public boolean hasChangedTags() {
+        return VoidFilterComponent.from(this.player.getItemInHand(this.hand)).hasChangedTags();
+    }
     public @Nullable VoidFilterComponent.Entry getEntry(int slot) {
         ItemStack stack = this.FilterInventory.getItem(slot);
         if(stack.isEmpty()) return null;
@@ -123,14 +130,22 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
         return VoidFilterComponent.Entry.of(stack.typeHolder(), tagIndex >= 0 && tagIndex < tags.size() ? tags.get(tagIndex) : null);
     }
     private void saveEntry(int slot) {
-        if(this.isClientSide()) return;
-
-        this.cardStack.set(ZComponents.VOID_FILTER, VoidFilterComponent.from(this.cardStack).withEntry(slot, this.getEntry(slot)));
+        this.saveFilter(VoidFilterComponent.from(this.cardStack).withEntry(slot, this.getEntry(slot)));
     }
     private void saveMode() {
-        if(this.isClientSide()) return;
+        this.saveFilter(VoidFilterComponent.from(this.cardStack).withMode(this.getMode()));
+    }
+    private void saveConfirmedTags() {
+        this.saveFilter(VoidFilterComponent.from(this.cardStack).withConfirmedTags());
+    }
+    private void saveFilter(VoidFilterComponent voidFilter) {
+        if(!(this.player instanceof ServerPlayer serverPlayer)) return;
 
-        this.cardStack.set(ZComponents.VOID_FILTER, VoidFilterComponent.from(this.cardStack).withMode(this.getMode()));
+        this.cardStack.set(ZComponents.VOID_FILTER, voidFilter);
+
+        if(this.hand == InteractionHand.OFF_HAND) {
+            serverPlayer.connection.send(serverPlayer.getInventory().createInventoryUpdatePacket(Inventory.SLOT_OFFHAND));
+        }
     }
 
     private void setEntry(int slot, ItemStack stack) {
@@ -217,6 +232,12 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
             boolean backwards = item.second == 1;
 
             return this.cycleTag(slot, backwards);
+        } else if(item.id == CONFIRM_TAGS_BUTTON) {
+            if(!this.hasChangedTags()) return false;
+
+            this.saveConfirmedTags();
+
+            return true;
         }
 
         return false;

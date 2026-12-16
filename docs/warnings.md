@@ -33,6 +33,7 @@ Red warnings mean the quarry has stopped. Yellow warnings mean it still runs, bu
 | `⚠ Silk Touch overrides Fortune Augment` | A Silk Touch Augment and a Fortune Augment are in the same quarry, so the Fortune Augment does nothing. | Remove one of them. |
 | `⚠ Augments in locked slots are ignored` | An augment is in a slot this tier can't use. | Take it out or upgrade the quarry. |
 | `⚠ Expansion Cards in locked slots are ignored` | A card is in a slot this tier can't use. | Take it out or upgrade the quarry. |
+| `⚠ Void Filter inactive \| tags changed` | The items in a tag on a Void Filter Expansion Card have changed, so the card destroys nothing. | Confirm the new tags on the card. See [Void Filter Expansion Card](expansion-cards.md#void-filter-expansion-card). |
 
 ## Problems without a warning
 

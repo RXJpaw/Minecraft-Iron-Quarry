@@ -5,6 +5,7 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -19,6 +20,7 @@ import pw.rxj.iron_quarry.event.*;
 public class FabricEventBridge {
     public static void register() {
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register((player, joined) -> ServerLifecycleCallback.SYNC_DATA_PACK_CONTENTS.invoker().onSyncDataPackContents(player));
+        CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> GameLifecycleCallback.TAGS_LOADED.invoker().onTagsLoaded());
 
         ServerLevelEvents.LOAD.register((server, serverWorld) -> ServerLevelCallback.LOAD.invoker().onLoad(serverWorld));
         ServerLevelEvents.UNLOAD.register((server, serverWorld) -> ServerLevelCallback.UNLOAD.invoker().onUnload(serverWorld));

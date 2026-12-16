@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.types.VoidFilterMode;
+import pw.rxj.iron_quarry.util.ItemTagHashes;
 import pw.rxj.iron_quarry.util.ZUtil;
 
 import java.util.*;
@@ -68,6 +69,9 @@ public class VoidFilterComponent {
     public boolean matches(ItemStack stack) {
         return this.entries.values().stream().anyMatch(entry -> entry.matches(stack));
     }
+    public boolean hasChangedTags() {
+        return this.entries.values().stream().anyMatch(Entry::isTagChanged);
+    }
     public VoidFilterComponent withEntry(int slot, @Nullable Entry entry) {
         Map<Integer, Entry> entries = new HashMap<>(this.entries);
 
@@ -81,6 +85,12 @@ public class VoidFilterComponent {
     }
     public VoidFilterComponent withMode(VoidFilterMode mode) {
         return new VoidFilterComponent(this.entries, mode);
+    }
+    public VoidFilterComponent withConfirmedTags() {
+        Map<Integer, Entry> entries = new HashMap<>();
+        this.entries.forEach((slot, entry) -> entries.put(slot, entry.withConfirmedTag()));
+
+        return of(entries, this.mode);
     }
 
     public static List<TagKey<Item>> getSortedTags(Holder<Item> item) {
@@ -115,8 +125,10 @@ public class VoidFilterComponent {
 
             Holder<Item> item = Item.STREAM_CODEC.decode(buf);
             TagKey<Item> tag = buf.readBoolean() ? TagKey.create(Registries.ITEM, Identifier.STREAM_CODEC.decode(buf)) : null;
+            Integer tagHash = null;
+            if(tag != null && buf.readBoolean()) tagHash = buf.readInt();
 
-            Entry entry = Entry.of(item, tag);
+            Entry entry = Entry.of(item, tag, tagHash);
             if(!entry.isAir()) slots.put(slot, entry);
         }
 
@@ -128,11 +140,16 @@ public class VoidFilterComponent {
 
         for (Pair<Integer, Entry> entry : entries) {
             TagKey<Item> tag = entry.getSecond().getTag();
+            Integer tagHash = entry.getSecond().getTagHash();
 
             buf.writeVarInt(entry.getFirst());
             Item.STREAM_CODEC.encode(buf, entry.getSecond().getItem());
             buf.writeBoolean(tag != null);
-            if(tag != null) Identifier.STREAM_CODEC.encode(buf, tag.location());
+            if(tag != null) {
+                Identifier.STREAM_CODEC.encode(buf, tag.location());
+                buf.writeBoolean(tagHash != null);
+                if(tagHash != null) buf.writeInt(tagHash);
+            }
         }
 
         VoidFilterMode.PACKET_CODEC.encode(buf, this.getMode());
@@ -145,8 +162,9 @@ public class VoidFilterComponent {
     private static final Codec<Pair<Integer, Entry>> ENTRY_CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ExtraCodecs.intRange(0, SIZE - 1).fieldOf("slot").forGetter(Pair::getFirst),
             ITEM_OR_AIR_CODEC.fieldOf("item").forGetter(entry -> entry.getSecond().getItem()),
-            TagKey.codec(Registries.ITEM).optionalFieldOf("tag").forGetter(entry -> Optional.ofNullable(entry.getSecond().getTag()))
-            ).apply(instance, (slot, item, tag) -> Pair.of(slot, Entry.of(item, tag.orElse(null))))
+            TagKey.codec(Registries.ITEM).optionalFieldOf("tag").forGetter(entry -> Optional.ofNullable(entry.getSecond().getTag())),
+            Codec.INT.optionalFieldOf("tag_hash").forGetter(entry -> Optional.ofNullable(entry.getSecond().getTagHash()))
+            ).apply(instance, (slot, item, tag, tagHash) -> Pair.of(slot, Entry.of(item, tag.orElse(null), tagHash.orElse(null))))
     );
     public static final Codec<VoidFilterComponent> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ENTRY_CODEC.listOf().fieldOf("entries").forGetter(VoidFilterComponent::toEntries),
@@ -158,23 +176,28 @@ public class VoidFilterComponent {
     public static class Entry {
         private final Holder<Item> item;
         private final @Nullable TagKey<Item> tag;
+        private final @Nullable Integer tagHash;
 
-        private Entry(Holder<Item> item, @Nullable TagKey<Item> tag) {
+        private Entry(Holder<Item> item, @Nullable TagKey<Item> tag, @Nullable Integer tagHash) {
             this.item = item;
             this.tag = tag;
+            this.tagHash = tag == null ? null : tagHash;
         }
         public static Entry of(Holder<Item> item, @Nullable TagKey<Item> tag) {
-            return new Entry(item, tag);
+            return new Entry(item, tag, tag == null ? null : ItemTagHashes.get(tag));
+        }
+        public static Entry of(Holder<Item> item, @Nullable TagKey<Item> tag, @Nullable Integer tagHash) {
+            return new Entry(item, tag, tagHash);
         }
 
         @Override
         public boolean equals(Object o) {
             if(this == o) return true;
-            return o instanceof Entry other && this.item.equals(other.item) && Objects.equals(this.tag, other.tag);
+            return o instanceof Entry other && this.item.equals(other.item) && Objects.equals(this.tag, other.tag) && Objects.equals(this.tagHash, other.tagHash);
         }
         @Override
         public int hashCode() {
-            return Objects.hash(this.item, this.tag);
+            return Objects.hash(this.item, this.tag, this.tagHash);
         }
 
         public Holder<Item> getItem() {
@@ -183,8 +206,17 @@ public class VoidFilterComponent {
         public @Nullable TagKey<Item> getTag() {
             return this.tag;
         }
+        public @Nullable Integer getTagHash() {
+            return this.tagHash;
+        }
         public boolean hasTag() {
             return this.tag != null;
+        }
+        public boolean isTagChanged() {
+            return this.hasTag() && !Objects.equals(this.tagHash, ItemTagHashes.get(this.tag));
+        }
+        public Entry withConfirmedTag() {
+            return this.hasTag() ? of(this.item, this.tag) : this;
         }
         public boolean isAir() {
             return this.item.value() == Items.AIR;

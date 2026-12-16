@@ -7,6 +7,7 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
@@ -16,6 +17,7 @@ import pw.rxj.iron_quarry.event.*;
 public class NeoForgeEventBridge {
     public static void register() {
         NeoForge.EVENT_BUS.addListener((OnDatapackSyncEvent event) -> event.getRelevantPlayers().forEach(player -> ServerLifecycleCallback.SYNC_DATA_PACK_CONTENTS.invoker().onSyncDataPackContents(player)));
+        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> GameLifecycleCallback.TAGS_LOADED.invoker().onTagsLoaded());
 
         NeoForge.EVENT_BUS.addListener((LevelEvent.Load event) -> {
             if(event.getLevel() instanceof ServerLevel serverWorld) ServerLevelCallback.LOAD.invoker().onLoad(serverWorld);
