@@ -38,33 +38,45 @@ The card's recipe is on the [Crafting Recipes](crafting.md#expansion-cards) page
 
 ## Void Filter Expansion Card
 
-Without this card, a quarry keeps everything it mines. With it, the quarry destroys unwanted items before they reach its output. Mining works as usual and costs the same energy. The card holds a list of up to 27 entries.
+Without this card, a quarry keeps everything it mines. With it, the quarry destroys unwanted items before they reach its output. This includes items that the [Chest Looting Augment](augments.md#chest-looting-augment) takes out of containers. Batteries that the quarry moves from the battery slot into the output are never destroyed.
 
-To edit the list, hold the card and right-click. The screen that opens shows the list at the top and your inventory below:
+The quarry uses as much energy as without the card. Destroyed items need no room in the output: if the card destroys every drop of a block, the quarry mines it even when the output is full.
+
+The card's recipe is on the [Crafting Recipes](crafting.md#expansion-cards) page.
+
+> [!NOTE]
+> Modpacks and servers can turn the card off. It then destroys nothing, and its list can't be edited.
+
+### Editing the list
+
+The card holds a list of up to 27 entries. To edit it, hold the card and right-click. The screen that opens shows the list at the top and your inventory below:
 
 - Click a slot with an item on your cursor to put that item into the slot. The item stays on your cursor.
 - Shift-click an item in your inventory to add it to the first free slot. Items that are already on the list are skipped.
 - Click an entry with an empty cursor, or shift-click it, to remove it.
 
+### Modes
+
 The title of the screen says what the card does. A new card starts with `Destroys these items`: the quarry destroys every item on the list. The button in the top right corner switches to `Keeps only these items`: the quarry then destroys every item that is not on the list. A card without entries does nothing in either mode. The card's tooltip shows its mode and its list.
-
-An entry matches its item no matter its enchantments, damage or other data. Scroll over an entry to make it match one of the item's tags instead, for example `#c:cobblestones` for every kind of cobblestone. Scrolling goes from the item through all of its tags and back to the item.
-
-A tag entry shows a small tag symbol in its top right corner and cycles through the items of the tag. Hover over an entry to see the item you put in and everything the entry can match, with the current choice marked by `»`. On a tag entry, hold Shift to see the items in the tag, and scroll while holding Shift to see more of a large tag.
-
-The items in a tag can change, for example after a mod update. The card then shows `⚠ Inactive | tags changed` and destroys nothing until you confirm the new tags. To do that, use the card and click the check mark button in the top right corner.
-
-The card covers everything that would go into the output: the drops of mined blocks and, with the [Chest Looting Augment](augments.md#chest-looting-augment), the items taken out of containers. A destroyed item from a container still counts as one operation and costs energy. Destroyed items need no room in the output: if the card destroys every drop of a block, the quarry mines it even when the output is full or can't take that drop. Batteries that the quarry moves from the battery slot into the output are never destroyed.
 
 With two or more cards, a card in `Destroys these items` mode always wins: the items on its list are destroyed, even if another card keeps them. Cards in `Keeps only these items` mode add up: the quarry keeps everything that is on at least one of their lists.
 
-The card's recipe is on the [Crafting Recipes](crafting.md#expansion-cards) page.
+### Items and tags
+
+An entry matches its item no matter its enchantments, damage or other data. Scroll over an entry to make it match one of the item's tags instead, for example `#c:cobblestones` for every kind of cobblestone. Scrolling goes from the item through all of its tags and back to the item.
+
+Hover over an entry to see the item you put in and everything the entry can match, with the current choice marked by `»`. An entry that is set to a tag shows a small tag symbol and cycles through the items of the tag. Hold Shift to see the items in the tag, and scroll while holding Shift to see more of a large tag.
 
 > [!CAUTION]
 > Destroyed items are gone for good. A tag can contain more items than its name suggests, so check its items with Shift before you put the card into a quarry.
 
-> [!NOTE]
-> Modpacks and servers can turn the card off. It then destroys nothing, and its list can't be edited.
+### Changed tags and missing items
+
+The items in a tag can change, for example after a mod update. The card then shows `⚠ Inactive | tags changed` and destroys nothing until you confirm the new tags. To do that, use the card and click the check mark button in the top right corner. Entries with a changed tag have a yellow background.
+
+If a tag no longer contains the item you put in, the tag is marked with `⚠`. The entry still matches the tag until you switch it to something else.
+
+Entries stay on the card even when the mod of their item is removed. They then show a Barrier and are called `Missing Item`. Those that are set to a tag still match that tag. The others match nothing until the mod is back. If only missing items without a tag are left on a card, the card does nothing, like a card without entries.
 
 ## Mining pattern cards
 
