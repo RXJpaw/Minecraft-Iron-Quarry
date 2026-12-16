@@ -23,17 +23,18 @@ import pw.rxj.iron_quarry.util.SingleByteMap;
 import pw.rxj.iron_quarry.util.ZUtil;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class VoidFilterScreenHandler extends AbstractContainerMenu {
     public static final int MODE_BUTTON = 0;
     public static final int CYCLE_TAG_BUTTON = 1;
     public static final int CONFIRM_TAGS_BUTTON = 2;
     public static final SingleByteMap Buttons = new SingleByteMap().with(1, 1).with(VoidFilterComponent.SIZE, 2).with(1, 1);
-    private static final int NO_TAG = -1;
 
     private final SimpleContainer FilterInventory = new SimpleContainer(VoidFilterComponent.SIZE);
-    private final List<DataSlot> tagIndices = new ArrayList<>();
+    private final Map<Integer, TagKey<Item>> staleTags = new HashMap<>();
     private final DataSlot mode;
 
     private final Player player;
@@ -53,11 +54,10 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
 
         for (int slot = 0; slot < VoidFilterComponent.SIZE; slot++) {
             VoidFilterComponent.Entry entry = voidFilter.getEntry(slot);
-            DataSlot tagIndex = this.addDataSlot(DataSlot.standalone());
+            if(entry == null) continue;
 
-            this.FilterInventory.setItem(slot, entry == null ? ItemStack.EMPTY : entry.getStack());
-            tagIndex.set(tagIndexOf(entry));
-            this.tagIndices.add(tagIndex);
+            this.FilterInventory.setItem(slot, entry.getStack());
+            if(entry.isTagStale()) this.staleTags.put(slot, entry.getTag());
         }
 
         this.mode = this.addDataSlot(DataSlot.standalone());
@@ -100,11 +100,6 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
             this.addSlot(new Slot(playerInventory, inventorySlot, x, y));
         }
     }
-    private static int tagIndexOf(@Nullable VoidFilterComponent.Entry entry) {
-        if(entry == null || !entry.hasTag()) return NO_TAG;
-
-        return ZUtil.getSortedTags(entry.getItem()).indexOf(entry.getTag());
-    }
 
     private boolean isClientSide() {
         return this.player.level().isClientSide();
@@ -118,26 +113,41 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
     public VoidFilterMode getMode() {
         return VoidFilterMode.ID_TO_VALUE.apply(this.mode.get());
     }
+    private VoidFilterComponent getVoidFilter() {
+        return VoidFilterComponent.from(this.isClientSide() ? this.player.getItemInHand(this.hand) : this.cardStack);
+    }
     public boolean hasChangedTags() {
-        return VoidFilterComponent.from(this.player.getItemInHand(this.hand)).hasChangedTags();
+        return this.getVoidFilter().hasChangedTags();
     }
     public @Nullable VoidFilterComponent.Entry getEntry(int slot) {
         ItemStack stack = this.FilterInventory.getItem(slot);
         if(stack.isEmpty()) return null;
 
-        List<TagKey<Item>> tags = ZUtil.getSortedTags(stack.typeHolder());
-        int tagIndex = this.tagIndices.get(slot).get();
+        VoidFilterComponent.Entry storedEntry = this.getVoidFilter().getEntry(slot);
+        if(storedEntry != null && stack.is(storedEntry.getItem())) return storedEntry;
 
-        return VoidFilterComponent.Entry.of(stack.typeHolder(), tagIndex >= 0 && tagIndex < tags.size() ? tags.get(tagIndex) : null);
+        return VoidFilterComponent.Entry.of(stack.typeHolder(), null);
     }
-    private void saveEntry(int slot) {
-        this.saveFilter(VoidFilterComponent.from(this.cardStack).withEntry(slot, this.getEntry(slot)));
+    public List<TagKey<Item>> getTagOptions(int slot) {
+        VoidFilterComponent.Entry entry = this.getEntry(slot);
+        if(entry == null) return List.of();
+
+        List<TagKey<Item>> tags = new ArrayList<>(ZUtil.getSortedTags(entry.getItem()));
+        TagKey<Item> staleTag = this.staleTags.get(slot);
+
+        if(staleTag != null && !tags.contains(staleTag)) tags.add(staleTag);
+        if(entry.hasTag() && !tags.contains(entry.getTag())) tags.add(entry.getTag());
+
+        return tags;
+    }
+    private void saveEntry(int slot, @Nullable VoidFilterComponent.Entry entry) {
+        this.saveFilter(this.getVoidFilter().withEntry(slot, entry));
     }
     private void saveMode() {
-        this.saveFilter(VoidFilterComponent.from(this.cardStack).withMode(this.getMode()));
+        this.saveFilter(this.getVoidFilter().withMode(this.getMode()));
     }
     private void saveConfirmedTags() {
-        this.saveFilter(VoidFilterComponent.from(this.cardStack).withConfirmedTags());
+        this.saveFilter(this.getVoidFilter().withConfirmedTags());
     }
     private void saveFilter(VoidFilterComponent voidFilter) {
         if(!(this.player instanceof ServerPlayer serverPlayer)) return;
@@ -151,24 +161,24 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
 
     private void setEntry(int slot, ItemStack stack) {
         this.FilterInventory.setItem(slot, stack.getItem().getDefaultInstance());
-        this.tagIndices.get(slot).set(NO_TAG);
-        this.saveEntry(slot);
+        this.staleTags.remove(slot);
+        this.saveEntry(slot, VoidFilterComponent.Entry.of(stack.typeHolder(), null));
     }
     private void clearEntry(int slot) {
         this.FilterInventory.setItem(slot, ItemStack.EMPTY);
-        this.tagIndices.get(slot).set(NO_TAG);
-        this.saveEntry(slot);
+        this.staleTags.remove(slot);
+        this.saveEntry(slot, null);
     }
     private boolean cycleTag(int slot, boolean backwards) {
-        ItemStack stack = this.FilterInventory.getItem(slot);
-        if(stack.isEmpty()) return false;
+        VoidFilterComponent.Entry entry = this.getEntry(slot);
+        if(entry == null) return false;
 
-        int options = ZUtil.getSortedTags(stack.typeHolder()).size() + 1;
-        if(options == 1) return false;
+        List<TagKey<Item>> tags = this.getTagOptions(slot);
+        if(tags.isEmpty()) return false;
 
-        DataSlot tagIndex = this.tagIndices.get(slot);
-        tagIndex.set(Math.floorMod(tagIndex.get() + 1 + (backwards ? -1 : 1), options) - 1);
-        this.saveEntry(slot);
+        int selected = entry.hasTag() ? tags.indexOf(entry.getTag()) + 1 : 0;
+        int option = Math.floorMod(selected + (backwards ? -1 : 1), tags.size() + 1);
+        this.saveEntry(slot, VoidFilterComponent.Entry.of(entry.getItem(), option == 0 ? null : tags.get(option - 1)));
 
         return true;
     }

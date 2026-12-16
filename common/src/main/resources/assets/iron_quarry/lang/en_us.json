@@ -188,6 +188,8 @@
     "screen.iron_quarry.void_filter.tooltip.switch_to_destroy_listed": "§{RGB_TAB_TITLE Switch to: Destroy these items}",
     "screen.iron_quarry.void_filter.tooltip.switch_to_keep_listed": "§{RGB_TAB_TITLE Switch to: Keep only these items}",
     "screen.iron_quarry.void_filter.tooltip.confirm_tags": "§{RGB_TAB_TITLE Confirm new tags}",
+    "screen.iron_quarry.void_filter.tooltip.tag_changed": "§{RGB_WARNING ⚠ This tag changed since it was confirmed}",
+    "screen.iron_quarry.void_filter.tooltip.tag_stale": "§{RGB_WARNING ⚠ The marked tag no longer contains this item}",
     "screen.iron_quarry.void_filter.tooltip.item": "§{RGB_LIGHT_GRAY Matches:} §{RGB_WEAK_HIGHLIGHT this item}",
     "screen.iron_quarry.void_filter.tooltip.matches": "§{RGB_LIGHT_GRAY Matches (%s/%s):}",
     "screen.iron_quarry.void_filter.tooltip.matches.item": "this item",
@@ -197,6 +199,7 @@
     "screen.iron_quarry.void_filter.tooltip.matches.more_below": "  §{RGB_DARK_GRAY ↓ %s more}",
     "screen.iron_quarry.void_filter.tooltip.tag_items": "§{RGB_LIGHT_GRAY Items in this tag:}",
     "screen.iron_quarry.void_filter.tooltip.tag_items.range": "§{RGB_LIGHT_GRAY Items in this tag (%s–%s of %s):}",
+    "screen.iron_quarry.void_filter.tooltip.tag_items.empty": "§{RGB_LIGHT_GRAY This tag is empty}",
     "screen.iron_quarry.void_filter.tooltip.tag_items.hint": "§{RGB_LIGHT_GRAY Hold} §{RGB_WEAK_HIGHLIGHT Left Shift} §{RGB_LIGHT_GRAY to see the tag's items}",
     "screen.iron_quarry.void_filter.tooltip.scroll": "§{RGB_DARK_GRAY Scroll to switch between item and tags}",
 

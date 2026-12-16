@@ -9,6 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
@@ -16,6 +17,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
+import pw.rxj.iron_quarry.Global;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.data.VoidFilterComponent;
 import pw.rxj.iron_quarry.gui.CustomTooltipData;
@@ -37,13 +39,16 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
     private static final Identifier SWITCH_KEEP_LISTED_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/switch_keep_listed");
     private static final Identifier CONFIRM_TAGS_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/confirm_tags");
 
+    private static final int CHANGED_TAG_COLOR = ARGB.color(0x60, Global.RGB_WARNING);
     private static final int MAX_MATCH_OPTION_WIDTH = 200;
     private static final int MATCH_OPTION_LINES = 7;
+    private static final String STALE_TAG_MARKER = " ⚠";
 
     private final TrackableZone ModeButton = TrackableZone.empty();
     private final TrackableZone ConfirmTagsButton = TrackableZone.empty();
 
     private @Nullable Holder<Item> tooltipWidthItem = null;
+    private List<TagKey<Item>> tooltipWidthTags = List.of();
     private int tooltipWidth = 0;
     private @Nullable TagKey<Item> tagItemsTag = null;
     private int tagItemsSlot = -1;
@@ -102,6 +107,7 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
 
         ItemStack stack = slot == this.hoveredSlot ? entry.getStack() : entry.getDisplayStack();
 
+        if(entry.isTagChanged()) RenderUtil.fill(context, slot.x, slot.y, 16, 16, CHANGED_TAG_COLOR);
         context.item(stack, slot.x, slot.y, slot.x + slot.y * this.imageWidth);
         context.itemDecorations(this.font, stack, slot.x, slot.y);
         drawTagMarker(context, entry, slot.x, slot.y);
@@ -120,10 +126,15 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
             VoidFilterComponent.Entry entry = this.menu.getEntry(this.hoveredSlot.getContainerSlot());
             if(entry == null) return;
 
-            List<TagKey<Item>> tags = ZUtil.getSortedTags(entry.getItem());
+            List<TagKey<Item>> tags = this.menu.getTagOptions(this.hoveredSlot.getContainerSlot());
             List<Component> tooltip = new ArrayList<>();
             tooltip.add(entry.getStack().getStyledHoverName());
             if(this.minecraft.options.advancedItemTooltips) tooltip.add(Component.literal(entry.getItem().getRegisteredName()).withStyle(ChatFormatting.DARK_GRAY));
+            if(entry.isTagStale()) {
+                tooltip.add(this.getStaleTagLine());
+            } else if(entry.isTagChanged()) {
+                tooltip.add(this.getChangedTagLine());
+            }
             tooltip.add(ReadableString.space());
 
             if(tags.isEmpty()) {
@@ -133,7 +144,7 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
 
             this.appendMatchOptions(entry, tags, tooltip);
 
-            int width = this.getTooltipWidth(entry.getItem(), tags);
+            int width = this.getTooltipWidth(entry, tags);
             TagKey<Item> tag = entry.getTag();
             TooltipVoidFilterData tooltipData = TooltipVoidFilterData.spacer(width);
 
@@ -204,7 +215,7 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
             } else if(option == last && last < options - 1) {
                 tooltip.add(this.getMoreBelowLine(options - last));
             } else {
-                tooltip.add(this.getMatchOptionLine(tags, option, option == selected));
+                tooltip.add(this.getMatchOptionLine(entry.getItem(), tags, option, option == selected));
             }
         }
     }
@@ -227,21 +238,24 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
     private static int getMaxTagItemsRow(TagKey<Item> tag) {
         return Math.max(0, TooltipVoidFilterData.getRows(ZUtil.getItemsIn(tag).size()) - TooltipVoidFilterData.TAG_PREVIEW_ROWS);
     }
-    private int getTooltipWidth(Holder<Item> item, List<TagKey<Item>> tags) {
-        if(item.equals(this.tooltipWidthItem)) return this.tooltipWidth;
+    private int getTooltipWidth(VoidFilterComponent.Entry entry, List<TagKey<Item>> tags) {
+        Holder<Item> item = entry.getItem();
+        if(item.equals(this.tooltipWidthItem) && tags.equals(this.tooltipWidthTags)) return this.tooltipWidth;
 
         int options = tags.size() + 1;
         int width = Math.max(this.font.width(ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.scroll")), this.font.width(ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.tag_items.hint")));
+        if(entry.isTagChanged()) width = Math.max(width, this.font.width(this.getChangedTagLine()));
 
         for (int option = 0; option < options; option++) {
             width = Math.max(width, this.font.width(this.getMatchesLine(option, options)));
-            width = Math.max(width, this.font.width(this.getMatchOptionLine(tags, option, true)));
-            width = Math.max(width, this.font.width(this.getMatchOptionLine(tags, option, false)));
+            width = Math.max(width, this.font.width(this.getMatchOptionLine(item, tags, option, true)));
+            width = Math.max(width, this.font.width(this.getMatchOptionLine(item, tags, option, false)));
             width = Math.max(width, Math.max(this.font.width(this.getMoreAboveLine(option + 1)), this.font.width(this.getMoreBelowLine(option + 1))));
         }
         for (TagKey<Item> tag : tags) {
             int tagItems = ZUtil.getItemsIn(tag).size();
 
+            if(!item.is(tag)) width = Math.max(width, this.font.width(this.getStaleTagLine()));
             width = Math.max(width, Math.min(tagItems, TooltipVoidFilterData.COLUMNS) * 18);
             for (int row = 0; row <= getMaxTagItemsRow(tag); row++) {
                 width = Math.max(width, this.font.width(this.getTagItemsLine(tagItems, row)));
@@ -249,17 +263,30 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
         }
 
         this.tooltipWidthItem = item;
+        this.tooltipWidthTags = tags;
         this.tooltipWidth = width;
 
         return width;
     }
+    private Component getStaleTagLine() {
+        return ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.tag_stale");
+    }
+    private Component getChangedTagLine() {
+        return ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.tag_changed");
+    }
     private Component getMatchesLine(int selected, int options) {
         return ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.matches", selected + 1, options);
     }
-    private Component getMatchOptionLine(List<TagKey<Item>> tags, int option, boolean selected) {
-        String name = option == 0 ? Component.translatable("screen.iron_quarry.void_filter.tooltip.matches.item").getString() : RenderUtil.truncate(this.font, "#" + tags.get(option - 1).location(), MAX_MATCH_OPTION_WIDTH);
+    private Component getMatchOptionLine(Holder<Item> item, List<TagKey<Item>> tags, int option, boolean selected) {
+        String name = option == 0 ? Component.translatable("screen.iron_quarry.void_filter.tooltip.matches.item").getString() : this.getTagOptionName(item, tags.get(option - 1));
 
         return ReadableString.translatable(selected ? "screen.iron_quarry.void_filter.tooltip.matches.option.selected" : "screen.iron_quarry.void_filter.tooltip.matches.option", name);
+    }
+    private String getTagOptionName(Holder<Item> item, TagKey<Item> tag) {
+        String name = "#" + tag.location();
+        if(item.is(tag)) return RenderUtil.truncate(this.font, name, MAX_MATCH_OPTION_WIDTH);
+
+        return RenderUtil.truncate(this.font, name, MAX_MATCH_OPTION_WIDTH - this.font.width(STALE_TAG_MARKER)) + STALE_TAG_MARKER;
     }
     private Component getMoreAboveLine(int hiddenOptions) {
         return ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.matches.more_above", hiddenOptions);
@@ -268,6 +295,7 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
         return ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.matches.more_below", hiddenOptions);
     }
     private Component getTagItemsLine(int tagItems, int firstRow) {
+        if(tagItems == 0) return ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.tag_items.empty");
         if(tagItems <= TooltipVoidFilterData.TAG_PREVIEW_SIZE) return ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.tag_items");
 
         int first = firstRow * TooltipVoidFilterData.COLUMNS;

@@ -120,6 +120,9 @@ public class RenderUtil {
     public static void drawSprite(GuiGraphicsExtractor context, Identifier sprite, int x, int y, int width, int height) {
         context.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, width, height);
     }
+    public static void fill(GuiGraphicsExtractor context, int x, int y, int width, int height, int color) {
+        context.fill(RenderPipelines.GUI, x, y, x + width, y + height, color);
+    }
     public static String truncate(Font textRenderer, String text, int maxWidth) {
         if(textRenderer.width(text) <= maxWidth) return text;
 

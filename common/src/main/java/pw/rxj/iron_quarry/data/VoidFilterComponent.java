@@ -222,6 +222,9 @@ public class VoidFilterComponent {
         public boolean isTagChanged() {
             return this.hasTag() && !Objects.equals(this.tagHash, ItemTagHashes.get(this.tag));
         }
+        public boolean isTagStale() {
+            return this.hasTag() && !this.item.is(this.tag);
+        }
         public Entry withConfirmedTag() {
             return this.hasTag() ? of(this.item, this.tag) : this;
         }
