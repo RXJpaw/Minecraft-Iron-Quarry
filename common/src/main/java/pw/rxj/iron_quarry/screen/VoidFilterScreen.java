@@ -257,8 +257,8 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
         if(item.equals(this.tooltipWidthItem) && tags.equals(this.tooltipWidthTags)) return this.tooltipWidth;
 
         int width = this.font.width(ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.tag_items.hint"));
-        if(entry.isTagChanged()) width = Math.max(width, this.font.width(this.getChangedTagLine()));
         if(!entry.isMissingItem()) width = Math.max(width, this.getMatchOptionsWidth(item, tags));
+        width = Math.max(width, this.font.width(this.getChangedTagLine()));
 
         for (TagKey<Item> tag : tags) {
             int tagItems = ZUtil.getItemsIn(tag).size();
