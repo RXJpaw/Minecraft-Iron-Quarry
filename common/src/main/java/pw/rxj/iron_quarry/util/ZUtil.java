@@ -26,11 +26,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 public class ZUtil {
     public static ItemLike getBlockOrItem(ItemStack stack) {
@@ -96,6 +92,11 @@ public class ZUtil {
 
         double position = input % doubleRange;
         return position >= range ? doubleRange - position : position;
+    }
+
+    public static double getScrollAmount(double horizontal, double vertical) {
+        //macOS turns shift + scroll into horizontal scrolling, vanilla falls back the same way
+        return vertical == 0 ? -horizontal : vertical;
     }
 
     public static String capitalizeFirstLetter(String input) {

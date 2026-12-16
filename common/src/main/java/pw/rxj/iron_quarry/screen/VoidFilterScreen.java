@@ -1,6 +1,7 @@
 package pw.rxj.iron_quarry.screen;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.ScrollWheelHandler;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -17,6 +18,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Vector2i;
 import pw.rxj.iron_quarry.Global;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.data.VoidFilterComponent;
@@ -47,12 +49,15 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
     private final TrackableZone ModeButton = TrackableZone.empty();
     private final TrackableZone ConfirmTagsButton = TrackableZone.empty();
 
-    private @Nullable Holder<Item> tooltipWidthItem = null;
-    private List<TagKey<Item>> tooltipWidthTags = List.of();
-    private int tooltipWidth = 0;
+    private final ScrollWheelHandler scrollWheelHandler = new ScrollWheelHandler();
+
     private @Nullable TagKey<Item> tagItemsTag = null;
     private int tagItemsSlot = -1;
     private int tagItemsRow = 0;
+
+    private @Nullable Holder<Item> tooltipWidthItem = null;
+    private List<TagKey<Item>> tooltipWidthTags = List.of();
+    private int tooltipWidth = 0;
 
     public VoidFilterScreen(VoidFilterScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, title, 176, 114 + VoidFilterComponent.ROWS * 18);
@@ -192,17 +197,22 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if(scrollY != 0 && this.isHoveringFilterSlot() && this.menu.hasEntry(this.hoveredSlot.getContainerSlot())) {
-            if(this.minecraft.hasShiftDown()) {
-                this.scrollTagItems(scrollY > 0);
-            } else {
-                this.pressCycleTagButton(this.hoveredSlot.getContainerSlot(), scrollY > 0);
-            }
-
-            return true;
+        if(!this.isHoveringFilterSlot() || !this.menu.hasEntry(this.hoveredSlot.getContainerSlot())) {
+            return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
         }
 
-        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        Vector2i scroll = this.scrollWheelHandler.onMouseScroll(scrollX, scrollY);
+        double amount = ZUtil.getScrollAmount(scroll.x, scroll.y);
+        if(amount == 0) return true;
+
+        boolean backwards = amount > 0;
+        if(this.minecraft.hasShiftDown()) {
+            this.scrollTagItems(backwards);
+        } else {
+            this.pressCycleTagButton(this.hoveredSlot.getContainerSlot(), backwards);
+        }
+
+        return true;
     }
 
     private void appendMatchOptions(VoidFilterComponent.Entry entry, List<TagKey<Item>> tags, List<Component> tooltip) {
