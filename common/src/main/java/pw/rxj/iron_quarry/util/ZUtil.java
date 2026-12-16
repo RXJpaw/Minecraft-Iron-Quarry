@@ -27,6 +27,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -207,5 +208,10 @@ public class ZUtil {
         BuiltInRegistries.ITEM.getTagOrEmpty(tag).forEach(entry -> items.add(entry.value()));
 
         return items;
+    }
+    public static List<TagKey<Item>> getSortedTags(Holder<Item> item) {
+        return item.tags()
+                .sorted(Comparator.comparing((TagKey<Item> tag) -> !tag.location().getNamespace().equals("c")).thenComparing(tag -> tag.location().toString()))
+                .toList();
     }
 }

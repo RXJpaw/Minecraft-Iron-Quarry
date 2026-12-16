@@ -20,6 +20,7 @@ import pw.rxj.iron_quarry.data.VoidFilterComponent;
 import pw.rxj.iron_quarry.data.ZComponents;
 import pw.rxj.iron_quarry.types.VoidFilterMode;
 import pw.rxj.iron_quarry.util.SingleByteMap;
+import pw.rxj.iron_quarry.util.ZUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -102,7 +103,7 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
     private static int tagIndexOf(@Nullable VoidFilterComponent.Entry entry) {
         if(entry == null || !entry.hasTag()) return NO_TAG;
 
-        return VoidFilterComponent.getSortedTags(entry.getItem()).indexOf(entry.getTag());
+        return ZUtil.getSortedTags(entry.getItem()).indexOf(entry.getTag());
     }
 
     private boolean isClientSide() {
@@ -124,7 +125,7 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
         ItemStack stack = this.FilterInventory.getItem(slot);
         if(stack.isEmpty()) return null;
 
-        List<TagKey<Item>> tags = VoidFilterComponent.getSortedTags(stack.typeHolder());
+        List<TagKey<Item>> tags = ZUtil.getSortedTags(stack.typeHolder());
         int tagIndex = this.tagIndices.get(slot).get();
 
         return VoidFilterComponent.Entry.of(stack.typeHolder(), tagIndex >= 0 && tagIndex < tags.size() ? tags.get(tagIndex) : null);
@@ -162,7 +163,7 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
         ItemStack stack = this.FilterInventory.getItem(slot);
         if(stack.isEmpty()) return false;
 
-        int options = VoidFilterComponent.getSortedTags(stack.typeHolder()).size() + 1;
+        int options = ZUtil.getSortedTags(stack.typeHolder()).size() + 1;
         if(options == 1) return false;
 
         DataSlot tagIndex = this.tagIndices.get(slot);

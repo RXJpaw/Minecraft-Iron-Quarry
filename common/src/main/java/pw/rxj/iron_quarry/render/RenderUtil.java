@@ -5,29 +5,26 @@ import com.mojang.blaze3d.pipeline.DepthStencilState;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.platform.CompareOp;
 import com.mojang.blaze3d.platform.Window;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.MeshData;
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.FilterMode;
+import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.model.geom.builders.UVPair;
-import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.core.Direction;
-import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.CardinalLighting;
 import net.minecraft.world.phys.Vec3;
@@ -36,16 +33,16 @@ import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
+import pw.rxj.iron_quarry.Main;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Consumer;
-import pw.rxj.iron_quarry.Main;
 
 public class RenderUtil {
     public static final int MAX_VIEW_DISTANCE = 32;
+    private static final String TRUNCATION = "…";
 
     private static class Lines {
         private static final RenderPipeline VISIBLE_LINES_PIPELINE = RenderPipelines.register(RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
@@ -122,6 +119,11 @@ public class RenderUtil {
     }
     public static void drawSprite(GuiGraphicsExtractor context, Identifier sprite, int x, int y, int width, int height) {
         context.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, width, height);
+    }
+    public static String truncate(Font textRenderer, String text, int maxWidth) {
+        if(textRenderer.width(text) <= maxWidth) return text;
+
+        return textRenderer.plainSubstrByWidth(text, maxWidth - textRenderer.width(TRUNCATION)) + TRUNCATION;
     }
     public static int whiteWithAlpha(double alpha) {
         int a = (int) Math.round(Mth.clamp(alpha, 0.0, 1.0) * 255.0);

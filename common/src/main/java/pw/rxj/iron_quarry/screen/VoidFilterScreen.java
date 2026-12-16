@@ -39,7 +39,6 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
 
     private static final int MAX_MATCH_OPTION_WIDTH = 200;
     private static final int MATCH_OPTION_LINES = 7;
-    private static final String TRUNCATION = "…";
 
     private final TrackableZone ModeButton = TrackableZone.empty();
     private final TrackableZone ConfirmTagsButton = TrackableZone.empty();
@@ -121,7 +120,7 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
             VoidFilterComponent.Entry entry = this.menu.getEntry(this.hoveredSlot.getContainerSlot());
             if(entry == null) return;
 
-            List<TagKey<Item>> tags = VoidFilterComponent.getSortedTags(entry.getItem());
+            List<TagKey<Item>> tags = ZUtil.getSortedTags(entry.getItem());
             List<Component> tooltip = new ArrayList<>();
             tooltip.add(entry.getStack().getStyledHoverName());
             if(this.minecraft.options.advancedItemTooltips) tooltip.add(Component.literal(entry.getItem().getRegisteredName()).withStyle(ChatFormatting.DARK_GRAY));
@@ -258,7 +257,7 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
         return ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.matches", selected + 1, options);
     }
     private Component getMatchOptionLine(List<TagKey<Item>> tags, int option, boolean selected) {
-        String name = option == 0 ? Component.translatable("screen.iron_quarry.void_filter.tooltip.matches.item").getString() : this.truncate("#" + tags.get(option - 1).location());
+        String name = option == 0 ? Component.translatable("screen.iron_quarry.void_filter.tooltip.matches.item").getString() : RenderUtil.truncate(this.font, "#" + tags.get(option - 1).location(), MAX_MATCH_OPTION_WIDTH);
 
         return ReadableString.translatable(selected ? "screen.iron_quarry.void_filter.tooltip.matches.option.selected" : "screen.iron_quarry.void_filter.tooltip.matches.option", name);
     }
@@ -275,11 +274,6 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
         int last = Math.min(tagItems, first + TooltipVoidFilterData.TAG_PREVIEW_SIZE);
 
         return ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.tag_items.range", first + 1, last, tagItems);
-    }
-    private String truncate(String text) {
-        if(this.font.width(text) <= MAX_MATCH_OPTION_WIDTH) return text;
-
-        return this.font.plainSubstrByWidth(text, MAX_MATCH_OPTION_WIDTH - this.font.width(TRUNCATION)) + TRUNCATION;
     }
     private boolean isHoveringFilterSlot() {
         return this.hoveredSlot != null && this.menu.isFilterSlot(this.hoveredSlot.index);

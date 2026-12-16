@@ -83,11 +83,6 @@ public class VoidFilterComponent {
 
         return of(entries, this.mode);
     }
-    public static List<TagKey<Item>> getSortedTags(Holder<Item> item) {
-        return item.tags()
-                .sorted(Comparator.comparing((TagKey<Item> tag) -> !tag.location().getNamespace().equals("c")).thenComparing(tag -> tag.location().toString()))
-                .toList();
-    }
 
     //Editing
     public VoidFilterComponent withEntry(int slot, @Nullable Entry entry) {
