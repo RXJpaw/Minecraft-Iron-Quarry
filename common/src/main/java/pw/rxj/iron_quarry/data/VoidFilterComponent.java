@@ -54,6 +54,7 @@ public class VoidFilterComponent {
         return Objects.hash(this.entries, this.mode);
     }
 
+    //Contents
     public @Nullable Entry getEntry(int slot) {
         return this.entries.get(slot);
     }
@@ -66,12 +67,29 @@ public class VoidFilterComponent {
     public VoidFilterMode getMode() {
         return this.mode;
     }
+
+    //Filtering
     public boolean matches(ItemStack stack) {
         return this.entries.values().stream().anyMatch(entry -> entry.matches(stack));
     }
+
+    //Tags
     public boolean hasChangedTags() {
         return this.entries.values().stream().anyMatch(Entry::isTagChanged);
     }
+    public VoidFilterComponent withConfirmedTags() {
+        Map<Integer, Entry> entries = new HashMap<>();
+        this.entries.forEach((slot, entry) -> entries.put(slot, entry.withConfirmedTag()));
+
+        return of(entries, this.mode);
+    }
+    public static List<TagKey<Item>> getSortedTags(Holder<Item> item) {
+        return item.tags()
+                .sorted(Comparator.comparing((TagKey<Item> tag) -> !tag.location().getNamespace().equals("c")).thenComparing(tag -> tag.location().toString()))
+                .toList();
+    }
+
+    //Editing
     public VoidFilterComponent withEntry(int slot, @Nullable Entry entry) {
         Map<Integer, Entry> entries = new HashMap<>(this.entries);
 
@@ -86,19 +104,8 @@ public class VoidFilterComponent {
     public VoidFilterComponent withMode(VoidFilterMode mode) {
         return new VoidFilterComponent(this.entries, mode);
     }
-    public VoidFilterComponent withConfirmedTags() {
-        Map<Integer, Entry> entries = new HashMap<>();
-        this.entries.forEach((slot, entry) -> entries.put(slot, entry.withConfirmedTag()));
 
-        return of(entries, this.mode);
-    }
-
-    public static List<TagKey<Item>> getSortedTags(Holder<Item> item) {
-        return item.tags()
-                .sorted(Comparator.comparing((TagKey<Item> tag) -> !tag.location().getNamespace().equals("c")).thenComparing(tag -> tag.location().toString()))
-                .toList();
-    }
-
+    //Codecs
     private static VoidFilterComponent fromEntries(List<Pair<Integer, Entry>> entries, VoidFilterMode mode) {
         Map<Integer, Entry> slots = new HashMap<>();
         entries.stream()
@@ -203,6 +210,11 @@ public class VoidFilterComponent {
         public Holder<Item> getItem() {
             return this.item;
         }
+        public boolean isAir() {
+            return this.item.value() == Items.AIR;
+        }
+
+        //Tags
         public @Nullable TagKey<Item> getTag() {
             return this.tag;
         }
@@ -218,13 +230,13 @@ public class VoidFilterComponent {
         public Entry withConfirmedTag() {
             return this.hasTag() ? of(this.item, this.tag) : this;
         }
-        public boolean isAir() {
-            return this.item.value() == Items.AIR;
-        }
+
+        //Filtering
         public boolean matches(ItemStack stack) {
             return this.hasTag() ? stack.is(this.tag) : stack.is(this.item);
         }
 
+        //Display
         public ItemStack getStack() {
             return this.item.value().getDefaultInstance();
         }
