@@ -21,6 +21,7 @@ import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.screen.VoidFilterScreenHandler;
 import pw.rxj.iron_quarry.types.ExpansionType;
 import pw.rxj.iron_quarry.util.ReadableString;
+import pw.rxj.iron_quarry.util.ZUtil;
 
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -84,19 +85,10 @@ public class VoidFilterExpansionCardItem extends ExpansionCardItem implements IT
 
     @Override
     public boolean isSilentHeldItemUpdate(ItemStack oldStack, ItemStack newStack) {
-        return this.matchesWithoutVoidFilter(oldStack, newStack);
+        return ZUtil.matchesWithoutComponents(oldStack, newStack, ZComponents.VOID_FILTER);
     }
     @Override
     public boolean isSilentBystanderUpdate(ItemStack oldStack, ItemStack newStack) {
-        return this.matchesWithoutVoidFilter(oldStack, newStack);
-    }
-    private boolean matchesWithoutVoidFilter(ItemStack oldStack, ItemStack newStack) {
-        return ItemStack.matches(this.withoutVoidFilter(oldStack), this.withoutVoidFilter(newStack));
-    }
-    private ItemStack withoutVoidFilter(ItemStack stack) {
-        ItemStack stackWithoutVoidFilter = stack.copy();
-        stackWithoutVoidFilter.remove(ZComponents.VOID_FILTER);
-
-        return stackWithoutVoidFilter;
+        return ZUtil.matchesWithoutComponents(oldStack, newStack, ZComponents.VOID_FILTER);
     }
 }

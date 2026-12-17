@@ -219,21 +219,15 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
         return this.matchesWithoutCache(oldStack, newStack);
     }
     private boolean matchesWithoutCache(ItemStack oldStack, ItemStack newStack) {
-        return ItemStack.matches(this.withoutCache(oldStack), this.withoutCache(newStack));
-    }
-    private ItemStack withoutCache(ItemStack stack) {
-        ItemStack stackWithoutCache = stack.copy();
-
-        stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_QUARRY);
-        stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_TIMESTAMP);
-        stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_OWNER);
-        stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_BLOCKED_DATA);
-        stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_MINING_POS);
-        stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_OUTPUT_FULL);
-        stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_CACHED_STATUS);
-        stackWithoutCache.remove(ZComponents.QUARRY_MONITOR_OUT_OF_RANGE);
-
-        return stackWithoutCache;
+        return ZUtil.matchesWithoutComponents(oldStack, newStack,
+                ZComponents.QUARRY_MONITOR_CACHED_QUARRY,
+                ZComponents.QUARRY_MONITOR_CACHED_TIMESTAMP,
+                ZComponents.QUARRY_MONITOR_CACHED_OWNER,
+                ZComponents.QUARRY_MONITOR_CACHED_BLOCKED_DATA,
+                ZComponents.QUARRY_MONITOR_CACHED_MINING_POS,
+                ZComponents.QUARRY_MONITOR_CACHED_OUTPUT_FULL,
+                ZComponents.QUARRY_MONITOR_CACHED_STATUS,
+                ZComponents.QUARRY_MONITOR_OUT_OF_RANGE);
     }
 
     //Linking

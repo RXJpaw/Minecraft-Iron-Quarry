@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -35,6 +36,17 @@ public class ZUtil {
         }
 
         return stack.getItem();
+    }
+    public static boolean matchesWithoutComponents(ItemStack stack1, ItemStack stack2, DataComponentType<?>... components) {
+        return ItemStack.matches(copyWithoutComponents(stack1, components), copyWithoutComponents(stack2, components));
+    }
+    public static ItemStack copyWithoutComponents(ItemStack stack, DataComponentType<?>... components) {
+        ItemStack copy = stack.copy();
+        for (DataComponentType<?> component : components) {
+            copy.remove(component);
+        }
+
+        return copy;
     }
 
     public static String expandableFixedFloat(float input) {
