@@ -122,55 +122,58 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
         } else if(ConfirmTagsButton.isMouseOver(mouseX, mouseY)) {
             context.setTooltipForNextFrame(this.font, ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.confirm_tags"), mouseX, mouseY);
         } else if(this.isHoveringFilterSlot()) {
-            VoidFilterComponent.Entry entry = this.menu.getEntry(this.hoveredSlot.getContainerSlot());
-            if(entry == null) return;
-
-            List<TagKey<Item>> tags = this.menu.getTagOptions(this.hoveredSlot.getContainerSlot());
-            List<Component> tooltip = new ArrayList<>();
-            tooltip.add(entry.isMissingItem() ? ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.missing_item") : entry.getStack().getStyledHoverName());
-            if(entry.isMissingItem() || this.minecraft.options.advancedItemTooltips) tooltip.add(Component.literal(entry.getItemId().toString()).withStyle(ChatFormatting.DARK_GRAY));
-            if(entry.isTagStale()) {
-                tooltip.add(this.getStaleTagLine());
-            } else if(entry.isTagChanged()) {
-                tooltip.add(this.getChangedTagLine());
-            }
-            tooltip.add(ReadableString.space());
-
-            if(tags.isEmpty()) {
-                tooltip.add(ReadableString.translatable(entry.isMissingItem() ? "screen.iron_quarry.void_filter.tooltip.nothing" : "screen.iron_quarry.void_filter.tooltip.item"));
-                context.setComponentTooltipForNextFrame(this.font, tooltip, mouseX, mouseY); return;
-            }
-
-            if(entry.isMissingItem()) {
-                tooltip.add(this.getMatchesTagLine(entry.getTag()));
-            } else {
-                this.appendMatchOptions(entry, tags, tooltip);
-            }
-
-            int width = this.getTooltipWidth(entry, tags);
-            TagKey<Item> tag = entry.getTag();
-            TooltipVoidFilterData tooltipData = TooltipVoidFilterData.spacer(width);
-
-            tooltip.add(ReadableString.space());
-
-            if(tag == null) {
-                tooltip.add(ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.scroll"));
-            } else if(this.minecraft.hasShiftDown()) {
-                int firstRow = this.getTagItemsRow(this.hoveredSlot.getContainerSlot(), tag);
-
-                tooltip.add(this.getTagItemsLine(ZUtil.getItemsIn(tag).size(), firstRow));
-
-                tooltipData = TooltipVoidFilterData.from(tag, firstRow, width);
-            } else {
-                tooltip.add(ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.tag_items.hint"));
-            }
-
-            tooltip.add(CustomTooltipData.MARKER);
-
-            context.setTooltipForNextFrame(this.font, tooltip, Optional.of(tooltipData), mouseX, mouseY);
+            this.extractFilterSlotTooltip(context, mouseX, mouseY);
         } else {
             super.extractTooltip(context, mouseX, mouseY);
         }
+    }
+    private void extractFilterSlotTooltip(GuiGraphicsExtractor context, int mouseX, int mouseY) {
+        VoidFilterComponent.Entry entry = this.menu.getEntry(this.hoveredSlot.getContainerSlot());
+        if(entry == null) return;
+
+        List<TagKey<Item>> tags = this.menu.getTagOptions(this.hoveredSlot.getContainerSlot());
+        List<Component> tooltip = new ArrayList<>();
+        tooltip.add(entry.isMissingItem() ? ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.missing_item") : entry.getStack().getStyledHoverName());
+        if(entry.isMissingItem() || this.minecraft.options.advancedItemTooltips) tooltip.add(Component.literal(entry.getItemId().toString()).withStyle(ChatFormatting.DARK_GRAY));
+        if(entry.isTagStale()) {
+            tooltip.add(this.getStaleTagLine());
+        } else if(entry.isTagChanged()) {
+            tooltip.add(this.getChangedTagLine());
+        }
+        tooltip.add(ReadableString.space());
+
+        if(tags.isEmpty()) {
+            tooltip.add(ReadableString.translatable(entry.isMissingItem() ? "screen.iron_quarry.void_filter.tooltip.nothing" : "screen.iron_quarry.void_filter.tooltip.item"));
+            context.setComponentTooltipForNextFrame(this.font, tooltip, mouseX, mouseY); return;
+        }
+
+        if(entry.isMissingItem()) {
+            tooltip.add(this.getMatchesTagLine(entry.getTag()));
+        } else {
+            this.appendMatchOptions(entry, tags, tooltip);
+        }
+
+        int width = this.getTooltipWidth(entry, tags);
+        TagKey<Item> tag = entry.getTag();
+        TooltipVoidFilterData tooltipData = TooltipVoidFilterData.spacer(width);
+
+        tooltip.add(ReadableString.space());
+
+        if(tag == null) {
+            tooltip.add(ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.scroll"));
+        } else if(this.minecraft.hasShiftDown()) {
+            int firstRow = this.getTagItemsRow(this.hoveredSlot.getContainerSlot(), tag);
+
+            tooltip.add(this.getTagItemsLine(ZUtil.getItemsIn(tag).size(), firstRow));
+
+            tooltipData = TooltipVoidFilterData.from(tag, firstRow, width);
+        } else {
+            tooltip.add(ReadableString.translatable("screen.iron_quarry.void_filter.tooltip.tag_items.hint"));
+        }
+
+        tooltip.add(CustomTooltipData.MARKER);
+
+        context.setTooltipForNextFrame(this.font, tooltip, Optional.of(tooltipData), mouseX, mouseY);
     }
 
     @Override
