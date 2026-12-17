@@ -23,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.block.QuarryBlock;
 import pw.rxj.iron_quarry.blockentity.QuarryBlockEntity;
-import pw.rxj.iron_quarry.util.MachineConfiguration;
+import pw.rxj.iron_quarry.machine.MachineConfiguration;
 
 import java.util.ArrayList;
 import java.util.EnumMap;

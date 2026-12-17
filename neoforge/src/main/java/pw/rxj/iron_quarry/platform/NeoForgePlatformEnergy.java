@@ -19,7 +19,7 @@ import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.data.ZComponents;
-import pw.rxj.iron_quarry.util.ComplexEnergyContainer;
+import pw.rxj.iron_quarry.storage.ComplexEnergyContainer;
 
 import java.util.ArrayList;
 import java.util.EnumMap;

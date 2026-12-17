@@ -1,10 +1,10 @@
 package pw.rxj.iron_quarry.types;
 
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import pw.rxj.iron_quarry.util.ColumnMiningIterator;
-import pw.rxj.iron_quarry.util.GilbertMiningIterator;
-import pw.rxj.iron_quarry.util.IMiningIterator;
-import pw.rxj.iron_quarry.util.SnakeMiningIterator;
+import pw.rxj.iron_quarry.mining.ColumnMiningIterator;
+import pw.rxj.iron_quarry.mining.GilbertMiningIterator;
+import pw.rxj.iron_quarry.mining.IMiningIterator;
+import pw.rxj.iron_quarry.mining.SnakeMiningIterator;
 
 public enum MiningPattern {
     COLUMN("column", (box, seed) -> ColumnMiningIterator.of(box)),

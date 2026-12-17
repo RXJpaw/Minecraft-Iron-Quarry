@@ -3,9 +3,9 @@ package pw.rxj.iron_quarry.render;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
+import pw.rxj.iron_quarry.machine.MachineWarningsUtil;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreen;
 import pw.rxj.iron_quarry.util.ItemUtil;
-import pw.rxj.iron_quarry.util.MachineWarningsUtil;
 
 public class QuarryMonitorWarningRenderer {
     public static void renderGuiItemOverlay(GuiGraphicsExtractor context, ItemStack stack, int x, int y) {

@@ -1,4 +1,4 @@
-package pw.rxj.iron_quarry.util;
+package pw.rxj.iron_quarry.storage;
 
 import net.minecraft.core.Direction;
 import org.jetbrains.annotations.Nullable;

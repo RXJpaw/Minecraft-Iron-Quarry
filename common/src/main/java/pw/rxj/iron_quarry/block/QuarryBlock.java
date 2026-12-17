@@ -47,10 +47,14 @@ import pw.rxj.iron_quarry.interfaces.IEnergyContainer;
 import pw.rxj.iron_quarry.interfaces.IHandledBlockUse;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
 import pw.rxj.iron_quarry.item.ZItemTags;
+import pw.rxj.iron_quarry.machine.MachineConfiguration;
+import pw.rxj.iron_quarry.machine.MachineUpgradesUtil;
 import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.render.TexturePosition;
 import pw.rxj.iron_quarry.resource.ResourceReloadListener;
 import pw.rxj.iron_quarry.resource.config.server.QuarryStatsConfig;
+import pw.rxj.iron_quarry.storage.ComplexInventory;
+import pw.rxj.iron_quarry.storage.QuarryInventory;
 import pw.rxj.iron_quarry.types.Face;
 import pw.rxj.iron_quarry.util.*;
 

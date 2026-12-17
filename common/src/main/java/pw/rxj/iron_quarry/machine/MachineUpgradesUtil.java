@@ -1,4 +1,4 @@
-package pw.rxj.iron_quarry.util;
+package pw.rxj.iron_quarry.machine;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -12,6 +12,10 @@ import pw.rxj.iron_quarry.item.AugmentItem;
 import pw.rxj.iron_quarry.item.DrillItem;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreenHandler;
 import pw.rxj.iron_quarry.types.AugmentType;
+import pw.rxj.iron_quarry.util.ItemUtil;
+import pw.rxj.iron_quarry.util.ReadableString;
+import pw.rxj.iron_quarry.util.SupplicableAlt;
+import pw.rxj.iron_quarry.util.ZUtil;
 
 import java.util.function.Consumer;
 

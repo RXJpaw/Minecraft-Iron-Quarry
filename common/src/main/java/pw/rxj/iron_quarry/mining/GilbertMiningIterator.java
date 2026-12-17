@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: BSD-2-Clause
 // Copyright (c) 2018 Jakub Červený
 
-package pw.rxj.iron_quarry.util;
+package pw.rxj.iron_quarry.mining;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;

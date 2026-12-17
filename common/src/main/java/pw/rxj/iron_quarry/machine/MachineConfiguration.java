@@ -1,4 +1,4 @@
-package pw.rxj.iron_quarry.util;
+package pw.rxj.iron_quarry.machine;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -10,6 +10,8 @@ import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.data.ZComponents;
 import pw.rxj.iron_quarry.types.Face;
 import pw.rxj.iron_quarry.types.IoState;
+import pw.rxj.iron_quarry.util.IndexedMap;
+import pw.rxj.iron_quarry.util.IndexedValue;
 
 import java.util.HashMap;
 import java.util.List;

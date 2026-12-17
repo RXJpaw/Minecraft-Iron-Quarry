@@ -12,10 +12,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.jetbrains.annotations.Nullable;
-import pw.rxj.iron_quarry.util.ComplexEnergyContainer;
 import team.reborn.energy.api.EnergyStorage;
 import team.reborn.energy.api.EnergyStorageUtil;
 import team.reborn.energy.impl.EnergyImpl;
+import pw.rxj.iron_quarry.storage.ComplexEnergyContainer;
 
 import java.util.EnumMap;
 import java.util.Map;

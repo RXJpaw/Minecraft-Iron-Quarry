@@ -18,13 +18,13 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Vector3f;
 import pw.rxj.iron_quarry.block.QuarryBlock;
+import pw.rxj.iron_quarry.machine.MachineConfiguration;
 import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.render.RenderUtil;
 import pw.rxj.iron_quarry.render.TexturePosition;
 import pw.rxj.iron_quarry.types.Face;
 import pw.rxj.iron_quarry.types.IoState;
 import pw.rxj.iron_quarry.util.ItemUtil;
-import pw.rxj.iron_quarry.util.MachineConfiguration;
 
 import java.util.ArrayList;
 import java.util.List;

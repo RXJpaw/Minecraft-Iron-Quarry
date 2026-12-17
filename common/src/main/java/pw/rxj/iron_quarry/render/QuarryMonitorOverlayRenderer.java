@@ -13,10 +13,10 @@ import pw.rxj.iron_quarry.event.InGameHudRenderCallback;
 import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.item.DrillItem;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
+import pw.rxj.iron_quarry.machine.MachineWarningsUtil;
 import pw.rxj.iron_quarry.resource.ResourceReloadListener;
 import pw.rxj.iron_quarry.resource.config.client.MonitorOverlayConfig;
 import pw.rxj.iron_quarry.util.ItemUtil;
-import pw.rxj.iron_quarry.util.MachineWarningsUtil;
 
 public class QuarryMonitorOverlayRenderer {
     private static final MonitorOverlayConfig.Handler MONITOR_OVERLAY_CONFIG = Main.CONFIG.getMonitorOverlayConfig();

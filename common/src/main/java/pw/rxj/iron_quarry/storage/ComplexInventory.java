@@ -1,4 +1,4 @@
-package pw.rxj.iron_quarry.util;
+package pw.rxj.iron_quarry.storage;
 
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.SimpleContainer;

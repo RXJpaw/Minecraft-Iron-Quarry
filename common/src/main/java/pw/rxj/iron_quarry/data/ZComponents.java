@@ -2,11 +2,11 @@ package pw.rxj.iron_quarry.data;
 
 import com.mojang.serialization.Codec;
 import pw.rxj.iron_quarry.Main;
+import pw.rxj.iron_quarry.machine.MachineConfiguration;
 import pw.rxj.iron_quarry.platform.Platform;
+import pw.rxj.iron_quarry.storage.QuarryInventory;
 import pw.rxj.iron_quarry.types.AugmentType;
 import pw.rxj.iron_quarry.types.QuarryStatus;
-import pw.rxj.iron_quarry.util.MachineConfiguration;
-import pw.rxj.iron_quarry.util.QuarryInventory;
 
 import java.util.List;
 import java.util.function.UnaryOperator;

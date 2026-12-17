@@ -5,7 +5,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import pw.rxj.iron_quarry.util.ComplexEnergyContainer;
+import pw.rxj.iron_quarry.storage.ComplexEnergyContainer;
 
 import java.util.function.Function;
 import java.util.function.Supplier;

@@ -2,7 +2,7 @@ package pw.rxj.iron_quarry.gui;
 
 import net.minecraft.world.item.ItemStack;
 import pw.rxj.iron_quarry.block.QuarryBlock;
-import pw.rxj.iron_quarry.util.ComplexInventory;
+import pw.rxj.iron_quarry.storage.ComplexInventory;
 
 public class TooltipQuarryInventoryData implements CustomTooltipData {
     private final ItemStack blueprintStack;

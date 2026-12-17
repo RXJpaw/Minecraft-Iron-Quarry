@@ -38,14 +38,14 @@ import pw.rxj.iron_quarry.data.ZComponents;
 import pw.rxj.iron_quarry.gui.ITooltipDataProvider;
 import pw.rxj.iron_quarry.interfaces.ISilentComponentUpdate;
 import pw.rxj.iron_quarry.interfaces.ITickingInventoryItem;
+import pw.rxj.iron_quarry.machine.MachineConfiguration;
+import pw.rxj.iron_quarry.machine.MachineWarningsUtil;
 import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.resource.config.server.QuarryMonitorConfig;
+import pw.rxj.iron_quarry.storage.ComplexInventory;
+import pw.rxj.iron_quarry.storage.QuarryInventory;
 import pw.rxj.iron_quarry.types.QuarryStatus;
-import pw.rxj.iron_quarry.util.ComplexInventory;
 import pw.rxj.iron_quarry.util.ItemUtil;
-import pw.rxj.iron_quarry.util.MachineConfiguration;
-import pw.rxj.iron_quarry.util.MachineWarningsUtil;
-import pw.rxj.iron_quarry.util.QuarryInventory;
 import pw.rxj.iron_quarry.util.ReadableString;
 import pw.rxj.iron_quarry.util.ZUtil;
 

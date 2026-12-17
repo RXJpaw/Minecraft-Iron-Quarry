@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.block.QuarryBlock;
 import pw.rxj.iron_quarry.blockentity.QuarryBlockEntity;
-import pw.rxj.iron_quarry.util.MachineConfiguration;
+import pw.rxj.iron_quarry.machine.MachineConfiguration;
 
 import java.util.function.Predicate;
 

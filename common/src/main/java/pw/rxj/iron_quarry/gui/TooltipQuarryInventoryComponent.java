@@ -6,7 +6,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import pw.rxj.iron_quarry.render.RenderUtil;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreen;
-import pw.rxj.iron_quarry.util.ComplexInventory;
+import pw.rxj.iron_quarry.storage.ComplexInventory;
 
 public class TooltipQuarryInventoryComponent implements CustomTooltipComponent {
     private static final Identifier AUGMENTATION_CONFIGURATION_TEXTURE = QuarryBlockScreen.AUGMENTATION_CONFIGURATION_TEXTURE;
