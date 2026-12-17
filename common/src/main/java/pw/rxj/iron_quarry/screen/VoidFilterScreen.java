@@ -3,7 +3,6 @@ package pw.rxj.iron_quarry.screen;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.ScrollWheelHandler;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -35,7 +34,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHandler> {
+public class VoidFilterScreen extends AbstractTappableContainerScreen<VoidFilterScreenHandler> {
     private static final Identifier INVENTORY_LOCATION = Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/gui/void_filter_interface.png");
     private static final Identifier TAG_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/tag");
     private static final Identifier SWITCH_DESTROY_LISTED_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/switch_destroy_listed");
@@ -64,6 +63,11 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
         super(handler, inventory, title, 176, 114 + VoidFilterComponent.ROWS * 18);
 
         this.inventoryLabelY = this.imageHeight - 94;
+    }
+
+    @Override
+    protected boolean isTappable(Slot slot) {
+        return this.menu.isFilterSlot(slot.index);
     }
 
     @Override
