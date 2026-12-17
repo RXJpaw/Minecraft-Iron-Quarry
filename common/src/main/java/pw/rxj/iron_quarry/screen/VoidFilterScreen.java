@@ -76,21 +76,15 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
 
         //Mode Button
         ModeButton.consume(TrackableZone.Zone.from(backgroundX + this.imageWidth - 8 - 12, backgroundY + 4, 12, 12), mouseX, mouseY);
-
-        TrackableZone.Zone zone = ModeButton.zone;
-        RenderUtil.drawSprite(context, ModeButton.isMouseOver(mouseX, mouseY) ? QuarryBlockScreen.BUTTON_HIGHLIGHTED_SPRITE : QuarryBlockScreen.BUTTON_SPRITE, zone.x, zone.y, zone.width, zone.height);
-        RenderUtil.drawSprite(context, this.menu.getMode() == VoidFilterMode.KEEP_LISTED ? SWITCH_KEEP_LISTED_SPRITE : SWITCH_DESTROY_LISTED_SPRITE, zone.x + 1, zone.y + 1, 9, 8);
+        drawButton(context, ModeButton, this.menu.getMode() == VoidFilterMode.KEEP_LISTED ? SWITCH_KEEP_LISTED_SPRITE : SWITCH_DESTROY_LISTED_SPRITE);
 
         //Confirm Tags Button
         if(!this.menu.hasChangedTags()) {
             ConfirmTagsButton.consume(TrackableZone.Zone.empty(), mouseX, mouseY); return;
         }
 
-        ConfirmTagsButton.consume(TrackableZone.Zone.from(zone.x - 2 - 12, zone.y, 12, 12), mouseX, mouseY);
-
-        TrackableZone.Zone confirmZone = ConfirmTagsButton.zone;
-        RenderUtil.drawSprite(context, ConfirmTagsButton.isMouseOver(mouseX, mouseY) ? QuarryBlockScreen.BUTTON_HIGHLIGHTED_SPRITE : QuarryBlockScreen.BUTTON_SPRITE, confirmZone.x, confirmZone.y, confirmZone.width, confirmZone.height);
-        RenderUtil.drawSprite(context, CONFIRM_TAGS_SPRITE, confirmZone.x + 1, confirmZone.y + 1, 9, 8);
+        ConfirmTagsButton.consume(TrackableZone.Zone.from(ModeButton.zone.x - 2 - 12, ModeButton.zone.y, 12, 12), mouseX, mouseY);
+        drawButton(context, ConfirmTagsButton, CONFIRM_TAGS_SPRITE);
     }
 
     @Override
@@ -182,12 +176,12 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
     @Override
     public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
         if(click.button() == 0 && ModeButton.isMouseOver((int) click.x(), (int) click.y())) {
-            this.pressModeButton();
+            this.pressButton(VoidFilterScreenHandler.MODE_BUTTON);
 
             return true;
         }
         if(click.button() == 0 && ConfirmTagsButton.isMouseOver((int) click.x(), (int) click.y())) {
-            this.pressConfirmTagsButton();
+            this.pressButton(VoidFilterScreenHandler.CONFIRM_TAGS_BUTTON);
 
             return true;
         }
@@ -330,20 +324,12 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
     private boolean isHoveringFilterSlot() {
         return this.hoveredSlot != null && this.menu.isFilterSlot(this.hoveredSlot.index);
     }
-    private void pressModeButton() {
+    private void pressButton(int type) {
         if(this.minecraft.gameMode == null || this.minecraft.getCameraEntity() == null) return;
 
         this.minecraft.getCameraEntity().playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.2F, 1.0F);
 
-        Optional<Byte> buttonId = VoidFilterScreenHandler.Buttons.toByte(VoidFilterScreenHandler.MODE_BUTTON, 0, 0);
-        buttonId.ifPresent(id -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, id));
-    }
-    private void pressConfirmTagsButton() {
-        if(this.minecraft.gameMode == null || this.minecraft.getCameraEntity() == null) return;
-
-        this.minecraft.getCameraEntity().playSound(SoundEvents.UI_BUTTON_CLICK.value(), 0.2F, 1.0F);
-
-        Optional<Byte> buttonId = VoidFilterScreenHandler.Buttons.toByte(VoidFilterScreenHandler.CONFIRM_TAGS_BUTTON, 0, 0);
+        Optional<Byte> buttonId = VoidFilterScreenHandler.Buttons.toByte(type, 0, 0);
         buttonId.ifPresent(id -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, id));
     }
     private void pressCycleTagButton(int slot, boolean backwards) {
@@ -353,6 +339,12 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
         buttonId.ifPresent(id -> this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, id));
     }
 
+    private static void drawButton(GuiGraphicsExtractor context, TrackableZone button, Identifier iconSprite) {
+        TrackableZone.Zone zone = button.zone;
+
+        RenderUtil.drawSprite(context, button.isMouseOver() ? QuarryBlockScreen.BUTTON_HIGHLIGHTED_SPRITE : QuarryBlockScreen.BUTTON_SPRITE, zone.x, zone.y, zone.width, zone.height);
+        RenderUtil.drawSprite(context, iconSprite, zone.x + 1, zone.y + 1, 9, 8);
+    }
     public static void drawTagMarker(GuiGraphicsExtractor context, VoidFilterComponent.Entry entry, int itemX, int itemY) {
         if(entry.hasTag()) RenderUtil.drawSprite(context, TAG_SPRITE, itemX + 9, itemY, 7, 7);
     }
