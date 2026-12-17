@@ -13,13 +13,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import pw.rxj.iron_quarry.Main;
+import pw.rxj.iron_quarry.gui.TrackableZone;
 import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.item.ZItems;
 import pw.rxj.iron_quarry.recipe.SmithingAugmentCapacityRecipe;
 import pw.rxj.iron_quarry.recipe.SmithingAugmentRecipe;
 import pw.rxj.iron_quarry.recipe.SmithingBlueprintSealRecipe;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreen;
-import pw.rxj.iron_quarry.util.TrackableZone;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,4 +1,4 @@
-package pw.rxj.iron_quarry.util;
+package pw.rxj.iron_quarry.gui;
 
 import org.apache.logging.log4j.util.TriConsumer;
 import org.jetbrains.annotations.NotNull;

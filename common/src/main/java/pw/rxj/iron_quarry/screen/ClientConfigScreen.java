@@ -1,5 +1,6 @@
 package pw.rxj.iron_quarry.screen;
 
+import pw.rxj.iron_quarry.gui.ComplexOption;
 import pw.rxj.iron_quarry.resource.config.ConfigSide;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
@@ -14,7 +15,6 @@ import pw.rxj.iron_quarry.resource.config.client.QuarryEffectsConfig;
 import pw.rxj.iron_quarry.types.AbsAlignment;
 import pw.rxj.iron_quarry.types.BlueprintHiddenLinesMode;
 import pw.rxj.iron_quarry.types.MonitorDepthOffsetMode;
-import pw.rxj.iron_quarry.util.ComplexOption;
 
 public class ClientConfigScreen extends OptionsSubScreen {
     private static final QuarryEffectsConfig.Handler QUARRY_EFFECTS_CONFIG = Main.CONFIG.getQuarryEffectsConfig();

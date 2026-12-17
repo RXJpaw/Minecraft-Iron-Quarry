@@ -18,6 +18,7 @@ import pw.rxj.iron_quarry.block.QuarryBlock;
 import pw.rxj.iron_quarry.blockentity.QuarryBlockEntity;
 import pw.rxj.iron_quarry.compat.Compat;
 import pw.rxj.iron_quarry.data.QuarryOwnerComponent;
+import pw.rxj.iron_quarry.gui.TrackableZone;
 import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.machine.MachineConfiguration;
 import pw.rxj.iron_quarry.machine.MachineUpgradesUtil;

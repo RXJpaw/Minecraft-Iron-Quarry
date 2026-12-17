@@ -15,11 +15,11 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import pw.rxj.iron_quarry.Main;
+import pw.rxj.iron_quarry.level.BlockActress;
+import pw.rxj.iron_quarry.level.BlockPosState;
 import pw.rxj.iron_quarry.network.packet.BlockPosStateListPacket;
 import pw.rxj.iron_quarry.render.RenderUtil;
 import pw.rxj.iron_quarry.resource.config.client.QuarryEffectsConfig;
-import pw.rxj.iron_quarry.util.BlockActress;
-import pw.rxj.iron_quarry.util.BlockPosState;
 import pw.rxj.iron_quarry.util.ZUtil;
 
 import java.util.ArrayList;

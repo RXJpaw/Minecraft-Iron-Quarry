@@ -24,11 +24,11 @@ import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.data.VoidFilterComponent;
 import pw.rxj.iron_quarry.gui.CustomTooltipData;
 import pw.rxj.iron_quarry.gui.TooltipVoidFilterData;
+import pw.rxj.iron_quarry.gui.TrackableZone;
 import pw.rxj.iron_quarry.render.RenderUtil;
 import pw.rxj.iron_quarry.types.VoidFilterMode;
 import pw.rxj.iron_quarry.util.ItemUtil;
 import pw.rxj.iron_quarry.util.ReadableString;
-import pw.rxj.iron_quarry.util.TrackableZone;
 import pw.rxj.iron_quarry.util.ZUtil;
 
 import java.util.ArrayList;

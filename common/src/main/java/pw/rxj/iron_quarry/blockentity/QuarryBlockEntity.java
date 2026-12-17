@@ -37,6 +37,7 @@ import pw.rxj.iron_quarry.data.QuarryBlockScreenData;
 import pw.rxj.iron_quarry.data.QuarryBlockedDataComponent;
 import pw.rxj.iron_quarry.data.QuarryOwnerComponent;
 import pw.rxj.iron_quarry.item.BlueprintItem;
+import pw.rxj.iron_quarry.level.BlockActress;
 import pw.rxj.iron_quarry.machine.MachineConfiguration;
 import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreenHandler;

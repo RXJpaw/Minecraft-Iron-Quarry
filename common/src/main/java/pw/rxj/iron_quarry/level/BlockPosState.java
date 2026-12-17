@@ -1,4 +1,4 @@
-package pw.rxj.iron_quarry.util;
+package pw.rxj.iron_quarry.level;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;

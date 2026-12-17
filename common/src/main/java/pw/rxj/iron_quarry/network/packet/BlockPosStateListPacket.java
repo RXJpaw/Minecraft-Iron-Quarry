@@ -2,8 +2,8 @@ package pw.rxj.iron_quarry.network.packet;
 
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.level.block.Block;
+import pw.rxj.iron_quarry.level.BlockPosState;
 import pw.rxj.iron_quarry.network.ComplexPayloadHandler;
-import pw.rxj.iron_quarry.util.BlockPosState;
 
 import java.util.ArrayList;
 import java.util.List;

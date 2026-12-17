@@ -25,6 +25,8 @@ import pw.rxj.iron_quarry.compat.Compat;
 import pw.rxj.iron_quarry.compat.lootr.LootrCompat;
 import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.item.DrillItem;
+import pw.rxj.iron_quarry.level.BlockActress;
+import pw.rxj.iron_quarry.level.BlockPosState;
 import pw.rxj.iron_quarry.level.ChunkLoader;
 import pw.rxj.iron_quarry.machine.MachineExpansionsUtil;
 import pw.rxj.iron_quarry.machine.MachineUpgradesUtil;

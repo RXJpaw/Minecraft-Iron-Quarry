@@ -1,4 +1,4 @@
-package pw.rxj.iron_quarry.util;
+package pw.rxj.iron_quarry.screen;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;

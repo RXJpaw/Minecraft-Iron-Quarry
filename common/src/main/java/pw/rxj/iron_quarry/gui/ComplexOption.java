@@ -1,4 +1,4 @@
-package pw.rxj.iron_quarry.util;
+package pw.rxj.iron_quarry.gui;
 
 import com.mojang.serialization.Codec;
 import java.util.IllegalFormatException;
@@ -12,6 +12,7 @@ import net.minecraft.client.OptionInstance;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import pw.rxj.iron_quarry.resource.config.util.ConfigFields;
+import pw.rxj.iron_quarry.util.ReadableString;
 
 public class ComplexOption {
     private ComplexOption() { }
