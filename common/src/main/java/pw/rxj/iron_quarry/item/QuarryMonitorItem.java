@@ -173,7 +173,7 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
             this.setPosition(stack, world, targetedPos);
             Component positionText = ReadableString.textFrom(targetedPos).orElse(ReadableString.ERROR);
 
-            player.sendOverlayMessage(ReadableString.translatable("item.iron_quarry.quarry_monitor.overlay.pos_set", positionText));
+            player.sendOverlayMessage(Component.translatable("item.iron_quarry.quarry_monitor.overlay.pos_set", positionText));
 
             return InteractionResult.SUCCESS;
         }

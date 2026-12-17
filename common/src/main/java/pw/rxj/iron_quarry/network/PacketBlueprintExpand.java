@@ -4,6 +4,7 @@ import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Direction;
 import net.minecraft.network.HashedStack;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.MinecraftServer;
@@ -13,7 +14,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.network.packet.DirectionByteHashPacket;
-import pw.rxj.iron_quarry.util.ReadableString;
 import pw.rxj.iron_quarry.util.ZUtil;
 
 public class PacketBlueprintExpand extends DirectionByteHashPacket {
@@ -36,7 +36,7 @@ public class PacketBlueprintExpand extends DirectionByteHashPacket {
 
     protected boolean checkPacket(ServerPlayer player, DirectionByteHashPacket packet) {
         if(packet.data < ALLOWED_DISTANCE.getFirst() || packet.data > ALLOWED_DISTANCE.getSecond()) {
-            player.connection.disconnect(ReadableString.translatable("kick_reason.iron_quarry.packet_blueprint_position_set.disallowed_distance", ALLOWED_DISTANCE.getFirst(), ALLOWED_DISTANCE.getSecond()));
+            player.connection.disconnect(Component.translatable("kick_reason.iron_quarry.packet_blueprint_position_set.disallowed_distance", ALLOWED_DISTANCE.getFirst(), ALLOWED_DISTANCE.getSecond()));
             return false;
         }
 

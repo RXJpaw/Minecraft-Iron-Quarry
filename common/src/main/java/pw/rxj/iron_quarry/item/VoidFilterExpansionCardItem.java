@@ -39,7 +39,7 @@ public class VoidFilterExpansionCardItem extends ExpansionCardItem implements IT
 
         if(user instanceof ServerPlayer serverPlayer) {
             SimpleMenuProvider menuProvider = new SimpleMenuProvider((syncId, playerInventory, player) -> new VoidFilterScreenHandler(syncId, playerInventory, hand),
-                    ReadableString.translatable("screen.iron_quarry.void_filter.title"));
+                    Component.translatable("screen.iron_quarry.void_filter.title"));
 
             serverPlayer.openMenu(Platform.MENU.createMenuProvider(menuProvider, hand, InteractionHand.STREAM_CODEC));
         }
