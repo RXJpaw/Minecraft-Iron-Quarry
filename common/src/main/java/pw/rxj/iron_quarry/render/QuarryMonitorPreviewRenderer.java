@@ -30,7 +30,7 @@ import pw.rxj.iron_quarry.item.QuarryMonitorItem;
 import pw.rxj.iron_quarry.model.QuarryModel;
 import pw.rxj.iron_quarry.resource.config.client.MonitorPreviewConfig;
 import pw.rxj.iron_quarry.util.HeldItem;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -86,7 +86,7 @@ public class QuarryMonitorPreviewRenderer {
         final List<RenderUtil.PreviewQuad> quads;
         final boolean coversRealBlock;
 
-        if(ZUtil.getBlockOrItem(quarryStack) instanceof QuarryBlock quarryBlock) {
+        if(ItemUtil.getBlockOrItem(quarryStack) instanceof QuarryBlock quarryBlock) {
             if(!(blockStateModelSet.get(quarryBlock.defaultBlockState()) instanceof QuarryModel quarryModel)) return;
 
             BlockState blockState = world.getBlockState(quarryPos);

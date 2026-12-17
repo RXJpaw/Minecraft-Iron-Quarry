@@ -49,7 +49,7 @@ import pw.rxj.iron_quarry.resource.config.ConfigSide;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreenHandler;
 import pw.rxj.iron_quarry.screen.VoidFilterScreenHandler;
 import pw.rxj.iron_quarry.util.ItemTagHashes;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 public class Main {
 	public static final String MOD_ID = "iron_quarry";
@@ -95,7 +95,7 @@ public class Main {
 		PlayerInteractionCallback.ATTACK_BLOCK.register((player, world, hand, pos, direction) -> {
 			if(player.isSpectator()) return InteractionResult.PASS;
 
-			if(ZUtil.getBlockOrItem(player.getItemInHand(hand)) instanceof IHandledAttackOnBlock item) {
+			if(ItemUtil.getBlockOrItem(player.getItemInHand(hand)) instanceof IHandledAttackOnBlock item) {
 				return item.handleAttackOnBlock(player, world, hand, pos, direction);
 			} else {
 				return InteractionResult.PASS;
@@ -110,7 +110,7 @@ public class Main {
 				if(!result.equals(InteractionResult.PASS)) return result;
 			}
 
-			if(ZUtil.getBlockOrItem(player.getItemInHand(hand)) instanceof IHandledUseOnBlock item) {
+			if(ItemUtil.getBlockOrItem(player.getItemInHand(hand)) instanceof IHandledUseOnBlock item) {
 				return item.handleUseOnBlock(player, world, hand, hitResult);
 			}
 
@@ -118,7 +118,7 @@ public class Main {
 		});
 
 		EnchantmentCallback.ALLOW_ENCHANTING.register((enchantment, target) -> {
-			if(ZUtil.getBlockOrItem(target) instanceof ICustomEnchantabilityProvider enchantabilityProvider) {
+			if(ItemUtil.getBlockOrItem(target) instanceof ICustomEnchantabilityProvider enchantabilityProvider) {
 				return enchantabilityProvider.getViableEnchantments(target).stream().anyMatch(enchantment::is);
 			}
 
@@ -127,7 +127,7 @@ public class Main {
 
 		ServerEntityCallback.LOAD.register((entity, world) -> {
 			if(entity instanceof ItemEntity itemEntity) {
-				if(ZUtil.getBlockOrItem(itemEntity.getItem()) instanceof IHandledItemEntity handledItemEntity) {
+				if(ItemUtil.getBlockOrItem(itemEntity.getItem()) instanceof IHandledItemEntity handledItemEntity) {
 					handledItemEntity.handleItemEntity(itemEntity);
 				}
 			}
@@ -140,7 +140,7 @@ public class Main {
 				for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
 					ItemStack stack = inventory.getItem(slot);
 
-					if(ZUtil.getBlockOrItem(stack) instanceof ITickingInventoryItem tickingInventoryItem) {
+					if(ItemUtil.getBlockOrItem(stack) instanceof ITickingInventoryItem tickingInventoryItem) {
 						tickingInventoryItem.tick(player, world, stack);
 					}
 				}

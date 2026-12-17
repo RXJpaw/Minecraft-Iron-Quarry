@@ -15,8 +15,8 @@ import pw.rxj.iron_quarry.item.DrillItem;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
 import pw.rxj.iron_quarry.resource.ResourceReloadListener;
 import pw.rxj.iron_quarry.resource.config.client.MonitorOverlayConfig;
+import pw.rxj.iron_quarry.util.ItemUtil;
 import pw.rxj.iron_quarry.util.MachineWarningsUtil;
-import pw.rxj.iron_quarry.util.ZUtil;
 
 public class QuarryMonitorOverlayRenderer {
     private static final MonitorOverlayConfig.Handler MONITOR_OVERLAY_CONFIG = Main.CONFIG.getMonitorOverlayConfig();
@@ -36,7 +36,7 @@ public class QuarryMonitorOverlayRenderer {
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
             ItemStack stack = inventory.getItem(slot);
 
-            if(ZUtil.getBlockOrItem(stack) instanceof QuarryMonitorItem item) {
+            if(ItemUtil.getBlockOrItem(stack) instanceof QuarryMonitorItem item) {
                 quarryMonitorStack = stack;
                 quarryMonitorItem = item;
                 break;

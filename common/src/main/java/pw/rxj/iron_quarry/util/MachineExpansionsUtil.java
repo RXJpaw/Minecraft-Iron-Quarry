@@ -73,7 +73,7 @@ public class MachineExpansionsUtil {
         if(!(quarryMonitorStack.getItem() instanceof QuarryMonitorItem quarryMonitorItem)) return empty();
 
         ItemStack quarryStack = quarryMonitorItem.getCachedQuarryStack(quarryMonitorStack);
-        if(!(ZUtil.getBlockOrItem(quarryStack) instanceof QuarryBlock quarryBlock)) return empty();
+        if(!(ItemUtil.getBlockOrItem(quarryStack) instanceof QuarryBlock quarryBlock)) return empty();
 
         return new MachineExpansionsUtil(quarryBlock, quarryBlock.getExpansionInventory(quarryStack), quarryMonitorItem.getWorldRegistryKey(quarryMonitorStack).orElse(null));
     }

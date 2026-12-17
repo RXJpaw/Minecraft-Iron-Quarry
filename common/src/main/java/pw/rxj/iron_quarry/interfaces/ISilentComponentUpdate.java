@@ -2,7 +2,7 @@ package pw.rxj.iron_quarry.interfaces;
 
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 public interface ISilentComponentUpdate {
     boolean isSilentHeldItemUpdate(ItemStack oldStack, ItemStack newStack);
@@ -22,6 +22,6 @@ public interface ISilentComponentUpdate {
     private static @Nullable ISilentComponentUpdate from(ItemStack oldStack, ItemStack newStack) {
         if(oldStack == newStack || !oldStack.is(newStack.getItem())) return null;
 
-        return ZUtil.getBlockOrItem(oldStack) instanceof ISilentComponentUpdate silentComponentUpdate ? silentComponentUpdate : null;
+        return ItemUtil.getBlockOrItem(oldStack) instanceof ISilentComponentUpdate silentComponentUpdate ? silentComponentUpdate : null;
     }
 }

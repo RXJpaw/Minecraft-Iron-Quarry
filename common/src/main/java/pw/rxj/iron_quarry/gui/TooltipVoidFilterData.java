@@ -4,7 +4,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import pw.rxj.iron_quarry.data.VoidFilterComponent;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 import java.util.List;
 
@@ -25,7 +25,7 @@ public class TooltipVoidFilterData implements CustomTooltipData {
         return new TooltipVoidFilterData(voidFilter.getSortedEntries(), 0);
     }
     public static TooltipVoidFilterData from(TagKey<Item> tag, int firstRow, int minWidth) {
-        return new TooltipVoidFilterData(ZUtil.getItemsIn(tag).stream()
+        return new TooltipVoidFilterData(ItemUtil.getItemsIn(tag).stream()
                 .skip((long) firstRow * COLUMNS)
                 .limit(TAG_PREVIEW_SIZE)
                 .map(item -> VoidFilterComponent.Entry.of(BuiltInRegistries.ITEM.wrapAsHolder(item), null))

@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import pw.rxj.iron_quarry.interfaces.IHandledGrinding;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 @Mixin(GrindstoneMenu.class)
 public abstract class GrindstoneScreenHandlerMixin extends AbstractContainerMenu {
@@ -32,8 +32,8 @@ public abstract class GrindstoneScreenHandlerMixin extends AbstractContainerMenu
         ItemStack input0 = this.repairSlots.getItem(0);
         ItemStack input1 = this.repairSlots.getItem(1);
 
-        boolean input0handled = ZUtil.getBlockOrItem(input0) instanceof IHandledGrinding handledGrinding && handledGrinding.isGrindable(input0);
-        boolean input1handled = ZUtil.getBlockOrItem(input1) instanceof IHandledGrinding handledGrinding && handledGrinding.isGrindable(input1);
+        boolean input0handled = ItemUtil.getBlockOrItem(input0) instanceof IHandledGrinding handledGrinding && handledGrinding.isGrindable(input0);
+        boolean input1handled = ItemUtil.getBlockOrItem(input1) instanceof IHandledGrinding handledGrinding && handledGrinding.isGrindable(input1);
         if(!input0handled && !input1handled) return;
         if(input0handled && input1handled) return;
 

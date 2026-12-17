@@ -26,6 +26,7 @@ import pw.rxj.iron_quarry.gui.CustomTooltipData;
 import pw.rxj.iron_quarry.gui.TooltipVoidFilterData;
 import pw.rxj.iron_quarry.render.RenderUtil;
 import pw.rxj.iron_quarry.types.VoidFilterMode;
+import pw.rxj.iron_quarry.util.ItemUtil;
 import pw.rxj.iron_quarry.util.ReadableString;
 import pw.rxj.iron_quarry.util.TrackableZone;
 import pw.rxj.iron_quarry.util.ZUtil;
@@ -164,7 +165,7 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
         } else if(this.minecraft.hasShiftDown()) {
             int firstRow = this.getTagItemsRow(this.hoveredSlot.getContainerSlot(), tag);
 
-            tooltip.add(this.getTagItemsLine(ZUtil.getItemsIn(tag).size(), firstRow));
+            tooltip.add(this.getTagItemsLine(ItemUtil.getItemsIn(tag).size(), firstRow));
 
             tooltipData = TooltipVoidFilterData.from(tag, firstRow, width);
         } else {
@@ -247,7 +248,7 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
         return this.tagItemsRow;
     }
     private static int getMaxTagItemsRow(TagKey<Item> tag) {
-        return Math.max(0, TooltipVoidFilterData.getRows(ZUtil.getItemsIn(tag).size()) - TooltipVoidFilterData.TAG_PREVIEW_ROWS);
+        return Math.max(0, TooltipVoidFilterData.getRows(ItemUtil.getItemsIn(tag).size()) - TooltipVoidFilterData.TAG_PREVIEW_ROWS);
     }
     private int getTooltipWidth(VoidFilterComponent.Entry entry, List<TagKey<Item>> tags) {
         Holder<Item> item = entry.getItem();
@@ -258,7 +259,7 @@ public class VoidFilterScreen extends AbstractContainerScreen<VoidFilterScreenHa
         width = Math.max(width, this.font.width(this.getChangedTagLine()));
 
         for (TagKey<Item> tag : tags) {
-            int tagItems = ZUtil.getItemsIn(tag).size();
+            int tagItems = ItemUtil.getItemsIn(tag).size();
 
             width = Math.max(width, Math.min(tagItems, TooltipVoidFilterData.COLUMNS) * 18);
             for (int row = 0; row <= getMaxTagItemsRow(tag); row++) {

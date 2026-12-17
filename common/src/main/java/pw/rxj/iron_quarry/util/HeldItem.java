@@ -18,7 +18,7 @@ public class HeldItem<T extends ItemLike> {
     public static <T extends ItemLike> @Nullable HeldItem<T> ofAnyHand(Player player, Class<T> clazz) {
         for (InteractionHand hand : InteractionHand.values()) {
             ItemStack stack = player.getItemInHand(hand);
-            ItemLike item = ZUtil.getBlockOrItem(stack);
+            ItemLike item = ItemUtil.getBlockOrItem(stack);
             if(clazz.isInstance(item)) return new HeldItem<>(stack, clazz.cast(item));
         }
 

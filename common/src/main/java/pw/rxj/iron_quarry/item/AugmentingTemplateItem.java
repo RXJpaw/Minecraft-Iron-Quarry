@@ -15,8 +15,8 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.Global;
 import pw.rxj.iron_quarry.Main;
+import pw.rxj.iron_quarry.util.ItemUtil;
 import pw.rxj.iron_quarry.util.ReadableString;
-import pw.rxj.iron_quarry.util.ZUtil;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -28,7 +28,7 @@ public abstract class AugmentingTemplateItem extends SmithingTemplateItem {
     }
 
     public static @Nullable AugmentingTemplateItem instanceFrom(ItemStack stack){
-        if (ZUtil.getBlockOrItem(stack) instanceof AugmentingTemplateItem templateItem) {
+        if (ItemUtil.getBlockOrItem(stack) instanceof AugmentingTemplateItem templateItem) {
             return templateItem;
         }
 

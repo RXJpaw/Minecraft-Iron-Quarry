@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import pw.rxj.iron_quarry.event.InGameHudRenderCallback;
 import pw.rxj.iron_quarry.interfaces.IAlwaysRenderItemName;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 @Mixin(Gui.class)
 public abstract class InGameHudMixin {
@@ -39,7 +39,7 @@ public abstract class InGameHudMixin {
 
         ItemStack stack = this.minecraft.player.getInventory().getSelectedItem();
 
-        if(ZUtil.getBlockOrItem(stack) instanceof IAlwaysRenderItemName alwaysRenderItemName) {
+        if(ItemUtil.getBlockOrItem(stack) instanceof IAlwaysRenderItemName alwaysRenderItemName) {
             if(alwaysRenderItemName.renderItemName(stack)) this.toolHighlightTimer = 40;
         }
     }

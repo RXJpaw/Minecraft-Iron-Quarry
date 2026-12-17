@@ -24,7 +24,7 @@ import pw.rxj.iron_quarry.screen.ClientConfigScreen;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreen;
 import pw.rxj.iron_quarry.screen.VoidFilterScreen;
 import pw.rxj.iron_quarry.types.IoState;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 @Environment(EnvType.CLIENT)
 public class Client {
@@ -40,7 +40,7 @@ public class Client {
 
             ItemStack stack = player.getMainHandItem();
 
-            if(ZUtil.getBlockOrItem(stack) instanceof IHandledMainHandAttack handledMainHandAttack) {
+            if(ItemUtil.getBlockOrItem(stack) instanceof IHandledMainHandAttack handledMainHandAttack) {
                 return handledMainHandAttack.handleMainHandAttack(player, stack, clickCount);
             }
 

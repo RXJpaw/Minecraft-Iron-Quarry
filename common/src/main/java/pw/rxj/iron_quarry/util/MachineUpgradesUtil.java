@@ -76,7 +76,7 @@ public class MachineUpgradesUtil {
         return new MachineUpgradesUtil(screenHandler.getQuarryBlock(), screenHandler.getMachineUpgradesInventory(), screenHandler.getDrillInventory().getItem(0));
     }
     public static MachineUpgradesUtil from(ItemStack quarryStack) {
-        if(!(ZUtil.getBlockOrItem(quarryStack) instanceof QuarryBlock quarryBlock)) return empty();
+        if(!(ItemUtil.getBlockOrItem(quarryStack) instanceof QuarryBlock quarryBlock)) return empty();
 
         return new MachineUpgradesUtil(quarryBlock, quarryBlock.getAugmentInventory(quarryStack), quarryBlock.getDrillStack(quarryStack));
     }

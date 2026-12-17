@@ -15,6 +15,7 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 import pw.rxj.iron_quarry.interfaces.ICustomDurability;
 import pw.rxj.iron_quarry.interfaces.ICustomEnchantabilityProvider;
 import pw.rxj.iron_quarry.resource.config.server.QuarryDrillStatsConfig;
+import pw.rxj.iron_quarry.util.ItemUtil;
 import pw.rxj.iron_quarry.util.ReadableString;
 import pw.rxj.iron_quarry.util.ZUtil;
 
@@ -69,7 +70,7 @@ public class DrillItem extends Item implements ICustomEnchantabilityProvider, IC
     }
 
     public float getSpeedBonus(ItemStack stack) {
-        int level = ZUtil.getEnchantmentLevel(stack, Enchantments.EFFICIENCY);
+        int level = ItemUtil.getEnchantmentLevel(stack, Enchantments.EFFICIENCY);
         if(level <= 0) return 0.0F;
 
         int tableLevels = EFFICIENCY_SPEED_BONUSES.length;

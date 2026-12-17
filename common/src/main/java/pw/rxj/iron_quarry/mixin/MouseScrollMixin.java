@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import pw.rxj.iron_quarry.interfaces.IHandledMainHandScroll;
 import pw.rxj.iron_quarry.types.ScrollDirection;
+import pw.rxj.iron_quarry.util.ItemUtil;
 import pw.rxj.iron_quarry.util.ZUtil;
 
 @Mixin(MouseHandler.class)
@@ -24,7 +25,7 @@ public abstract class MouseScrollMixin {
         assert this.minecraft.player != null;
 
         ItemStack stack = this.minecraft.player.getItemInHand(InteractionHand.MAIN_HAND);
-        if (ZUtil.getBlockOrItem(stack) instanceof IHandledMainHandScroll handledMainHandScroll) {
+        if (ItemUtil.getBlockOrItem(stack) instanceof IHandledMainHandScroll handledMainHandScroll) {
             if(handledMainHandScroll.handleMainHandScroll(this.minecraft.player, stack, ScrollDirection.from(ZUtil.getScrollAmount(horizontal, vertical)))) ci.cancel();
         }
     }

@@ -33,6 +33,7 @@ import pw.rxj.iron_quarry.render.Cuboid;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreen;
 import pw.rxj.iron_quarry.types.DualPosition;
 import pw.rxj.iron_quarry.types.ScrollDirection;
+import pw.rxj.iron_quarry.util.ItemUtil;
 import pw.rxj.iron_quarry.util.ReadableString;
 import pw.rxj.iron_quarry.util.ZUtil;
 
@@ -47,7 +48,7 @@ public class BlueprintItem extends Item implements IHandledAttackOnBlock, IHandl
     }
 
     public static boolean isOf(ItemStack stack){
-        return ZUtil.getBlockOrItem(stack) instanceof BlueprintItem;
+        return ItemUtil.getBlockOrItem(stack) instanceof BlueprintItem;
     }
     public static boolean isNotOf(ItemStack stack){
         return !isOf(stack);

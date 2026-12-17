@@ -123,7 +123,7 @@ public class MachineWarningsUtil {
         if(quarryMonitorItem.isOutOfRange(quarryMonitorStack)) return OUT_OF_RANGE;
 
         ItemStack quarryStack = quarryMonitorItem.getCachedQuarryStack(quarryMonitorStack);
-        if(!(ZUtil.getBlockOrItem(quarryStack) instanceof QuarryBlock quarryBlock)) return UNKNOWN;
+        if(!(ItemUtil.getBlockOrItem(quarryStack) instanceof QuarryBlock quarryBlock)) return UNKNOWN;
 
         return new MachineWarningsUtil(quarryBlock, quarryMonitorItem.getCachedStatus(quarryMonitorStack), quarryBlock.getEnergyStored(quarryStack), quarryBlock.getOutputInventory(quarryStack), quarryMonitorItem.isCachedOutputFull(quarryMonitorStack), quarryBlock.getBlueprintStack(quarryStack), quarryBlock.getDrillStack(quarryStack),
                 MachineUpgradesUtil.from(quarryStack), MachineExpansionsUtil.from(quarryMonitorStack), quarryMonitorItem.getCachedOwner(quarryMonitorStack), quarryMonitorItem.getCachedBlockedData(quarryMonitorStack));

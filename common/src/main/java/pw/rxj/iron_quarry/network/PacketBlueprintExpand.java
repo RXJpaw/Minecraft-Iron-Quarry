@@ -14,7 +14,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.network.packet.DirectionByteHashPacket;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 public class PacketBlueprintExpand extends DirectionByteHashPacket {
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketBlueprintExpand> PACKET_CODEC = StreamCodec.ofMember(PacketBlueprintExpand::write, PacketBlueprintExpand::new);
@@ -51,7 +51,7 @@ public class PacketBlueprintExpand extends DirectionByteHashPacket {
         Inventory playerInventory = player.getInventory();
         ItemStack holdingStack = playerInventory.getSelectedItem();
 
-        if(ZUtil.getBlockOrItem(holdingStack) instanceof BlueprintItem blueprintItem) {
+        if(ItemUtil.getBlockOrItem(holdingStack) instanceof BlueprintItem blueprintItem) {
             if(blueprintItem.isSealed(holdingStack)) return;
 
             blueprintItem.expandInDirection(holdingStack, player, payload.direction, payload.data);

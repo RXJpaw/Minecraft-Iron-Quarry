@@ -19,7 +19,7 @@ import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.types.VoidFilterMode;
 import pw.rxj.iron_quarry.util.ItemTagHashes;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 import java.util.*;
 
@@ -251,7 +251,7 @@ public class VoidFilterComponent {
         public ItemStack getDisplayStack() {
             if(!this.hasTag() || this.isMissingItem()) return this.getStack();
 
-            List<Item> tagItems = ZUtil.getItemsIn(this.tag);
+            List<Item> tagItems = ItemUtil.getItemsIn(this.tag);
             if(tagItems.isEmpty()) return this.getStack();
 
             int index = (int) (Util.getMillis() / 1000 % tagItems.size());

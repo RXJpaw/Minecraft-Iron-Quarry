@@ -42,6 +42,7 @@ import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.resource.config.server.QuarryMonitorConfig;
 import pw.rxj.iron_quarry.types.QuarryStatus;
 import pw.rxj.iron_quarry.util.ComplexInventory;
+import pw.rxj.iron_quarry.util.ItemUtil;
 import pw.rxj.iron_quarry.util.MachineConfiguration;
 import pw.rxj.iron_quarry.util.MachineWarningsUtil;
 import pw.rxj.iron_quarry.util.QuarryInventory;
@@ -120,7 +121,7 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
     public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
         ItemStack quarryBlockStack = this.getCachedQuarryStack(stack);
 
-        if(ZUtil.getBlockOrItem(quarryBlockStack) instanceof QuarryBlock quarryBlock) {
+        if(ItemUtil.getBlockOrItem(quarryBlockStack) instanceof QuarryBlock quarryBlock) {
             return quarryBlock.getTooltipImage(quarryBlockStack);
         }
 
@@ -131,7 +132,7 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
         ItemStack quarryBlockStack = this.getCachedQuarryStack(stack);
 
         if(this.shouldDisplayAsQuarry(stack)) {
-            if(ZUtil.getBlockOrItem(quarryBlockStack) instanceof QuarryBlock quarryBlock) {
+            if(ItemUtil.getBlockOrItem(quarryBlockStack) instanceof QuarryBlock quarryBlock) {
                 quarryBlock.appendTooltip(quarryBlockStack, context, textConsumer, options);
             } else if(this.isOutOfRange(stack)) {
                 textConsumer.accept(ReadableString.translatable("item.iron_quarry.quarry_monitor.lore.status.out_of_range"));
@@ -190,7 +191,7 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
     public void tick(ServerPlayer playerEntity, ServerLevel world, ItemStack stack) {
         MinecraftServer minecraftServer = world.getServer();
 
-        if(ZUtil.getBlockOrItem(stack) instanceof QuarryMonitorItem quarryMonitorItem) {
+        if(ItemUtil.getBlockOrItem(stack) instanceof QuarryMonitorItem quarryMonitorItem) {
             boolean held = playerEntity.getMainHandItem() == stack || playerEntity.getOffhandItem() == stack;
             long updateInterval = held ? HELD_UPDATE_INTERVAL : INVENTORY_UPDATE_INTERVAL;
             long elapsed = System.currentTimeMillis() - quarryMonitorItem.getCachedTimestamp(stack);
@@ -219,7 +220,7 @@ public class QuarryMonitorItem extends Item implements ITickingInventoryItem, IT
         return this.matchesWithoutCache(oldStack, newStack);
     }
     private boolean matchesWithoutCache(ItemStack oldStack, ItemStack newStack) {
-        return ZUtil.matchesWithoutComponents(oldStack, newStack,
+        return ItemUtil.matchesWithoutComponents(oldStack, newStack,
                 ZComponents.QUARRY_MONITOR_CACHED_QUARRY,
                 ZComponents.QUARRY_MONITOR_CACHED_TIMESTAMP,
                 ZComponents.QUARRY_MONITOR_CACHED_OWNER,

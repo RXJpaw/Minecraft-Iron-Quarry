@@ -19,8 +19,8 @@ import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.data.VoidFilterComponent;
 import pw.rxj.iron_quarry.data.ZComponents;
 import pw.rxj.iron_quarry.types.VoidFilterMode;
+import pw.rxj.iron_quarry.util.ItemUtil;
 import pw.rxj.iron_quarry.util.SingleByteMap;
-import pw.rxj.iron_quarry.util.ZUtil;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -133,7 +133,7 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
         if(entry == null) return List.of();
         if(entry.isMissingItem()) return entry.hasTag() ? List.of(entry.getTag()) : List.of();
 
-        List<TagKey<Item>> tags = new ArrayList<>(ZUtil.getSortedTags(entry.getItem()));
+        List<TagKey<Item>> tags = new ArrayList<>(ItemUtil.getSortedTags(entry.getItem()));
         TagKey<Item> staleTag = this.staleTags.get(slot);
 
         if(staleTag != null && !tags.contains(staleTag)) tags.add(staleTag);

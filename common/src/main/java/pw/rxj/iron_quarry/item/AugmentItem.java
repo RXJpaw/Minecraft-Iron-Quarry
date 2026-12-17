@@ -33,8 +33,8 @@ import pw.rxj.iron_quarry.recipe.SmithingAugmentCapacityRecipe;
 import pw.rxj.iron_quarry.recipe.SmithingAugmentRecipe;
 import pw.rxj.iron_quarry.types.AugmentType;
 import pw.rxj.iron_quarry.types.DynamicText;
+import pw.rxj.iron_quarry.util.ItemUtil;
 import pw.rxj.iron_quarry.util.ReadableString;
-import pw.rxj.iron_quarry.util.ZUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -57,7 +57,7 @@ public class AugmentItem extends Item implements IHandledSmithing, IHandledItemE
     }
 
     public static boolean isOf(ItemStack stack){
-        return ZUtil.getBlockOrItem(stack) instanceof AugmentItem;
+        return ItemUtil.getBlockOrItem(stack) instanceof AugmentItem;
     }
     public static boolean isNotOf(ItemStack stack){
         return !isOf(stack);
@@ -106,7 +106,7 @@ public class AugmentItem extends Item implements IHandledSmithing, IHandledItemE
         Optional<Item> item = capacityUpgrades.getItem(slot);
         if(item.isPresent()) return item.get().getDefaultInstance();
 
-        List<Item> slotItems = ZUtil.getItemsIn(ZItemTags.AUGMENT_CAPACITY_SLOT_ENHANCERS.get(slot));
+        List<Item> slotItems = ItemUtil.getItemsIn(ZItemTags.AUGMENT_CAPACITY_SLOT_ENHANCERS.get(slot));
         if(slotItems.isEmpty()) return ItemStack.EMPTY;
 
         int index = (int) (Util.getMillis() / 1000 % slotItems.size());
@@ -359,7 +359,7 @@ public class AugmentItem extends Item implements IHandledSmithing, IHandledItemE
         AugmentCapacityUpgradesComponent capacityUpgrades = AugmentCapacityUpgradesComponent.EMPTY;
 
         for (int slot = 0; slot < CAPACITY_UPGRADE_SLOTS; slot++) {
-            List<Item> slotItems = ZUtil.getItemsIn(ZItemTags.AUGMENT_CAPACITY_SLOT_ENHANCERS.get(slot));
+            List<Item> slotItems = ItemUtil.getItemsIn(ZItemTags.AUGMENT_CAPACITY_SLOT_ENHANCERS.get(slot));
             if(slotItems.isEmpty()) continue;
 
             capacityUpgrades = capacityUpgrades.with(slot, slotItems.getFirst());

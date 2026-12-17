@@ -23,7 +23,7 @@ import org.joml.Matrix4fc;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.block.QuarryBlock;
 import pw.rxj.iron_quarry.platform.Platform;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 import java.util.List;
 
@@ -48,7 +48,7 @@ public class QuarryItemModel implements ItemModel {
     @Override
     public void update(ItemStackRenderState state, ItemStack stack, ItemModelResolver resolver, ItemDisplayContext displayContext, @Nullable ClientLevel world, @Nullable ItemOwner heldItemContext, int seed) {
         state.appendModelIdentityElement(this);
-        if(ZUtil.getBlockOrItem(stack) instanceof QuarryBlock quarryBlock) {
+        if(ItemUtil.getBlockOrItem(stack) instanceof QuarryBlock quarryBlock) {
             state.appendModelIdentityElement(quarryBlock.getMachineConfiguration(stack).write());
         }
 

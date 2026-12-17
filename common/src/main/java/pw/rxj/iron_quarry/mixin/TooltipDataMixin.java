@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import pw.rxj.iron_quarry.gui.ITooltipDataProvider;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 import java.util.Optional;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
@@ -18,7 +18,7 @@ public abstract class TooltipDataMixin {
     private void onTooltipRender(CallbackInfoReturnable<Optional<TooltipComponent>> cir) {
         ItemStack stack = (ItemStack) (Object) this;
 
-        if(ZUtil.getBlockOrItem(stack) instanceof ITooltipDataProvider tooltipDataProvider) {
+        if(ItemUtil.getBlockOrItem(stack) instanceof ITooltipDataProvider tooltipDataProvider) {
             cir.setReturnValue(tooltipDataProvider.getTooltipImage(stack));
         }
     }

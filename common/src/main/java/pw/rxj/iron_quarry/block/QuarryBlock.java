@@ -79,7 +79,7 @@ public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, IT
     public static final EnumProperty<Direction> FACING = EnumProperty.create("facing", Direction.class);
 
     public static boolean isOf(ItemStack stack){
-        return ZUtil.getBlockOrItem(stack) instanceof QuarryBlock;
+        return ItemUtil.getBlockOrItem(stack) instanceof QuarryBlock;
     }
     public static boolean isNotOf(ItemStack stack){
         return !isOf(stack);

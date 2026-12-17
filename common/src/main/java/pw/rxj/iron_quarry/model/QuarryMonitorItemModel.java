@@ -19,7 +19,7 @@ import org.joml.Matrix4fc;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
 import pw.rxj.iron_quarry.platform.Platform;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 @Environment(EnvType.CLIENT)
 public class QuarryMonitorItemModel implements ItemModel {
@@ -48,7 +48,7 @@ public class QuarryMonitorItemModel implements ItemModel {
 
     private ItemStack getShownQuarryStack(ItemStack stack, ItemDisplayContext displayContext) {
         if(displayContext != ItemDisplayContext.GUI) return ItemStack.EMPTY;
-        if(!(ZUtil.getBlockOrItem(stack) instanceof QuarryMonitorItem quarryMonitorItem)) return ItemStack.EMPTY;
+        if(!(ItemUtil.getBlockOrItem(stack) instanceof QuarryMonitorItem quarryMonitorItem)) return ItemStack.EMPTY;
         if(!quarryMonitorItem.shouldDisplayAsQuarry(stack)) return ItemStack.EMPTY;
 
         return quarryMonitorItem.getCachedQuarryStack(stack);

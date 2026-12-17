@@ -23,8 +23,8 @@ import pw.rxj.iron_quarry.render.RenderUtil;
 import pw.rxj.iron_quarry.render.TexturePosition;
 import pw.rxj.iron_quarry.types.Face;
 import pw.rxj.iron_quarry.types.IoState;
+import pw.rxj.iron_quarry.util.ItemUtil;
 import pw.rxj.iron_quarry.util.MachineConfiguration;
-import pw.rxj.iron_quarry.util.ZUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -57,7 +57,7 @@ public class QuarryModel implements BlockStateModel {
     public List<BakedQuad> getItemQuads(ItemStack stack) {
         List<BakedQuad> quads = new ArrayList<>();
 
-        if(ZUtil.getBlockOrItem(stack) instanceof QuarryBlock quarryBlock) {
+        if(ItemUtil.getBlockOrItem(stack) instanceof QuarryBlock quarryBlock) {
             this.getQuads(Direction.NORTH, quarryBlock.getMachineConfiguration(stack), true).forEach(quad -> quads.add(quad.toBakedQuad()));
         }
 
@@ -67,7 +67,7 @@ public class QuarryModel implements BlockStateModel {
     public List<RenderUtil.PreviewQuad> getPreviewQuads(ItemStack stack, Direction frontDirection) {
         List<RenderUtil.PreviewQuad> quads = new ArrayList<>();
 
-        if(ZUtil.getBlockOrItem(stack) instanceof QuarryBlock quarryBlock) {
+        if(ItemUtil.getBlockOrItem(stack) instanceof QuarryBlock quarryBlock) {
             quads.addAll(this.getQuads(frontDirection, quarryBlock.getMachineConfiguration(stack), false));
         }
 

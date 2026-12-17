@@ -14,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
 import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.network.packet.ByteBlockPosHashPacket;
 import pw.rxj.iron_quarry.types.DualPosition;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 public class PacketBlueprintSelect extends ByteBlockPosHashPacket {
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketBlueprintSelect> PACKET_CODEC = StreamCodec.ofMember(PacketBlueprintSelect::write, PacketBlueprintSelect::new);
@@ -44,7 +44,7 @@ public class PacketBlueprintSelect extends ByteBlockPosHashPacket {
         Inventory playerInventory = player.getInventory();
         ItemStack holdingStack = playerInventory.getSelectedItem();
 
-        if(ZUtil.getBlockOrItem(holdingStack) instanceof BlueprintItem blueprintItem) {
+        if(ItemUtil.getBlockOrItem(holdingStack) instanceof BlueprintItem blueprintItem) {
             if(!blueprintItem.isSealed(holdingStack) && isWithinDistance(player, payload.blockPos)) {
                 blueprintItem.setPosition(position, holdingStack, player.level(), payload.blockPos);
             }

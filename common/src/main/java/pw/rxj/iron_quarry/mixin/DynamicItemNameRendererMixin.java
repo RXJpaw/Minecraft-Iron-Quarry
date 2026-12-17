@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import pw.rxj.iron_quarry.interfaces.IDynamicItemName;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 @Mixin(ItemStack.class)
 public abstract class DynamicItemNameRendererMixin {
@@ -17,7 +17,7 @@ public abstract class DynamicItemNameRendererMixin {
     private void getName(CallbackInfoReturnable<Component> cir) {
         ItemStack stack = (ItemStack) (Object) this;
 
-        if(ZUtil.getBlockOrItem(stack) instanceof IDynamicItemName dynamicItemName) {
+        if(ItemUtil.getBlockOrItem(stack) instanceof IDynamicItemName dynamicItemName) {
             Component customName = stack.get(DataComponents.CUSTOM_NAME);
 
             if (customName != null) {

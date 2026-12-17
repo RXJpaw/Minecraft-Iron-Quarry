@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import pw.rxj.iron_quarry.interfaces.IHandledSmithing;
-import pw.rxj.iron_quarry.util.ZUtil;
+import pw.rxj.iron_quarry.util.ItemUtil;
 
 
 @Mixin(SmithingMenu.class)
@@ -26,7 +26,7 @@ public abstract class SmithingScreenHandlerMixin extends ItemCombinerMenu {
     @Inject(method="onTake", at = @At(value = "HEAD"), cancellable = true)
     private void onTakeOutput(Player player, ItemStack stack, CallbackInfo ci) {
         //TESTME: stack is "0 air" when taking output with shift (MC-267545)
-        if(ZUtil.getBlockOrItem(this.inputSlots.getItem(1)) instanceof IHandledSmithing handledSmithing) {
+        if(ItemUtil.getBlockOrItem(this.inputSlots.getItem(1)) instanceof IHandledSmithing handledSmithing) {
             boolean result = handledSmithing.handleSmithingTakeOutput(player, this.inputSlots, this.resultSlots, this.access);
             if(result) ci.cancel();
         }
