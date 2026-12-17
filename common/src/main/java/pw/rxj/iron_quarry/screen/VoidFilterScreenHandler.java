@@ -201,7 +201,7 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return player.getItemInHand(InteractionHand.MAIN_HAND) == this.cardStack || player.getItemInHand(InteractionHand.OFF_HAND) == this.cardStack;
+        return player.getItemInHand(this.hand) == this.cardStack;
     }
 
     @Override
