@@ -57,6 +57,18 @@ public class MachineExpansionsUtil {
         }
     }
 
+    private void addVoidFilter(VoidFilterComponent voidFilter) {
+        if(!voidFilter.hasUsableEntries()) return;
+        if(voidFilter.hasChangedTags()) {
+            this.hasInactiveVoidFilters = true; return;
+        }
+
+        switch (voidFilter.getMode()) {
+            case DESTROY_LISTED -> this.destroyFilters.add(voidFilter);
+            case KEEP_LISTED -> this.keepFilters.add(voidFilter);
+        }
+    }
+
     public static MachineExpansionsUtil empty() {
         return new MachineExpansionsUtil();
     }
@@ -79,17 +91,6 @@ public class MachineExpansionsUtil {
     }
     private static @Nullable ResourceKey<Level> dimensionOf(@Nullable Level world) {
         return world == null ? null : world.dimension();
-    }
-    private void addVoidFilter(VoidFilterComponent voidFilter) {
-        if(!voidFilter.hasUsableEntries()) return;
-        if(voidFilter.hasChangedTags()) {
-            this.hasInactiveVoidFilters = true; return;
-        }
-
-        switch (voidFilter.getMode()) {
-            case DESTROY_LISTED -> this.destroyFilters.add(voidFilter);
-            case KEEP_LISTED -> this.keepFilters.add(voidFilter);
-        }
     }
 
     public boolean isInterdimensional() {
