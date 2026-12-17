@@ -110,7 +110,7 @@ public abstract class BlueprintMarkerRenderer {
     }
 
     private ScreenPosData toScreenPosData(BlockPos blockPos, Vec2 texUV) {
-        Vec3 worldPos = RenderUtil.vec3dFrom(blockPos);
+        Vec3 worldPos = Vec3.atCenterOf(blockPos);
 
         return new ScreenPosData(this.project(worldPos), worldPos, worldPos.distanceTo(this.camera.position()), texUV, 1.0F);
     }

@@ -69,7 +69,7 @@ public class QuarryMonitorPreviewRenderer {
         Window window = minecraftClient.getWindow();
         Matrix4f projectionMatrix = cameraRenderState.projectionMatrix;
 
-        Vec3 relativePos = RenderUtil.vec3dFrom(quarryPos).subtract(camera.position());
+        Vec3 relativePos = Vec3.atCenterOf(quarryPos).subtract(camera.position());
         Vector3fc forward = camera.forwardVector();
         double depth = relativePos.x * forward.x() + relativePos.y * forward.y() + relativePos.z * forward.z();
 

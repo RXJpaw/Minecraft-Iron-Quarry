@@ -16,7 +16,6 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.block.ZBlockTags;
-import pw.rxj.iron_quarry.render.RenderUtil;
 
 import java.util.List;
 import java.util.Optional;
@@ -117,7 +116,7 @@ public class BlockActress {
     }
 
     public List<ItemStack> getDroppedStacks(BlockState originBlockState, BlockPos originBlockPos, ItemStack miningTool) {
-        Vec3 originVec3d = RenderUtil.vec3dFrom(originBlockPos);
+        Vec3 originVec3d = Vec3.atCenterOf(originBlockPos);
 
         return this.blockState.getDrops(
                 new LootParams.Builder(this.serverWorld)

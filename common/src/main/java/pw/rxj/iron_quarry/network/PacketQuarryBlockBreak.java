@@ -18,7 +18,6 @@ import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.level.BlockActress;
 import pw.rxj.iron_quarry.level.BlockPosState;
 import pw.rxj.iron_quarry.network.packet.BlockPosStateListPacket;
-import pw.rxj.iron_quarry.render.RenderUtil;
 import pw.rxj.iron_quarry.resource.config.client.QuarryEffectsConfig;
 import pw.rxj.iron_quarry.util.ZUtil;
 
@@ -57,7 +56,7 @@ public class PacketQuarryBlockBreak extends BlockPosStateListPacket {
         List<BlockPosState> visibleBlockPosStates = new ArrayList<>();
         List<BlockPosState> audibleBlockPosStates = new ArrayList<>();
         for (BlockPosState blockPosState : payload.blockPosStates) {
-            Vec3 blockPosVec = RenderUtil.vec3dFrom(blockPosState.blockPos);
+            Vec3 blockPosVec = Vec3.atCenterOf(blockPosState.blockPos);
             double distance = client.player.position().distanceTo(blockPosVec);
             if(distance > QUARRY_EFFECTS_CONFIG.getDistance()) continue;
             if(blockPosState.blockState.isAir()) continue;

@@ -20,7 +20,6 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -132,10 +131,6 @@ public class RenderUtil {
         int a = (int) Math.round(Mth.clamp(alpha, 0.0, 1.0) * 255.0);
 
         return (a << 24) | 0xFFFFFF;
-    }
-
-    public static Vec3 vec3dFrom(BlockPos blockPos) {
-        return new Vec3(blockPos.getX(), blockPos.getY(), blockPos.getZ()).add(0.5, 0.5, 0.5);
     }
 
     public static ScreenPos cameraToScreen(Vec3 worldPos, Camera camera, Matrix4f projectionMatrix) {
