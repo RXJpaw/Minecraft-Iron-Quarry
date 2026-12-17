@@ -120,9 +120,9 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
         return this.getVoidFilter().hasChangedTags();
     }
     public @Nullable VoidFilterComponent.Entry getEntry(int slot) {
-        ItemStack stack = this.FilterInventory.getItem(slot);
-        if(stack.isEmpty()) return null;
+        if(!this.hasEntry(slot)) return null;
 
+        ItemStack stack = this.FilterInventory.getItem(slot);
         VoidFilterComponent.Entry storedEntry = this.getVoidFilter().getEntry(slot);
         if(storedEntry != null && ItemStack.isSameItem(stack, storedEntry.getStack())) return storedEntry;
 
@@ -193,7 +193,7 @@ public class VoidFilterScreenHandler extends AbstractContainerMenu {
     }
     private int getFirstEmptyFilterSlot() {
         for (int slot = 0; slot < VoidFilterComponent.SIZE; slot++) {
-            if(this.FilterInventory.getItem(slot).isEmpty()) return slot;
+            if(!this.hasEntry(slot)) return slot;
         }
 
         return -1;
