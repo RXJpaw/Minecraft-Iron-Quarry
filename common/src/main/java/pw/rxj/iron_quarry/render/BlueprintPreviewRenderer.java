@@ -20,10 +20,7 @@ import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
 import pw.rxj.iron_quarry.resource.ResourceReloadListener;
 import pw.rxj.iron_quarry.resource.config.client.BlueprintPreviewConfig;
-import pw.rxj.iron_quarry.util.ItemStackUtil;
-
-import java.util.concurrent.atomic.AtomicReference;
-
+import pw.rxj.iron_quarry.util.HeldItem;
 
 public class BlueprintPreviewRenderer {
     private static final WorldBlueprintMarkerRenderer WORLD_MARKER_RENDERER = new WorldBlueprintMarkerRenderer();
@@ -38,32 +35,35 @@ public class BlueprintPreviewRenderer {
         LocalPlayer player = minecraftClient.player;
         if(player == null) return;
 
-        AtomicReference<ItemStack> atomicBlueprintStack = new AtomicReference<>();
-        AtomicReference<BlockPos> atomicMiningPos = new AtomicReference<>();
-        AtomicReference<BlockPos> atomicBlockedPos = new AtomicReference<>();
+        ItemStack blueprintStack = null;
+        BlockPos miningPos = null;
+        BlockPos blockedPos = null;
 
-        ItemStackUtil.ofAnyHand(player, BlueprintItem.class).ifPresent(stackUtil -> {
-            atomicBlueprintStack.set(stackUtil.stack);
-        });
-        if(atomicBlueprintStack.get() == null) {
-            ItemStackUtil.ofAnyHand(player, QuarryBlock.class).ifPresent(stackUtil -> {
-                ItemStack stack = stackUtil.item.getBlueprintStack(stackUtil.stack);
-                if(!stack.isEmpty()) atomicBlueprintStack.set(stack);
-            });
+        HeldItem<BlueprintItem> heldBlueprint = HeldItem.ofAnyHand(player, BlueprintItem.class);
+        if(heldBlueprint != null) blueprintStack = heldBlueprint.stack;
+
+        if(blueprintStack == null) {
+            HeldItem<QuarryBlock> heldQuarry = HeldItem.ofAnyHand(player, QuarryBlock.class);
+
+            if(heldQuarry != null) {
+                ItemStack stack = heldQuarry.item.getBlueprintStack(heldQuarry.stack);
+                if(!stack.isEmpty()) blueprintStack = stack;
+            }
         }
-        if(atomicBlueprintStack.get() == null) {
-            ItemStackUtil.ofAnyHand(player, QuarryMonitorItem.class).ifPresent(stackUtil -> {
-                ItemStack stack = stackUtil.item.getCachedBlueprintStack(stackUtil.stack);
-                if(!stack.isEmpty()) atomicBlueprintStack.set(stack);
+        if(blueprintStack == null) {
+            HeldItem<QuarryMonitorItem> heldMonitor = HeldItem.ofAnyHand(player, QuarryMonitorItem.class);
 
-                atomicMiningPos.set(stackUtil.item.getCachedMiningPos(stackUtil.stack));
+            if(heldMonitor != null) {
+                ItemStack stack = heldMonitor.item.getCachedBlueprintStack(heldMonitor.stack);
+                if(!stack.isEmpty()) blueprintStack = stack;
 
-                QuarryBlockedDataComponent blockedData = stackUtil.item.getCachedBlockedData(stackUtil.stack);
-                if(blockedData != null) atomicBlockedPos.set(blockedData.getBlockPos());
-            });
+                miningPos = heldMonitor.item.getCachedMiningPos(heldMonitor.stack);
+
+                QuarryBlockedDataComponent blockedData = heldMonitor.item.getCachedBlockedData(heldMonitor.stack);
+                if(blockedData != null) blockedPos = blockedData.getBlockPos();
+            }
         }
 
-        final ItemStack blueprintStack = atomicBlueprintStack.get();
         if(blueprintStack == null) return;
         final BlueprintItem blueprintItem = (BlueprintItem) blueprintStack.getItem();
 
@@ -79,7 +79,7 @@ public class BlueprintPreviewRenderer {
         BlockPos secondPos = blueprintItem.getSecondPos(blueprintStack).orElse(null);
         if(firstPos != null && secondPos != null) renderCuboid(minecraftClient, player, camera, matrices, projectionMatrix, firstPos, secondPos);
 
-        WORLD_MARKER_RENDERER.update(firstPos, secondPos, atomicMiningPos.get(), atomicBlockedPos.get(), camera, positionMatrix, projectionMatrix);
+        WORLD_MARKER_RENDERER.update(firstPos, secondPos, miningPos, blockedPos, camera, positionMatrix, projectionMatrix);
     }
 
     private static void renderCuboid(Minecraft minecraftClient, LocalPlayer player, Camera camera, PoseStack matrices, Matrix4f projectionMatrix, BlockPos firstPos, BlockPos secondPos) {

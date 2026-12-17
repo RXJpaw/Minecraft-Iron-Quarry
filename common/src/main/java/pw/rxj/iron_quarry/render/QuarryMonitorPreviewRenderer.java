@@ -29,7 +29,7 @@ import pw.rxj.iron_quarry.event.WorldRenderCallback;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
 import pw.rxj.iron_quarry.model.QuarryModel;
 import pw.rxj.iron_quarry.resource.config.client.MonitorPreviewConfig;
-import pw.rxj.iron_quarry.util.ItemStackUtil;
+import pw.rxj.iron_quarry.util.HeldItem;
 import pw.rxj.iron_quarry.util.ZUtil;
 
 import java.util.ArrayList;
@@ -53,11 +53,11 @@ public class QuarryMonitorPreviewRenderer {
         LocalPlayer player = minecraftClient.player;
         if(player == null) return;
 
-        ItemStackUtil<QuarryMonitorItem> stackUtil = ItemStackUtil.ofAnyHand(player, QuarryMonitorItem.class).orElse(null);
-        if(stackUtil == null) return;
+        HeldItem<QuarryMonitorItem> heldMonitor = HeldItem.ofAnyHand(player, QuarryMonitorItem.class);
+        if(heldMonitor == null) return;
 
-        QuarryMonitorItem quarryMonitorItem = stackUtil.item;
-        ItemStack quarryMonitorStack = stackUtil.stack;
+        QuarryMonitorItem quarryMonitorItem = heldMonitor.item;
+        ItemStack quarryMonitorStack = heldMonitor.stack;
 
         ResourceKey<Level> worldRegistryKey = quarryMonitorItem.getWorldRegistryKey(quarryMonitorStack).orElse(null);
         if(!world.dimension().equals(worldRegistryKey)) return;
