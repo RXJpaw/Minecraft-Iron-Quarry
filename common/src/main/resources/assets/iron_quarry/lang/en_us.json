@@ -53,6 +53,7 @@
     "item.iron_quarry.chunk_anchor_expansion_card": "Chunk Anchor Expansion Card",
     "item.iron_quarry.void_filter_expansion_card": "Void Filter Expansion Card",
     "item.iron_quarry.snake_pattern_expansion_card": "Snake Pattern Expansion Card",
+    "item.iron_quarry.spiral_pattern_expansion_card": "Spiral Pattern Expansion Card",
     "item.iron_quarry.gilbert_pattern_expansion_card": "Gilbert Pattern Expansion Card",
 
     "item.iron_quarry.augment.empty": "Empty Augment",
@@ -71,6 +72,7 @@
     "item.iron_quarry.expansion.lore.benefit.chunk_anchor": "§{RGB_BENEFIT Keeps the quarry's chunk loaded}",
     "item.iron_quarry.expansion.lore.benefit.void_filter": "§{RGB_BENEFIT Sorts out unwanted items}",
     "item.iron_quarry.expansion.lore.benefit.mining_pattern.snake": "§{RGB_BENEFIT Mines along a random winding path}",
+    "item.iron_quarry.expansion.lore.benefit.mining_pattern.spiral": "§{RGB_BENEFIT Mines in a spiral to the center and back}",
     "item.iron_quarry.expansion.lore.benefit.mining_pattern.gilbert": "§{RGB_BENEFIT Mines along a space-filling curve}",
     "item.iron_quarry.expansion.lore.mining_pattern": "§{RGB_LIGHT_GRAY Several unique patterns alternate}",
     "item.iron_quarry.expansion.lore.void_filter.combine": "§{RGB_LIGHT_GRAY Several void filters combine}",

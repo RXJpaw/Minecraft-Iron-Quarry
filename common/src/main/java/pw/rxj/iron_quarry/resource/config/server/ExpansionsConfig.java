@@ -13,6 +13,8 @@ public class ExpansionsConfig {
     public final VoidFilter voidFilter = new VoidFilter();
     @Comment("Snake Pattern Expansion Card: Quarries mine each layer along a random winding path instead of column by column.")
     public final SnakePattern snakePattern = new SnakePattern();
+    @Comment("Spiral Pattern Expansion Card: Quarries mine in a spiral to the center and back, one layer at a time, instead of column by column.")
+    public final SpiralPattern spiralPattern = new SpiralPattern();
     @Comment("Gilbert Pattern Expansion Card: Quarries mine each layer along a space-filling curve instead of column by column.")
     public final GilbertPattern gilbertPattern = new GilbertPattern();
 
@@ -48,6 +50,13 @@ public class ExpansionsConfig {
             this.tradingEnabled = true;
         }
     }
+    public static class SpiralPattern {
+        @Comment("Loot tables that can contain the spiral pattern expansion card.")
+        public final LootPoolEntry[] lootTables = new LootPoolEntry[]{
+                LootPoolEntry.lowChance("minecraft:chests/trial_chambers/reward"),
+                LootPoolEntry.lowChance("minecraft:chests/trial_chambers/reward_ominous")
+        };
+    }
     public static class GilbertPattern {
         @Comment("Loot tables that can contain the gilbert pattern expansion card.")
         public final LootPoolEntry[] lootTables = new LootPoolEntry[]{
@@ -75,6 +84,9 @@ public class ExpansionsConfig {
         }
         public ExpansionsConfig.SnakePattern getSnakePattern() {
             return this.getServer().expansions.snakePattern;
+        }
+        public ExpansionsConfig.SpiralPattern getSpiralPattern() {
+            return this.getServer().expansions.spiralPattern;
         }
         public ExpansionsConfig.GilbertPattern getGilbertPattern() {
             return this.getServer().expansions.gilbertPattern;

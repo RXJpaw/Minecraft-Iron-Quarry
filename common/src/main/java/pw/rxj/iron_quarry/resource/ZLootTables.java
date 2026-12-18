@@ -27,6 +27,9 @@ public class ZLootTables {
             LootPool.Builder chestLootingPool = ZAugments.CHEST_LOOTING.getLootPoolBuilder(lootTableId);
             if(chestLootingPool != null) poolAdder.accept(chestLootingPool);
 
+            LootPool.Builder spiralPatternPool = poolOf(lootTableId, EXPANSIONS_CONFIG.getSpiralPattern().lootTables, ZItems.SPIRAL_PATTERN_EXPANSION_CARD);
+            if(spiralPatternPool != null) poolAdder.accept(spiralPatternPool);
+
             LootPool.Builder gilbertPatternPool = poolOf(lootTableId, EXPANSIONS_CONFIG.getGilbertPattern().lootTables, ZItems.GILBERT_PATTERN_EXPANSION_CARD);
             if(gilbertPatternPool != null) poolAdder.accept(gilbertPatternPool);
         });

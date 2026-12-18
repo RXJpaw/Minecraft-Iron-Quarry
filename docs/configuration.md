@@ -28,7 +28,7 @@ These changes are not visible in the game until a player runs into them, so you 
 
 - the `dimensions` list (players only see a warning once a quarry stops),
 - the `worldgen` limit (players only see the status `Worldgen cooldown`, not how long it lasts),
-- loot tables that contain the Chest Looting Augment and the Gilbert Pattern Expansion Card,
+- the loot tables in the `lootTables` options, which decide where items can be found,
 - villager trades that you turned off, moved or repriced,
 - blocks you added to the `iron_quarry:ignored_by_quarry` tag ([Data Packs and Tags](data-packs.md#blocks)).
 
@@ -151,6 +151,7 @@ The Celestial Augmenting Template never breaks, no matter what you set here.
 | `chunkAnchor.enabled` | `true` | Turns the Chunk Anchor Expansion Card on: if `false`, it has no effect, is hidden from the creative inventory and can't be crafted. Quarries then only work while players or other mods keep their chunk loaded. |
 | `voidFilter.enabled` | `true` | Turns the Void Filter Expansion Card on: if `false`, it has no effect, is hidden from the creative inventory and can't be crafted. Its list can no longer be edited, but stays on the card. |
 | `snakePattern.tradingEnabled` | `true` | Lets Cartographers sell the Snake Pattern Expansion Card. Only checked when a villager's trades are created. |
+| `spiralPattern.lootTables` | Vaults and Ominous Vaults in Trial Chambers, 5% each | Loot tables that can contain the Spiral Pattern Expansion Card, see [Loot tables](#loot-tables). An empty list removes it from all loot. |
 | `gilbertPattern.lootTables` | Ancient City and End City treasure, 5% each | Loot tables that can contain the Gilbert Pattern Expansion Card, see [Loot tables](#loot-tables). An empty list removes it from all loot. |
 
 ### `monitors`
@@ -192,7 +193,7 @@ An unknown `toolEquivalent` falls back to the default tool and is reported in th
 
 ### Loot tables
 
-`augments.chestLooting.lootTables` and `expansions.gilbertPattern.lootTables` are lists of entries like this:
+`augments.chestLooting.lootTables`, `expansions.spiralPattern.lootTables` and `expansions.gilbertPattern.lootTables` are lists of entries like this:
 
 ```jsonc
 {

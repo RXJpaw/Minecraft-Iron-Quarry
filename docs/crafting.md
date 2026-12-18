@@ -290,7 +290,7 @@ E E E
 
 ## Expansion Cards
 
-The **Snake Pattern** and **Gilbert Pattern Expansion Cards** can't be crafted. See [Expansion Cards](expansion-cards.md#mining-pattern-cards) for where to find them.
+The **Snake Pattern**, **Spiral Pattern** and **Gilbert Pattern Expansion Cards** can't be crafted. See [Expansion Cards](expansion-cards.md#mining-pattern-cards) for where to find them.
 
 #### Blank Expansion Card
 
