@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.block.QuarryBlock;
@@ -218,7 +219,7 @@ public class QuarryMiner {
     private static void sendBlockBreakEffectsToNearbyPlayers(ServerLevel serverWorldToBreak, List<BlockPosState> breakEffects) {
         ZNetwork.sendToAllInLevel(serverWorldToBreak, player -> {
             List<BlockPosState> nearbyBreakEffects = breakEffects.stream()
-                    .filter(breakEffect -> ZUtil.toVec3d(breakEffect.blockPos).distanceTo(player.getEyePosition()) <= 64.0)
+                    .filter(breakEffect -> Vec3.atCenterOf(breakEffect.blockPos).distanceTo(player.getEyePosition()) <= 64.0)
                     .toList();
 
             return nearbyBreakEffects.isEmpty() ? null : PacketQuarryBlockBreak.bake(nearbyBreakEffects);

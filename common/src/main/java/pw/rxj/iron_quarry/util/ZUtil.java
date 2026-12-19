@@ -16,10 +16,11 @@ import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.chunk.LevelChunk;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
 
 public class ZUtil {
     public static String expandableFixedFloat(float input) {
@@ -131,10 +132,6 @@ public class ZUtil {
         if(value == null) return null;
 
         return ResourceKey.create(ResourceKey.createRegistryKey(registry), value);
-    }
-
-    public static Vec3 toVec3d(BlockPos blockPos) {
-        return new Vec3(blockPos.getX(), blockPos.getY(), blockPos.getZ());
     }
 
     public static Direction getFacingDirection(float yaw, float pitch) {

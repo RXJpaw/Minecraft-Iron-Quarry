@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.platform.Platform;
-import pw.rxj.iron_quarry.util.ZUtil;
 
 import java.util.List;
 import java.util.function.Function;
@@ -41,7 +40,7 @@ public class ZNetwork {
     }
 
     public static void sendToAround(ServerLevel serverWorld, BlockPos pos, double maxDistance, Function<ServerPlayer, @Nullable CustomPacketPayload> bufFunc) {
-        sendToAround(serverWorld, ZUtil.toVec3d(pos), maxDistance, bufFunc);
+        sendToAround(serverWorld, Vec3.atCenterOf(pos), maxDistance, bufFunc);
     }
     public static void sendToAround(ServerLevel serverWorld, Vec3 pos, double maxDistance, Function<ServerPlayer, @Nullable CustomPacketPayload> bufFunc) {
         sendToAllInLevel(serverWorld, player -> pos.distanceTo(player.getEyePosition()) > maxDistance ? null : bufFunc.apply(player));
