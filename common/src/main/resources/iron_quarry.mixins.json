@@ -5,8 +5,6 @@
     "compatibilityLevel": "JAVA_25",
     "mixins": [
         "ArchaeologyFindMixin",
-        "BootstrapResourceMixin",
-        "BootstrapServerMixin",
         "EquipmentUpdateBroadcastMixin",
         "GrindstoneInsertionMixin",
         "GrindstoneScreenHandlerMixin",
@@ -16,7 +14,6 @@
     ],
     "client": [
         "BlockBreakingItemUpdateMixin",
-        "BootstrapClientMixin",
         "CustomDurabilityBarMixin",
         "DynamicItemNameRendererMixin",
         "EnergyBarMixin",
