@@ -88,8 +88,8 @@ public class Main {
 		ZBlocks.register();
 		ZBlockEntities.register();
 		ZItems.register();
+		ZLootTables.register();
 
-		GameLifecycleCallback.IMMINENT_FIRST_RELOAD.register(ZLootTables::register);
 		GameLifecycleCallback.TAGS_LOADED.register(ItemTagHashes::clear);
 
 		PlayerInteractionCallback.ATTACK_BLOCK.register((player, world, hand, pos, direction) -> {
