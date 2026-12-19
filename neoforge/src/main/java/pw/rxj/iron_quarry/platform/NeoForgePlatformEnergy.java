@@ -16,6 +16,7 @@ import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
 import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.data.ZComponents;
@@ -46,8 +47,15 @@ public class NeoForgePlatformEnergy implements IPlatformEnergy {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public boolean canExtractEnergy(ItemStack stack) {
-        return ItemAccess.forStack(stack).getCapability(Capabilities.Energy.ITEM) != null;
+        EnergyHandler energyHandler = ItemAccess.forStack(stack).getCapability(Capabilities.Energy.ITEM);
+        if(energyHandler == null) return false;
+        if(energyHandler.getAmountAsLong() <= 0) return true;
+
+        try (Transaction transaction = Transaction.open(Transaction.getCurrentOpenedTransaction())) {
+            return energyHandler.extract(1, transaction) > 0;
+        }
     }
 
     @Override
