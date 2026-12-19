@@ -52,6 +52,7 @@ public class ZItems {
     public static final ItemEntry<ExpansionCardItem> SNAKE_PATTERN_EXPANSION_CARD = ItemEntry.of("snake_pattern_expansion_card", settings -> ExpansionCardItem.ofMiningPattern(settings.stacksTo(1), MiningPattern.SNAKE));
     public static final ItemEntry<ExpansionCardItem> SPIRAL_PATTERN_EXPANSION_CARD = ItemEntry.of("spiral_pattern_expansion_card", settings -> ExpansionCardItem.ofMiningPattern(settings.stacksTo(1), MiningPattern.SPIRAL));
     public static final ItemEntry<ExpansionCardItem> GILBERT_PATTERN_EXPANSION_CARD = ItemEntry.of("gilbert_pattern_expansion_card", settings -> ExpansionCardItem.ofMiningPattern(settings.stacksTo(1), MiningPattern.GILBERT));
+    public static final ItemEntry<ExpansionCardItem> RANDOM_PATTERN_EXPANSION_CARD = ItemEntry.of("random_pattern_expansion_card", settings -> ExpansionCardItem.ofMiningPattern(settings.stacksTo(1), MiningPattern.RANDOM));
 
     public static final ItemEntry<DrillItem> COPPER_DRILL = ItemEntry.of("copper_drill", settings -> new DrillItem(settings.stacksTo(1), QUARRY_DRILL_STATS_CONFIG::getCopperDrill, QuarryDrillStatsConfig.DEFAULTS.copper));
     public static final ItemEntry<DrillItem> IRON_DRILL = ItemEntry.of("iron_drill", settings -> new DrillItem(settings.stacksTo(1), QUARRY_DRILL_STATS_CONFIG::getIronDrill, QuarryDrillStatsConfig.DEFAULTS.iron));
@@ -93,6 +94,7 @@ public class ZItems {
             SNAKE_PATTERN_EXPANSION_CARD,
             SPIRAL_PATTERN_EXPANSION_CARD,
             GILBERT_PATTERN_EXPANSION_CARD,
+            RANDOM_PATTERN_EXPANSION_CARD,
 
             COPPER_DRILL,
             IRON_DRILL,

@@ -153,6 +153,7 @@ The Celestial Augmenting Template never breaks, no matter what you set here.
 | `snakePattern.tradingEnabled` | `true` | Lets Cartographers sell the Snake Pattern Expansion Card. Only checked when a villager's trades are created. |
 | `spiralPattern.lootTables` | Vaults and Ominous Vaults in Trial Chambers, 5% each | Loot tables that can contain the Spiral Pattern Expansion Card, see [Loot tables](#loot-tables). An empty list removes it from all loot. |
 | `gilbertPattern.lootTables` | Ancient City and End City treasure, 5% each | Loot tables that can contain the Gilbert Pattern Expansion Card, see [Loot tables](#loot-tables). An empty list removes it from all loot. |
+| `randomPattern.lootTables` | Desert Wells, Desert Pyramids, Ocean Ruins and Trail Ruins, 5% each (most Suspicious Gravel in Trail Ruins 1%) | Archaeology loot tables in which the Random Pattern Expansion Card can replace the find, see [Loot tables](#loot-tables). An empty list removes it from all finds. |
 
 ### `monitors`
 
@@ -205,6 +206,17 @@ An unknown `toolEquivalent` falls back to the default tool and is reported in th
 ```
 
 Each entry adds one pool to that loot table. Loot tables from other mods work as well.
+
+`expansions.randomPattern.lootTables` uses shorter entries:
+
+```jsonc
+{
+  "lootTable": "minecraft:archaeology/trail_ruins_rare", // ID of the archaeology loot table
+  "chance": 0.05                                         // chance from 0 to 1 that brushing replaces the find
+}
+```
+
+These entries don't add a pool. When a player brushes Suspicious Sand or Suspicious Gravel that uses the loot table, the chance decides whether the card replaces the find. Loot tables from other mods work as well.
 
 ## Client config
 

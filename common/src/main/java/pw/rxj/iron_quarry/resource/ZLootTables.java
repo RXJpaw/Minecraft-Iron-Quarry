@@ -1,6 +1,8 @@
 package pw.rxj.iron_quarry.resource;
 
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -11,6 +13,7 @@ import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.augment.ZAugments;
 import pw.rxj.iron_quarry.event.LootTableCallback;
 import pw.rxj.iron_quarry.item.ZItems;
+import pw.rxj.iron_quarry.resource.config.server.ArchaeologyFindEntry;
 import pw.rxj.iron_quarry.resource.config.server.ExpansionsConfig;
 import pw.rxj.iron_quarry.resource.config.server.LootPoolEntry;
 
@@ -44,5 +47,12 @@ public class ZLootTables {
                 .setRolls(UniformGenerator.between(entry.rollsMin, entry.rollsMax))
                 .when(LootItemRandomChanceCondition.randomChance(entry.chance))
                 .add(LootItem.lootTableItem(item));
+    }
+
+    public static ItemStack replaceArchaeologyFind(Identifier lootTableId, ItemStack find, RandomSource random) {
+        Optional<ArchaeologyFindEntry> optionalEntry = Arrays.stream(EXPANSIONS_CONFIG.getRandomPattern().lootTables).filter(el -> el.matches(lootTableId)).findAny();
+        if(optionalEntry.isEmpty() || random.nextFloat() >= optionalEntry.get().chance) return find;
+
+        return new ItemStack(ZItems.RANDOM_PATTERN_EXPANSION_CARD);
     }
 }

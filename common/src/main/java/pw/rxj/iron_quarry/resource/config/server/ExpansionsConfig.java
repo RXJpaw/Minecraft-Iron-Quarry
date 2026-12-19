@@ -17,6 +17,8 @@ public class ExpansionsConfig {
     public final SpiralPattern spiralPattern = new SpiralPattern();
     @Comment("Gilbert Pattern Expansion Card: Quarries mine each layer along a space-filling curve instead of column by column.")
     public final GilbertPattern gilbertPattern = new GilbertPattern();
+    @Comment("Random Pattern Expansion Card: Quarries mine each layer in random order instead of column by column.")
+    public final RandomPattern randomPattern = new RandomPattern();
 
     public static class Interdimensional {
         @Comment("Turns the expansion card on: If false, it has no effect, is hidden from the creative inventory and can't be crafted.")
@@ -64,6 +66,17 @@ public class ExpansionsConfig {
                 LootPoolEntry.lowChance("minecraft:chests/end_city_treasure")
         };
     }
+    public static class RandomPattern {
+        @Comment("Archaeology loot tables whose finds the random pattern expansion card can replace when brushing suspicious sand or gravel.")
+        public final ArchaeologyFindEntry[] lootTables = new ArchaeologyFindEntry[]{
+                ArchaeologyFindEntry.lowChance("minecraft:archaeology/desert_well"),
+                ArchaeologyFindEntry.lowChance("minecraft:archaeology/desert_pyramid"),
+                ArchaeologyFindEntry.lowChance("minecraft:archaeology/ocean_ruin_cold"),
+                ArchaeologyFindEntry.lowChance("minecraft:archaeology/ocean_ruin_warm"),
+                ArchaeologyFindEntry.veryLowChance("minecraft:archaeology/trail_ruins_common"),
+                ArchaeologyFindEntry.lowChance("minecraft:archaeology/trail_ruins_rare")
+        };
+    }
 
     public static class Handler extends AbstractInnerConfigHandler {
         private Handler(ConfigHandler handler) {
@@ -90,6 +103,9 @@ public class ExpansionsConfig {
         }
         public ExpansionsConfig.GilbertPattern getGilbertPattern() {
             return this.getServer().expansions.gilbertPattern;
+        }
+        public ExpansionsConfig.RandomPattern getRandomPattern() {
+            return this.getServer().expansions.randomPattern;
         }
     }
 }

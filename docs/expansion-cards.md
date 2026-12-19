@@ -80,17 +80,18 @@ Entries stay on the card even when the mod of their item is removed. They then s
 
 ## Mining pattern cards
 
-Without a pattern card, a quarry digs each chunk column by column: one column from top to bottom, then the next. A pattern card makes it dig layer by layer instead. Each layer follows a path, and the next layer starts right below the block where the last one ended.
+Without a pattern card, a quarry digs each chunk column by column: one column from top to bottom, then the next. A pattern card makes it dig layer by layer instead. Most cards follow a path through each layer, and the next layer starts right below the block where the last one ended.
 
 - The **Snake Pattern Expansion Card** follows a random winding path, different in every layer. By default, Cartographers at level 5 (Master) sell it for 32 to 48 Emeralds plus a Blank Expansion Card.
 - The **Spiral Pattern Expansion Card** follows a spiral from the edge to the center. The next layer takes the same way back to the edge. By default, Vaults and Ominous Vaults in Trial Chambers can drop it, with a 5% chance each.
 - The **Gilbert Pattern Expansion Card** follows a space-filling curve that covers the layer square by square. By default, it can be found in Ancient City and End City treasure chests, with a 5% chance each.
+- The **Random Pattern Expansion Card** mines the blocks of each layer in a random order, different in every layer. By default, brushing Suspicious Sand or Suspicious Gravel can give it instead of the usual find, with a 5% chance per block. In Trail Ruins, most Suspicious Gravel only has a 1% chance.
 
-| Default | Snake | Spiral | Gilbert |
-|:---:|:---:|:---:|:---:|
-| ![Columns of a chunk that are mined row by row](images/pattern-column.svg) | ![A random winding path through one layer of a chunk](images/pattern-snake.svg) | ![A spiral from the edge to the center of one layer of a chunk](images/pattern-spiral.svg) | ![A space-filling curve through one layer of a chunk](images/pattern-gilbert.svg) |
+| Default | Snake | Spiral | Gilbert | Random |
+|:---:|:---:|:---:|:---:|:---:|
+| ![Columns of a chunk that are mined row by row](images/pattern-column.svg) | ![A random winding path through one layer of a chunk](images/pattern-snake.svg) | ![A spiral from the edge to the center of one layer of a chunk](images/pattern-spiral.svg) | ![A space-filling curve through one layer of a chunk](images/pattern-gilbert.svg) | ![The blocks of one layer of a chunk in random order](images/pattern-random.svg) |
 
-The images show a chunk from above, with north at the top. The line runs from red (start, dot) to violet (end, square). Without a card, each point is a whole column. With a pattern card, the line is one layer.
+The images show a chunk from above, with north at the top. The line runs from red (start, dot) to violet (end, square). Without a card, each point is a whole column. With a pattern card, the line is one layer. In the Random image, each small dot is a block.
 
 Pattern cards don't change what the quarry mines, how fast it mines or how much energy it uses.
 
@@ -99,7 +100,7 @@ If a quarry has two or more different pattern cards, the patterns take turns fro
 Pattern cards work immediately. When you insert or remove one, the quarry starts the current chunk again from the top with the new pattern. Blocks that are already mined stay mined, so no work is lost.
 
 > [!NOTE]
-> Modpacks can change the price and sellers of the Snake Pattern Expansion Card or turn its trade off. They can also change where the other pattern cards can be found.
+> Modpacks can change the price and sellers of the Snake Pattern Expansion Card. Modpacks and servers can turn its trade off and change where the other pattern cards can be found.
 
 ## Warnings
 

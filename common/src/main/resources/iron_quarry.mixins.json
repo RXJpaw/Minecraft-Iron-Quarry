@@ -4,6 +4,7 @@
     "package": "pw.rxj.iron_quarry.mixin",
     "compatibilityLevel": "JAVA_25",
     "mixins": [
+        "ArchaeologyFindMixin",
         "BootstrapResourceMixin",
         "BootstrapServerMixin",
         "EquipmentUpdateBroadcastMixin",
