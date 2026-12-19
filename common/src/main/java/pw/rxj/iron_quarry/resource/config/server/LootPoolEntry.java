@@ -1,6 +1,7 @@
 package pw.rxj.iron_quarry.resource.config.server;
 
 import lombok.AllArgsConstructor;
+import net.minecraft.resources.Identifier;
 import pw.rxj.iron_quarry.resource.config.util.Comment;
 import pw.rxj.iron_quarry.resource.config.util.Range;
 
@@ -26,5 +27,9 @@ public class LootPoolEntry {
     }
     public static LootPoolEntry highChance(String lootTable) {
         return new LootPoolEntry(lootTable, 1.0F, 1.0F, 0.26F);
+    }
+
+    public boolean matches(Identifier lootTableId) {
+        return lootTableId.toString().equals(this.lootTable);
     }
 }

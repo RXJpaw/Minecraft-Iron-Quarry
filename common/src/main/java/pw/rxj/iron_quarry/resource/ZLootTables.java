@@ -39,7 +39,7 @@ public class ZLootTables {
     }
 
     public static @Nullable LootPool.Builder poolOf(Identifier lootTableId, LootPoolEntry[] lootPools, ItemLike item) {
-        Optional<LootPoolEntry> optionalEntry = Arrays.stream(lootPools).filter(el -> lootTableId.toString().equals(el.lootTable)).findAny();
+        Optional<LootPoolEntry> optionalEntry = Arrays.stream(lootPools).filter(el -> el.matches(lootTableId)).findAny();
         if(optionalEntry.isEmpty()) return null;
         LootPoolEntry entry = optionalEntry.get();
 
