@@ -1,19 +1,15 @@
 package pw.rxj.iron_quarry.resource;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
-import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.platform.Platform;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 
@@ -34,12 +30,6 @@ public class ResourceReloadListener implements PreparableReloadListener {
                     List<Identifier> loadableResourceIds = new ArrayList<>();
 
                     resourceIdList.forEach(resourceId -> {
-                        Optional<Resource> resource = resourceManager.getResource(resourceId);
-
-                        if (resource.isEmpty()) {
-                            textureManager.register(resourceId, new DynamicTexture(resourceId::toString, MissingTextureAtlasSprite.generateMissingImage()));
-                        }
-
                         loadableResourceIds.add(resourceId);
                     });
 
