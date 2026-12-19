@@ -2,17 +2,14 @@ package pw.rxj.iron_quarry.gui;
 
 import com.mojang.datafixers.util.Pair;
 import pw.rxj.iron_quarry.render.RenderUtil;
-import pw.rxj.iron_quarry.Main;
+import pw.rxj.iron_quarry.render.ZTextures;
 
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 public class TooltipInventoryComponent implements CustomTooltipComponent {
-    private static final Identifier CUSTOM_SLOTS_TEXTURE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/gui/custom_slots.png");;
-
     public final TooltipInventoryData augmentInventoryData;
     public final List<Pair<ItemStack, Boolean>> disableableInventory;
 
@@ -51,7 +48,7 @@ public class TooltipInventoryComponent implements CustomTooltipComponent {
             int slotX = x + index * 18;
             int slotY = y + 2;
 
-            RenderUtil.drawTexture(context, CUSTOM_SLOTS_TEXTURE, slotX, slotY, 0, 0, 18, 18, 36, 36);
+            RenderUtil.drawTexture(context, ZTextures.Tooltip.SLOTS, slotX, slotY, 0, 0, 18, 18, 36, 36);
 
             this.drawSlot(slotX, slotY, index, textRenderer, context);
         }

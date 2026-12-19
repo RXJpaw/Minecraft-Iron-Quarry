@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -57,7 +58,8 @@ import pw.rxj.iron_quarry.resource.config.server.QuarryStatsConfig;
 import pw.rxj.iron_quarry.storage.ComplexInventory;
 import pw.rxj.iron_quarry.storage.QuarryInventory;
 import pw.rxj.iron_quarry.types.Face;
-import pw.rxj.iron_quarry.util.*;
+import pw.rxj.iron_quarry.util.ItemUtil;
+import pw.rxj.iron_quarry.util.ReadableString;
 
 import java.util.List;
 import java.util.Objects;
@@ -307,13 +309,12 @@ public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, IT
     public Identifier getParticleTextureId(){
         return Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/" + this.textureReference + "_particles.png");
     }
-    private static final Identifier BLOCK_ATLAS_TEXTURE = Identifier.withDefaultNamespace("textures/atlas/blocks.png");
 
     public SpriteId getSpriteId(){
-        return new SpriteId(BLOCK_ATLAS_TEXTURE, Identifier.fromNamespaceAndPath(Main.MOD_ID, this.textureReference));
+        return new SpriteId(TextureAtlas.LOCATION_BLOCKS, Identifier.fromNamespaceAndPath(Main.MOD_ID, this.textureReference));
     }
     public SpriteId getParticleSpriteId(){
-        return new SpriteId(BLOCK_ATLAS_TEXTURE, Identifier.fromNamespaceAndPath(Main.MOD_ID, this.textureReference + "_particles"));
+        return new SpriteId(TextureAtlas.LOCATION_BLOCKS, Identifier.fromNamespaceAndPath(Main.MOD_ID, this.textureReference + "_particles"));
     }
     @Environment(EnvType.CLIENT)
     public void initClient() {

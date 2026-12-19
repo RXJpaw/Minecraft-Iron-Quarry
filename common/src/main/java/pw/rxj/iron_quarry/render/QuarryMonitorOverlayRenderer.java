@@ -4,7 +4,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix3x2fStack;
@@ -20,7 +19,6 @@ import pw.rxj.iron_quarry.util.ItemUtil;
 
 public class QuarryMonitorOverlayRenderer {
     private static final MonitorOverlayConfig.Handler MONITOR_OVERLAY_CONFIG = Main.CONFIG.getMonitorOverlayConfig();
-    public static final Identifier OVERLAY_TEXTURE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/gui/quarry_monitor_overlay.png");
 
     private static void renderOnScreen(GuiGraphicsExtractor context, double tickDelta) {
         Minecraft minecraftClient = Minecraft.getInstance();
@@ -62,15 +60,15 @@ public class QuarryMonitorOverlayRenderer {
         matrices.pushMatrix();
         matrices.translate(x, y);
 
-        RenderUtil.drawTexture(context, OVERLAY_TEXTURE, 0, 0, 0, 0, 42, 45, 128, 128);
+        RenderUtil.drawTexture(context, ZTextures.Monitor.OVERLAY, 0, 0, 0, 0, 42, 45, 128, 128);
 
         if(energyPct > 0.0F) {
             int chargedPixels = Math.max(0, Math.min(39, (int) (energyPct * 39)));
-            RenderUtil.drawTexture(context, OVERLAY_TEXTURE, 3, 3 + 39 - chargedPixels, 42, 3 + 39 - chargedPixels, 5, chargedPixels, 128, 128);
+            RenderUtil.drawTexture(context, ZTextures.Monitor.OVERLAY, 3, 3 + 39 - chargedPixels, 42, 3 + 39 - chargedPixels, 5, chargedPixels, 128, 128);
         }
         if(outputInvPct > 0.0F) {
             int chargedPixels = Math.max(0, Math.min(39, (int) (outputInvPct * 39)));
-            RenderUtil.drawTexture(context, OVERLAY_TEXTURE, 34, 3 + 39 - chargedPixels, 47, 3 + 39 - chargedPixels, 5, chargedPixels, 128, 128);
+            RenderUtil.drawTexture(context, ZTextures.Monitor.OVERLAY, 34, 3 + 39 - chargedPixels, 47, 3 + 39 - chargedPixels, 5, chargedPixels, 128, 128);
         }
 
         int warningX = MONITOR_OVERLAY_CONFIG.getAlignment().isRight() ? -4 : 43;
@@ -96,7 +94,7 @@ public class QuarryMonitorOverlayRenderer {
     }
 
     public static void register() {
-        ResourceReloadListener.include(OVERLAY_TEXTURE);
+        ResourceReloadListener.include(ZTextures.Monitor.OVERLAY);
 
         InGameHudRenderCallback.START.register(QuarryMonitorOverlayRenderer::renderOnScreen);
     }

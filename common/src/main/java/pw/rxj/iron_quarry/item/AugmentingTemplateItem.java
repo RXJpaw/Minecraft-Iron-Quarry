@@ -4,7 +4,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SmithingTemplateItem;
@@ -14,7 +13,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.Global;
-import pw.rxj.iron_quarry.Main;
+import pw.rxj.iron_quarry.render.ZSprites;
 import pw.rxj.iron_quarry.util.ItemUtil;
 import pw.rxj.iron_quarry.util.ReadableString;
 
@@ -24,7 +23,7 @@ import java.util.function.Consumer;
 public abstract class AugmentingTemplateItem extends SmithingTemplateItem {
     protected AugmentingTemplateItem(Item.Properties settings) {
         super(AUGMENTING_APPLIES_TO_TEXT, AUGMENTING_INGREDIENTS_TEXT, AUGMENTING_BASE_SLOT_DESCRIPTION_TEXT, AUGMENTING_ADDITIONS_SLOT_DESCRIPTION_TEXT,
-                List.of(EMPTY_SLOT_AUGMENT_TEXTURE), List.of(EMPTY_SLOT_REDSTONE_DUST_TEXTURE, EMPTY_SLOT_LAPIS_LAZULI_TEXTURE, EMPTY_SLOT_INGOT_TEXTURE), settings.stacksTo(1));
+                List.of(ZSprites.AugmentingTemplate.SLOT_AUGMENT), List.of(ZSprites.AugmentingTemplate.SLOT_REDSTONE_DUST, ZSprites.AugmentingTemplate.SLOT_LAPIS_LAZULI, ZSprites.AugmentingTemplate.SLOT_INGOT), settings.stacksTo(1));
     }
 
     public static @Nullable AugmentingTemplateItem instanceFrom(ItemStack stack){
@@ -61,9 +60,4 @@ public abstract class AugmentingTemplateItem extends SmithingTemplateItem {
     private static final MutableComponent AUGMENTING_INGREDIENTS_TEXT = Component.translatable("item.iron_quarry.augmenting_template.lore.use_rei").setStyle(Style.EMPTY.withColor(Global.RGB_WARNING));
     private static final MutableComponent AUGMENTING_BASE_SLOT_DESCRIPTION_TEXT = Component.translatable("item.iron_quarry.augmenting_template.base_slot_description");
     private static final MutableComponent AUGMENTING_ADDITIONS_SLOT_DESCRIPTION_TEXT = Component.translatable("item.iron_quarry.augmenting_template.additions_slot_description");
-
-    private static final Identifier EMPTY_SLOT_AUGMENT_TEXTURE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "container/slot/augment");
-    private static final Identifier EMPTY_SLOT_INGOT_TEXTURE = Identifier.withDefaultNamespace("container/slot/ingot");
-    private static final Identifier EMPTY_SLOT_LAPIS_LAZULI_TEXTURE = Identifier.withDefaultNamespace("container/slot/lapis_lazuli");
-    private static final Identifier EMPTY_SLOT_REDSTONE_DUST_TEXTURE = Identifier.withDefaultNamespace("container/slot/redstone_dust");
 }

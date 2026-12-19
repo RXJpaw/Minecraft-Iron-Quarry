@@ -3,18 +3,15 @@ package pw.rxj.iron_quarry.render;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
-import pw.rxj.iron_quarry.Main;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public abstract class BlueprintMarkerRenderer {
-    public static final Identifier MARKERS_TEXTURE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/gui/blueprint_markers.png");
     public static final int MARKERS_TEXTURE_SIZE = 64;
 
     private static final Vec2 FIRST_POS_UV = new Vec2(0, 0);

@@ -13,10 +13,11 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Vector2i;
 import pw.rxj.iron_quarry.Global;
-import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.data.VoidFilterComponent;
 import pw.rxj.iron_quarry.gui.TrackableZone;
 import pw.rxj.iron_quarry.render.RenderUtil;
+import pw.rxj.iron_quarry.render.ZSprites;
+import pw.rxj.iron_quarry.render.ZTextures;
 import pw.rxj.iron_quarry.types.VoidFilterMode;
 import pw.rxj.iron_quarry.util.ReadableString;
 import pw.rxj.iron_quarry.util.ZUtil;
@@ -24,12 +25,6 @@ import pw.rxj.iron_quarry.util.ZUtil;
 import java.util.Optional;
 
 public class VoidFilterScreen extends AbstractTappableContainerScreen<VoidFilterScreenHandler> {
-    private static final Identifier INVENTORY_LOCATION = Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/gui/void_filter_interface.png");
-    private static final Identifier TAG_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/tag");
-    private static final Identifier SWITCH_DESTROY_LISTED_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/switch_destroy_listed");
-    private static final Identifier SWITCH_KEEP_LISTED_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/switch_keep_listed");
-    private static final Identifier CONFIRM_TAGS_SPRITE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "void_filter/confirm_tags");
-
     private static final int CHANGED_TAG_COLOR = ARGB.color(0x60, Global.RGB_WARNING);
 
     private final TrackableZone ModeButton = TrackableZone.empty();
@@ -57,11 +52,11 @@ public class VoidFilterScreen extends AbstractTappableContainerScreen<VoidFilter
         int backgroundX = this.leftPos;
         int backgroundY = this.topPos;
 
-        RenderUtil.drawTexture(context, INVENTORY_LOCATION, backgroundX, backgroundY, 0, 0, this.imageWidth, this.imageHeight);
+        RenderUtil.drawTexture(context, ZTextures.VoidFilter.BACKGROUND, backgroundX, backgroundY, 0, 0, this.imageWidth, this.imageHeight);
 
         //Mode Button
         ModeButton.consume(TrackableZone.Zone.from(backgroundX + this.imageWidth - 8 - 12, backgroundY + 4, 12, 12), mouseX, mouseY);
-        drawButton(context, ModeButton, this.menu.getMode() == VoidFilterMode.KEEP_LISTED ? SWITCH_KEEP_LISTED_SPRITE : SWITCH_DESTROY_LISTED_SPRITE);
+        drawButton(context, ModeButton, this.menu.getMode() == VoidFilterMode.KEEP_LISTED ? ZSprites.VoidFilter.MODE_KEEP_LISTED : ZSprites.VoidFilter.MODE_DESTROY_LISTED);
 
         //Confirm Tags Button
         if(!this.menu.hasChangedTags()) {
@@ -69,7 +64,7 @@ public class VoidFilterScreen extends AbstractTappableContainerScreen<VoidFilter
         }
 
         ConfirmTagsButton.consume(TrackableZone.Zone.from(ModeButton.zone.x - 2 - 12, ModeButton.zone.y, 12, 12), mouseX, mouseY);
-        drawButton(context, ConfirmTagsButton, CONFIRM_TAGS_SPRITE);
+        drawButton(context, ConfirmTagsButton, ZSprites.VoidFilter.CONFIRM_TAGS);
     }
 
     @Override
@@ -170,10 +165,10 @@ public class VoidFilterScreen extends AbstractTappableContainerScreen<VoidFilter
     private static void drawButton(GuiGraphicsExtractor context, TrackableZone button, Identifier iconSprite) {
         TrackableZone.Zone zone = button.zone;
 
-        RenderUtil.drawSprite(context, button.isMouseOver() ? QuarryBlockScreen.BUTTON_HIGHLIGHTED_SPRITE : QuarryBlockScreen.BUTTON_SPRITE, zone.x, zone.y, zone.width, zone.height);
+        RenderUtil.drawSprite(context, button.isMouseOver() ? ZSprites.Widget.BUTTON_HIGHLIGHTED : ZSprites.Widget.BUTTON, zone.x, zone.y, zone.width, zone.height);
         RenderUtil.drawSprite(context, iconSprite, zone.x + 1, zone.y + 1, 9, 8);
     }
     public static void drawTagMarker(GuiGraphicsExtractor context, VoidFilterComponent.Entry entry, int itemX, int itemY) {
-        if(entry.hasTag()) RenderUtil.drawSprite(context, TAG_SPRITE, itemX + 9, itemY, 7, 7);
+        if(entry.hasTag()) RenderUtil.drawSprite(context, ZSprites.VoidFilter.TAG, itemX + 9, itemY, 7, 7);
     }
 }

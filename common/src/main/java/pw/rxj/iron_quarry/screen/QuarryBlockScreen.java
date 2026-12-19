@@ -25,6 +25,8 @@ import pw.rxj.iron_quarry.machine.MachineUpgradesUtil;
 import pw.rxj.iron_quarry.machine.MachineWarningsUtil;
 import pw.rxj.iron_quarry.render.RenderUtil;
 import pw.rxj.iron_quarry.render.TexturePosition;
+import pw.rxj.iron_quarry.render.ZSprites;
+import pw.rxj.iron_quarry.render.ZTextures;
 import pw.rxj.iron_quarry.storage.ComplexEnergyContainer;
 import pw.rxj.iron_quarry.types.Face;
 import pw.rxj.iron_quarry.types.IoState;
@@ -35,17 +37,6 @@ import java.util.List;
 import java.util.Optional;
 
 public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreenHandler> {
-    //A path to the gui texture. In this example we use the texture from the dispenser
-    public static final Identifier INVENTORY_LOCATION = Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/gui/quarry_block_interface.png");
-    public static final Identifier BACKGROUND_IO_OVERLAY = Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/gui/quarry_block_io_overlay.png");
-    public static final Identifier OPTIONS_TEXTURE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/gui/options.png");
-    public static final Identifier OPTIONS_CONFIGURATION_TEXTURE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/gui/options_configuration.png");
-    public static final Identifier AUGMENTATION_CONFIGURATION_TEXTURE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/gui/augmentation_configuration.png");
-    public static final Identifier EXPANSION_CONFIGURATION_TEXTURE = Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/gui/expansion_configuration.png");
-    public static final Identifier BUTTON_SPRITE = Identifier.withDefaultNamespace("widget/button");
-    public static final Identifier BUTTON_HIGHLIGHTED_SPRITE = Identifier.withDefaultNamespace("widget/button_highlighted");
-    public static final Identifier BUTTON_DISABLED_SPRITE = Identifier.withDefaultNamespace("widget/button_disabled");
-
     private final TrackableZone InfoDisplay = TrackableZone.empty();
     private final TrackableZone EnergyDisplay = TrackableZone.empty();
     private final TrackableZone PreviousChunkButton = TrackableZone.empty();
@@ -138,17 +129,17 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
         int backgroundX = this.leftPos;
         int backgroundY = this.topPos;
 
-        RenderUtil.drawTexture(context, INVENTORY_LOCATION, backgroundX, backgroundY, 0, 0, this.realBackgroundWidth, this.realBackgroundHeight);
+        RenderUtil.drawTexture(context, ZTextures.Quarry.BACKGROUND, backgroundX, backgroundY, 0, 0, this.realBackgroundWidth, this.realBackgroundHeight);
 
         //Energy-Fill-% rendering
         if(EnergyContainer.getStored() > 0) {
             int chargedPixels = Math.max(0, Math.min(40, (int) (EnergyContainer.getFillPercent() * 40)));
-            RenderUtil.drawTexture(context, INVENTORY_LOCATION, backgroundX + 10, backgroundY + 58 - chargedPixels, 179, 57 - chargedPixels, 12, chargedPixels);
+            RenderUtil.drawTexture(context, ZTextures.Quarry.BACKGROUND, backgroundX + 10, backgroundY + 58 - chargedPixels, 179, 57 - chargedPixels, 12, chargedPixels);
         }
 
         //Battery Slot rendering
         if(!BATTERY_SLOT.hasItem()){
-            RenderUtil.drawTexture(context, INVENTORY_LOCATION, backgroundX + 11, backgroundY + 64, 180, 60, 10, 14);
+            RenderUtil.drawTexture(context, ZTextures.Quarry.BACKGROUND, backgroundX + 11, backgroundY + 64, 180, 60, 10, 14);
         }
 
         //Energy-Fill-% tooltip
@@ -175,11 +166,11 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
             return tooltip;
         });
 
-        RenderUtil.drawTexture(context, INVENTORY_LOCATION, InfoDisplay.zone.x + 5, InfoDisplay.zone.y + 2, 179, 5, 3, 9);
+        RenderUtil.drawTexture(context, ZTextures.Quarry.BACKGROUND, InfoDisplay.zone.x + 5, InfoDisplay.zone.y + 2, 179, 5, 3, 9);
         if(warningsUtil.hasWarnings()) {
             double alpha = Math.sin(System.currentTimeMillis() / 100.0) + 0.5;
 
-            RenderUtil.drawTexture(context, INVENTORY_LOCATION, InfoDisplay.zone.x + 5, InfoDisplay.zone.y + 2, warningsUtil.hasCriticalWarnings() ? 185 : 182, 5, 3, 9, 256, 256, RenderUtil.whiteWithAlpha(alpha));
+            RenderUtil.drawTexture(context, ZTextures.Quarry.BACKGROUND, InfoDisplay.zone.x + 5, InfoDisplay.zone.y + 2, warningsUtil.hasCriticalWarnings() ? 185 : 182, 5, 3, 9, 256, 256, RenderUtil.whiteWithAlpha(alpha));
         }
 
         //Blueprint Buttons
@@ -202,7 +193,7 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
             int expansionsMenuWidth = ExpansionsConfig.zone.width;
             int expansionsMenuHeight = ExpansionsConfig.zone.height;
 
-            RenderUtil.drawTexture(context, EXPANSION_CONFIGURATION_TEXTURE, expansionsMenuX, expansionsMenuY, 0, 0, expansionsMenuWidth, expansionsMenuHeight);
+            RenderUtil.drawTexture(context, ZTextures.Quarry.EXPANSION_TAB, expansionsMenuX, expansionsMenuY, 0, 0, expansionsMenuWidth, expansionsMenuHeight);
 
             RenderUtil.runScissored(context, expansionsMenuX, expansionsMenuY, expansionsMenuWidth, expansionsMenuHeight, () -> {
                 context.text(this.font, ReadableString.translatable("screen.iron_quarry.quarry_block.title.expansion"), expansionsMenuX + 20, expansionsMenuY + 7, 0xFFFFFFFF);
@@ -216,12 +207,12 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
                 slot.setEnabled(slotVisible);
 
                 if(slot.isLocked() && slotVisible) {
-                    this.drawLockedSlot(context, EXPANSION_CONFIGURATION_TEXTURE, slot, Math.min(testX - slot.x + 1, 18), Math.min(testY - slot.y + 1, 18));
+                    this.drawLockedSlot(context, ZTextures.Quarry.EXPANSION_TAB, slot, Math.min(testX - slot.x + 1, 18), Math.min(testY - slot.y + 1, 18));
                 }
             }
 
         } else {
-            RenderUtil.drawTexture(context, OPTIONS_TEXTURE, expansionsMenuZone.x, expansionsMenuZone.y, 0, 44, 22, 22);
+            RenderUtil.drawTexture(context, ZTextures.Quarry.TAB_ICONS, expansionsMenuZone.x, expansionsMenuZone.y, 0, 44, 22, 22);
 
             EXPANSION_SLOTS.forEach(slot -> slot.setEnabled(false));
         }
@@ -239,7 +230,7 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
             int augmentsMenuWidth = AugmentsConfig.zone.width;
             int augmentsMenuHeight = AugmentsConfig.zone.height;
 
-            RenderUtil.drawTexture(context, AUGMENTATION_CONFIGURATION_TEXTURE, augmentsMenuX, augmentsMenuY, 0, 0, augmentsMenuWidth, augmentsMenuHeight);
+            RenderUtil.drawTexture(context, ZTextures.Quarry.AUGMENT_TAB, augmentsMenuX, augmentsMenuY, 0, 0, augmentsMenuWidth, augmentsMenuHeight);
 
             RenderUtil.runScissored(context, augmentsMenuX, augmentsMenuY, augmentsMenuWidth, augmentsMenuHeight, () -> {
                 context.text(this.font, ReadableString.translatable("screen.iron_quarry.quarry_block.title.augmentation"), augmentsMenuX + 20, augmentsMenuY + 7, 0xFFFFFFFF);
@@ -253,12 +244,12 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
                 slot.setEnabled(slotVisible);
 
                 if(slot.isLocked() && slotVisible) {
-                    this.drawLockedSlot(context, AUGMENTATION_CONFIGURATION_TEXTURE, slot, Math.min(testX - slot.x + 1, 18), Math.min(testY - slot.y + 1, 18));
+                    this.drawLockedSlot(context, ZTextures.Quarry.AUGMENT_TAB, slot, Math.min(testX - slot.x + 1, 18), Math.min(testY - slot.y + 1, 18));
                 }
             }
 
         } else {
-            RenderUtil.drawTexture(context, OPTIONS_TEXTURE, augmentsMenuZone.x, augmentsMenuZone.y, 0, 22, 22, 22);
+            RenderUtil.drawTexture(context, ZTextures.Quarry.TAB_ICONS, augmentsMenuZone.x, augmentsMenuZone.y, 0, 22, 22, 22);
 
             AUGMENT_SLOTS.forEach(slot -> slot.setEnabled(false));
         }
@@ -283,15 +274,15 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
 
                 int overlayColor = RenderUtil.whiteWithAlpha(cappedTicks / cappedMaxTicks);
 
-                RenderUtil.drawTexture(context, BACKGROUND_IO_OVERLAY, backgroundX, backgroundY, 0, 0, this.realBackgroundWidth, this.realBackgroundHeight, 256, 256, overlayColor);
+                RenderUtil.drawTexture(context, ZTextures.Quarry.IO_OVERLAY, backgroundX, backgroundY, 0, 0, this.realBackgroundWidth, this.realBackgroundHeight, 256, 256, overlayColor);
 
                 //Battery Slot rendering
                 if(!BATTERY_SLOT.hasItem()){
-                    RenderUtil.drawTexture(context, BACKGROUND_IO_OVERLAY, backgroundX + 11, backgroundY + 64, 180, 60, 10, 14, 256, 256, overlayColor);
+                    RenderUtil.drawTexture(context, ZTextures.Quarry.IO_OVERLAY, backgroundX + 11, backgroundY + 64, 180, 60, 10, 14, 256, 256, overlayColor);
                 }
             }
 
-            RenderUtil.drawTexture(context, OPTIONS_CONFIGURATION_TEXTURE, ioConfigX, ioConfigY, 0, 0, ioConfigWidth, ioConfigHeight);
+            RenderUtil.drawTexture(context, ZTextures.Quarry.IO_TAB, ioConfigX, ioConfigY, 0, 0, ioConfigWidth, ioConfigHeight);
 
             RenderUtil.runScissored(context, ioConfigX, ioConfigY, ioConfigWidth, ioConfigHeight, () -> {
                 context.text(this.font, ReadableString.translatable("screen.iron_quarry.quarry_block.title.configuration"), ioConfigX + 20, ioConfigY + 7, 0xFFFFFFFF);
@@ -313,7 +304,7 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
                 }
 
                 if(ioConfigWidth >= bgX + 4 && ioConfigHeight >= bgY + 4){
-                    RenderUtil.drawTexture(context, IoState.getTextureId(),
+                    RenderUtil.drawTexture(context, ZTextures.Quarry.IO_STATES,
                             ioConfigX + bgX + 4, ioConfigY + bgY + 4,
                             ioTexture.u, ioTexture.v,
                             Math.min(ioTexture.width, ioConfigWidth - (bgX + 4)), Math.min(ioTexture.height, ioConfigHeight - (bgY + 4)));
@@ -326,7 +317,7 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
             });
 
         } else {
-            RenderUtil.drawTexture(context, OPTIONS_TEXTURE, ioConfigZone.x, ioConfigZone.y, 0, 0, 22, 22);
+            RenderUtil.drawTexture(context, ZTextures.Quarry.TAB_ICONS, ioConfigZone.x, ioConfigZone.y, 0, 0, 22, 22);
         }
     }
 
@@ -483,10 +474,10 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
         return blueprintStack.getItem() instanceof BlueprintItem blueprintItem && blueprintItem.hasNextChunk(blueprintStack);
     }
     private void drawChunkButton(GuiGraphicsExtractor context, TrackableZone chunkButton, boolean active, int iconU, int mouseX, int mouseY) {
-        Identifier sprite = !active ? BUTTON_DISABLED_SPRITE : chunkButton.isMouseOver(mouseX, mouseY) ? BUTTON_HIGHLIGHTED_SPRITE : BUTTON_SPRITE;
+        Identifier sprite = !active ? ZSprites.Widget.BUTTON_DISABLED : chunkButton.isMouseOver(mouseX, mouseY) ? ZSprites.Widget.BUTTON_HIGHLIGHTED : ZSprites.Widget.BUTTON;
 
         RenderUtil.drawSprite(context, sprite, chunkButton.zone.x, chunkButton.zone.y, 18, 18);
-        RenderUtil.drawTexture(context, INVENTORY_LOCATION, chunkButton.zone.x + 1, chunkButton.zone.y + 1, iconU, active ? 78 : 95, 16, 16);
+        RenderUtil.drawTexture(context, ZTextures.Quarry.BACKGROUND, chunkButton.zone.x + 1, chunkButton.zone.y + 1, iconU, active ? 78 : 95, 16, 16);
     }
     private void pressChunkButton(int directionId) {
         if(this.minecraft.gameMode == null || this.minecraft.getCameraEntity() == null) return;

@@ -18,12 +18,12 @@ import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.render.BlueprintPreviewRenderer;
 import pw.rxj.iron_quarry.render.QuarryMonitorOverlayRenderer;
 import pw.rxj.iron_quarry.render.QuarryMonitorPreviewRenderer;
+import pw.rxj.iron_quarry.render.ZTextures;
 import pw.rxj.iron_quarry.resource.ResourceReloadListener;
 import pw.rxj.iron_quarry.resource.config.ConfigSide;
 import pw.rxj.iron_quarry.screen.ClientConfigScreen;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreen;
 import pw.rxj.iron_quarry.screen.VoidFilterScreen;
-import pw.rxj.iron_quarry.types.IoState;
 import pw.rxj.iron_quarry.util.ItemUtil;
 
 @Environment(EnvType.CLIENT)
@@ -33,7 +33,7 @@ public class Client {
         Main.CONFIG.registerClient();
 
         GameLifecycleCallback.IMMINENT_FIRST_RELOAD.register(() -> ZBlocks.getQuarryBlocks().forEach(QuarryBlock::initClient));
-        ResourceReloadListener.include(IoState.getTextureId());
+        ResourceReloadListener.include(ZTextures.Quarry.IO_STATES);
 
         ClientInteractionCallback.PRE_ATTACK.register((player, clickCount) -> {
             if(player.isSpectator()) return false;

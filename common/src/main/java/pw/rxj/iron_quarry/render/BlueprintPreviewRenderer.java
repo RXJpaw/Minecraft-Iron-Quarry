@@ -106,7 +106,7 @@ public class BlueprintPreviewRenderer {
     }
 
     public static void register() {
-        ResourceReloadListener.include(BlueprintMarkerRenderer.MARKERS_TEXTURE);
+        ResourceReloadListener.include(ZTextures.Blueprint.MARKERS);
 
         WorldRenderCallback.END_MAIN.register(BlueprintPreviewRenderer::renderInWorld);
 

@@ -5,14 +5,10 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import pw.rxj.iron_quarry.render.RenderUtil;
-import pw.rxj.iron_quarry.screen.QuarryBlockScreen;
+import pw.rxj.iron_quarry.render.ZTextures;
 import pw.rxj.iron_quarry.storage.ComplexInventory;
 
 public class TooltipQuarryInventoryComponent implements CustomTooltipComponent {
-    private static final Identifier AUGMENTATION_CONFIGURATION_TEXTURE = QuarryBlockScreen.AUGMENTATION_CONFIGURATION_TEXTURE;
-    private static final Identifier EXPANSION_CONFIGURATION_TEXTURE = QuarryBlockScreen.EXPANSION_CONFIGURATION_TEXTURE;
-    private static final Identifier QUARRY_SCREEN_BACKGROUND_TEXTURE = QuarryBlockScreen.INVENTORY_LOCATION;
-
     public final TooltipQuarryInventoryData quarryInventoryData;
     public final ItemStack blueprintStack;
     public final ItemStack drillStack;
@@ -57,14 +53,14 @@ public class TooltipQuarryInventoryComponent implements CustomTooltipComponent {
 
     @Override
     public void extractImage(Font textRenderer, int x, int y, int width, int height, GuiGraphicsExtractor context) {
-        RenderUtil.drawTexture(context, QUARRY_SCREEN_BACKGROUND_TEXTURE, x, y + 2, 79, 26, 18, 18, 256, 256);
+        RenderUtil.drawTexture(context, ZTextures.Quarry.BACKGROUND, x, y + 2, 79, 26, 18, 18, 256, 256);
         this.drawItemStack(x, y + 2, this.blueprintStack, textRenderer, context);
 
-        RenderUtil.drawTexture(context, QUARRY_SCREEN_BACKGROUND_TEXTURE, x, y + 22, 79, 47, 18, 18, 256, 256);
+        RenderUtil.drawTexture(context, ZTextures.Quarry.BACKGROUND, x, y + 22, 79, 47, 18, 18, 256, 256);
         this.drawItemStack(x, y + 22, this.drillStack, textRenderer, context);
 
-        this.drawSlotRow(x + 20, y + 2, AUGMENTATION_CONFIGURATION_TEXTURE, this.augmentInventory, this.augmentLimit, textRenderer, context);
-        this.drawSlotRow(x + 20, y + 22, EXPANSION_CONFIGURATION_TEXTURE, this.expansionInventory, this.expansionLimit, textRenderer, context);
+        this.drawSlotRow(x + 20, y + 2, ZTextures.Quarry.AUGMENT_TAB, this.augmentInventory, this.augmentLimit, textRenderer, context);
+        this.drawSlotRow(x + 20, y + 22, ZTextures.Quarry.EXPANSION_TAB, this.expansionInventory, this.expansionLimit, textRenderer, context);
     }
 
     private void drawItemStack(int x, int y, ItemStack stack, Font textRenderer, GuiGraphicsExtractor context) {

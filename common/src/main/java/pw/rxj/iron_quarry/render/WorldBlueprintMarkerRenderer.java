@@ -43,7 +43,7 @@ public class WorldBlueprintMarkerRenderer extends BlueprintMarkerRenderer {
             matrices.scale(scale, scale, 1.0F);
             matrices.translate(-6.0F, -6.0F, 0.0F);
 
-            RenderUtil.drawWorldTexture(matrices, MARKERS_TEXTURE, 0, 0, texUV.x, texUV.y, 13, 13, MARKERS_TEXTURE_SIZE, MARKERS_TEXTURE_SIZE, RenderUtil.whiteWithAlpha(alpha));
+            RenderUtil.drawWorldTexture(matrices, ZTextures.Blueprint.MARKERS, 0, 0, texUV.x, texUV.y, 13, 13, MARKERS_TEXTURE_SIZE, MARKERS_TEXTURE_SIZE, RenderUtil.whiteWithAlpha(alpha));
 
             matrices.popPose();
 

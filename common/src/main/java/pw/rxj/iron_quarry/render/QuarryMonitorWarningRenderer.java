@@ -4,7 +4,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
 import pw.rxj.iron_quarry.machine.MachineWarningsUtil;
-import pw.rxj.iron_quarry.screen.QuarryBlockScreen;
 import pw.rxj.iron_quarry.util.ItemUtil;
 
 public class QuarryMonitorWarningRenderer {
@@ -18,6 +17,6 @@ public class QuarryMonitorWarningRenderer {
     public static void renderIcon(GuiGraphicsExtractor context, MachineWarningsUtil warningsUtil, int x, int y) {
         if(!warningsUtil.hasWarnings()) return;
 
-        RenderUtil.drawTexture(context, QuarryBlockScreen.INVENTORY_LOCATION, x, y, warningsUtil.hasCriticalWarnings() ? 185 : 182, 5, 3, 9);
+        RenderUtil.drawTexture(context, ZTextures.Quarry.BACKGROUND, x, y, warningsUtil.hasCriticalWarnings() ? 185 : 182, 5, 3, 9);
     }
 }
