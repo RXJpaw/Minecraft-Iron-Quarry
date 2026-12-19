@@ -4,13 +4,10 @@ import com.mojang.serialization.MapCodec;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
@@ -35,7 +32,7 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import pw.rxj.iron_quarry.Main;
+
 import pw.rxj.iron_quarry.blockentity.QuarryBlockEntity;
 import pw.rxj.iron_quarry.blockentity.ZBlockEntities;
 import pw.rxj.iron_quarry.data.QuarryBlockScreenData;
@@ -53,6 +50,7 @@ import pw.rxj.iron_quarry.machine.MachineConfiguration;
 import pw.rxj.iron_quarry.machine.MachineUpgradesUtil;
 import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.render.TexturePosition;
+import pw.rxj.iron_quarry.render.ZTextures;
 import pw.rxj.iron_quarry.resource.ResourceReloadListener;
 import pw.rxj.iron_quarry.resource.config.server.QuarryStatsConfig;
 import pw.rxj.iron_quarry.storage.ComplexInventory;
@@ -69,12 +67,10 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, ITooltipDataProvider, IHandledBlockUse, IBlockTooltipAppender, IBlockWithContainerItem {
-    private final String textureReference;
     private final Supplier<QuarryStatsConfig.Entry> config;
 
-    public QuarryBlock(Properties settings, String texRef, Supplier<QuarryStatsConfig.Entry> config) {
+    public QuarryBlock(Properties settings, Supplier<QuarryStatsConfig.Entry> config) {
         super(settings);
-        this.textureReference = texRef;
 
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
@@ -303,23 +299,10 @@ public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, IT
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
 
-    public Identifier getTextureId(){
-        return Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/" + this.textureReference + ".png");
-    }
-    public Identifier getParticleTextureId(){
-        return Identifier.fromNamespaceAndPath(Main.MOD_ID, "textures/" + this.textureReference + "_particles.png");
-    }
-
-    public SpriteId getSpriteId(){
-        return new SpriteId(TextureAtlas.LOCATION_BLOCKS, Identifier.fromNamespaceAndPath(Main.MOD_ID, this.textureReference));
-    }
-    public SpriteId getParticleSpriteId(){
-        return new SpriteId(TextureAtlas.LOCATION_BLOCKS, Identifier.fromNamespaceAndPath(Main.MOD_ID, this.textureReference + "_particles"));
-    }
     @Environment(EnvType.CLIENT)
     public void initClient() {
-        ResourceReloadListener.include(this.getTextureId());
-        ResourceReloadListener.include(this.getParticleTextureId());
+        ResourceReloadListener.include(ZTextures.Quarry.blockOf(this));
+        ResourceReloadListener.include(ZTextures.Quarry.particlesOf(this));
     }
 
     public static TexturePosition getTexturePosition(Face face, boolean open) {

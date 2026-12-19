@@ -1,7 +1,11 @@
 package pw.rxj.iron_quarry.render;
 
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.resources.model.sprite.SpriteId;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import pw.rxj.iron_quarry.Main;
+import pw.rxj.iron_quarry.block.QuarryBlock;
 
 public class ZSprites {
     private static Identifier of(String path) {
@@ -9,6 +13,17 @@ public class ZSprites {
     }
     private static Identifier vanillaOf(String path) {
         return Identifier.withDefaultNamespace(path);
+    }
+
+    public static class Quarry {
+        public static final SpriteId IO_STATES = new SpriteId(TextureAtlas.LOCATION_BLOCKS, of("block/options_io"));
+
+        public static SpriteId blockOf(QuarryBlock quarryBlock) {
+            return new SpriteId(TextureAtlas.LOCATION_BLOCKS, BuiltInRegistries.BLOCK.getKey(quarryBlock).withPrefix("block/"));
+        }
+        public static SpriteId particlesOf(QuarryBlock quarryBlock) {
+            return new SpriteId(TextureAtlas.LOCATION_BLOCKS, BuiltInRegistries.BLOCK.getKey(quarryBlock).withPath(path -> "block/" + path + "_particles"));
+        }
     }
 
     public static class Widget {

@@ -1,12 +1,8 @@
 package pw.rxj.iron_quarry.types;
 
-import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.render.TexturePosition;
 
 import java.util.List;
-import net.minecraft.client.renderer.texture.TextureAtlas;
-import net.minecraft.client.resources.model.sprite.SpriteId;
-import net.minecraft.resources.Identifier;
 
 public enum IoState {
     BLOCKED(0, "blocked"),
@@ -20,10 +16,6 @@ public enum IoState {
     private final String name;
 
     private static final List<IoState> ALL = List.of(BLOCKED, ORANGE, BLUE, GREEN, PURPLE, RED);
-
-    public static SpriteId getSpriteId(){
-        return new SpriteId(TextureAtlas.LOCATION_BLOCKS, Identifier.fromNamespaceAndPath(Main.MOD_ID, "block/options_io"));
-    }
 
     private IoState(int id, String name) {
         this.id = id;

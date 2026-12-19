@@ -297,7 +297,7 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
                 TexturePosition ioTexture = ioState.getTexturePosition();
 
                 if(ioConfigWidth >= bgX && ioConfigHeight >= bgY){
-                    RenderUtil.drawTexture(context, block.getTextureId(),
+                    RenderUtil.drawTexture(context, ZTextures.Quarry.blockOf(block),
                             ioConfigX + bgX, ioConfigY + bgY,
                             bgTexture.u, bgTexture.v,
                             Math.min(bgTexture.width, ioConfigWidth - bgX), Math.min(bgTexture.height, ioConfigHeight - bgY));

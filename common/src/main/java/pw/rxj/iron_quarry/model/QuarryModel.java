@@ -22,6 +22,7 @@ import pw.rxj.iron_quarry.machine.MachineConfiguration;
 import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.render.RenderUtil;
 import pw.rxj.iron_quarry.render.TexturePosition;
+import pw.rxj.iron_quarry.render.ZSprites;
 import pw.rxj.iron_quarry.types.Face;
 import pw.rxj.iron_quarry.types.IoState;
 import pw.rxj.iron_quarry.util.ItemUtil;
@@ -41,9 +42,9 @@ public class QuarryModel implements BlockStateModel {
         MaterialBaker materialBaker = baker.materials();
         ModelDebugName modelSource = () -> BuiltInRegistries.BLOCK.getKey(quarryBlock).toString();
 
-        this.PARTICLE_SPRITE = bakeSprite(materialBaker, quarryBlock.getParticleSpriteId(), modelSource);
-        this.QUARRY_SPRITE = bakeSprite(materialBaker, quarryBlock.getSpriteId(), modelSource);
-        this.IO_SPRITE = bakeSprite(materialBaker, IoState.getSpriteId(), modelSource);
+        this.PARTICLE_SPRITE = bakeSprite(materialBaker, ZSprites.Quarry.particlesOf(quarryBlock), modelSource);
+        this.QUARRY_SPRITE = bakeSprite(materialBaker, ZSprites.Quarry.blockOf(quarryBlock), modelSource);
+        this.IO_SPRITE = bakeSprite(materialBaker, ZSprites.Quarry.IO_STATES, modelSource);
     }
 
     public static QuarryModel bake(QuarryBlock quarryBlock, ModelBaker baker) {
