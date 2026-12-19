@@ -13,7 +13,6 @@ import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.item.DrillItem;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
 import pw.rxj.iron_quarry.machine.MachineWarningsUtil;
-import pw.rxj.iron_quarry.resource.ResourceReloadListener;
 import pw.rxj.iron_quarry.resource.config.client.MonitorOverlayConfig;
 import pw.rxj.iron_quarry.util.ItemUtil;
 
@@ -94,8 +93,6 @@ public class QuarryMonitorOverlayRenderer {
     }
 
     public static void register() {
-        ResourceReloadListener.include(ZTextures.Monitor.OVERLAY);
-
         InGameHudRenderCallback.START.register(QuarryMonitorOverlayRenderer::renderOnScreen);
     }
 }

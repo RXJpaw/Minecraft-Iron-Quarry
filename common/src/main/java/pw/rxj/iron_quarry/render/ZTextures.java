@@ -4,6 +4,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.block.QuarryBlock;
+import pw.rxj.iron_quarry.block.ZBlocks;
+
+import java.util.List;
+import java.util.function.Consumer;
 
 public class ZTextures {
     private static Identifier of(String path) {
@@ -22,9 +26,6 @@ public class ZTextures {
         public static Identifier blockOf(QuarryBlock quarryBlock) {
             return BuiltInRegistries.BLOCK.getKey(quarryBlock).withPath(path -> "textures/block/" + path + ".png");
         }
-        public static Identifier particlesOf(QuarryBlock quarryBlock) {
-            return BuiltInRegistries.BLOCK.getKey(quarryBlock).withPath(path -> "textures/block/" + path + "_particles.png");
-        }
     }
 
     public static class VoidFilter {
@@ -41,5 +42,23 @@ public class ZTextures {
 
     public static class Tooltip {
         public static final Identifier SLOTS = of("textures/gui/custom_slots.png");
+    }
+
+    public static void forEach(Consumer<Identifier> action) {
+        List.of(
+                Quarry.BACKGROUND,
+                Quarry.IO_OVERLAY,
+                Quarry.TAB_ICONS,
+                Quarry.IO_TAB,
+                Quarry.AUGMENT_TAB,
+                Quarry.EXPANSION_TAB,
+                Quarry.IO_STATES,
+                VoidFilter.BACKGROUND,
+                Monitor.OVERLAY,
+                Blueprint.MARKERS,
+                Tooltip.SLOTS
+        ).forEach(action);
+
+        ZBlocks.getQuarryBlocks().forEach(quarryBlock -> action.accept(Quarry.blockOf(quarryBlock)));
     }
 }

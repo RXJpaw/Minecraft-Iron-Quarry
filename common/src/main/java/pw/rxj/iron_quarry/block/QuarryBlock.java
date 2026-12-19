@@ -1,8 +1,6 @@
 package pw.rxj.iron_quarry.block;
 
 import com.mojang.serialization.MapCodec;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -50,8 +48,6 @@ import pw.rxj.iron_quarry.machine.MachineConfiguration;
 import pw.rxj.iron_quarry.machine.MachineUpgradesUtil;
 import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.render.TexturePosition;
-import pw.rxj.iron_quarry.render.ZTextures;
-import pw.rxj.iron_quarry.resource.ResourceReloadListener;
 import pw.rxj.iron_quarry.resource.config.server.QuarryStatsConfig;
 import pw.rxj.iron_quarry.storage.ComplexInventory;
 import pw.rxj.iron_quarry.storage.QuarryInventory;
@@ -297,12 +293,6 @@ public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, IT
 
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
-    }
-
-    @Environment(EnvType.CLIENT)
-    public void initClient() {
-        ResourceReloadListener.include(ZTextures.Quarry.blockOf(this));
-        ResourceReloadListener.include(ZTextures.Quarry.particlesOf(this));
     }
 
     public static TexturePosition getTexturePosition(Face face, boolean open) {

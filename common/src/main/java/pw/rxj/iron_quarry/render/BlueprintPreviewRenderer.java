@@ -18,7 +18,6 @@ import pw.rxj.iron_quarry.data.QuarryBlockedDataComponent;
 import pw.rxj.iron_quarry.event.WorldRenderCallback;
 import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
-import pw.rxj.iron_quarry.resource.ResourceReloadListener;
 import pw.rxj.iron_quarry.resource.config.client.BlueprintPreviewConfig;
 import pw.rxj.iron_quarry.util.HeldItem;
 
@@ -106,8 +105,6 @@ public class BlueprintPreviewRenderer {
     }
 
     public static void register() {
-        ResourceReloadListener.include(ZTextures.Blueprint.MARKERS);
-
         WorldRenderCallback.END_MAIN.register(BlueprintPreviewRenderer::renderInWorld);
 
         WorldRenderCallback.AFTER_LEVEL.register(WORLD_MARKER_RENDERER::render);
