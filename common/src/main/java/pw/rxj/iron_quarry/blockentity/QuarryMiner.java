@@ -356,11 +356,14 @@ public class QuarryMiner {
 
             //mining
             BlockPosState blockPosState = blockActress.toBlockPosState();
+            BlockEntity blockEntity = blockActress.blockEntity;
 
             EnergyContainer.useEnergy(energyConsumption);
-            blockActress.setBlockState(Blocks.AIR);
+            boolean broken = blockActress.setBlockState(Blocks.AIR);
             this.MiningQueue.removeFirst();
             drilledAny = true;
+
+            if(broken) quarryBlockEntity.afterModify(serverWorldToBreak, blockPosState, blockEntity);
 
             if(!isLiquidBlock) {
                 boolean drillBroke = drillItem.cdamage(drillStack, 1, serverWorldToBreak, null);

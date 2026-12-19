@@ -38,6 +38,7 @@ import pw.rxj.iron_quarry.data.QuarryBlockedDataComponent;
 import pw.rxj.iron_quarry.data.QuarryOwnerComponent;
 import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.level.BlockActress;
+import pw.rxj.iron_quarry.level.BlockPosState;
 import pw.rxj.iron_quarry.machine.MachineConfiguration;
 import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreenHandler;
@@ -229,6 +230,7 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
         boolean allowed = world.mayInteract(ownerPlayer, blockActress.blockPos);
         if(allowed && !blockActress.isLootableWithoutBreakCheck()) {
             allowed = Platform.BLOCK_BREAK.beforeBreak(world, ownerPlayer, blockActress.blockPos, blockActress.blockState, blockActress.blockEntity);
+            if(!allowed) Platform.BLOCK_BREAK.onBreakCanceled(world, ownerPlayer, blockActress.blockPos, blockActress.blockState, blockActress.blockEntity);
         }
 
         if(allowed) {
@@ -238,6 +240,12 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
         }
 
         return allowed;
+    }
+    void afterModify(ServerLevel world, BlockPosState blockPosState, @Nullable BlockEntity blockEntity) {
+        ServerPlayer ownerPlayer = this.getOwnerPlayer(world);
+        if(ownerPlayer == null) return;
+
+        Platform.BLOCK_BREAK.afterBreak(world, ownerPlayer, blockPosState.blockPos, blockPosState.blockState, blockEntity);
     }
     void setBlocked(@Nullable QuarryBlockedDataComponent blocked) {
         if(Objects.equals(this.blocked, blocked)) return;
