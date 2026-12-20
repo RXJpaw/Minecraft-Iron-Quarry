@@ -28,23 +28,34 @@ import pw.rxj.iron_quarry.types.IoState;
 import pw.rxj.iron_quarry.util.ItemUtil;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 @Environment(EnvType.CLIENT)
 public class QuarryModel implements BlockStateModel {
     private static final float CULL_FACE_EPSILON = 0.00001F;
+    private static final TexturePosition FACE_TEXTURE = TexturePosition.of(0, 0, 16, 16);
+    private static final TexturePosition IO_TEXTURE = TexturePosition.of(4, 4, 8, 8);
 
     protected final Material.Baked PARTICLE_SPRITE;
-    protected final Material.Baked QUARRY_SPRITE;
-    protected final Material.Baked IO_SPRITE;
+    protected final Map<Face, Material.Baked> FACE_SPRITES = new EnumMap<>(Face.class);
+    protected final Map<Face, Material.Baked> OPEN_FACE_SPRITES = new EnumMap<>(Face.class);
+    protected final Map<IoState, Material.Baked> IO_SPRITES = new EnumMap<>(IoState.class);
 
     protected QuarryModel(QuarryBlock quarryBlock, ModelBaker baker) {
         MaterialBaker materialBaker = baker.materials();
         ModelDebugName modelSource = () -> BuiltInRegistries.BLOCK.getKey(quarryBlock).toString();
 
         this.PARTICLE_SPRITE = bakeSprite(materialBaker, ZSprites.Quarry.particlesOf(quarryBlock), modelSource);
-        this.QUARRY_SPRITE = bakeSprite(materialBaker, ZSprites.Quarry.blockOf(quarryBlock), modelSource);
-        this.IO_SPRITE = bakeSprite(materialBaker, ZSprites.Quarry.IO_STATES, modelSource);
+
+        for(Face face : Face.values()) {
+            this.FACE_SPRITES.put(face, bakeSprite(materialBaker, ZSprites.Quarry.faceOf(quarryBlock, face, false), modelSource));
+            this.OPEN_FACE_SPRITES.put(face, bakeSprite(materialBaker, ZSprites.Quarry.faceOf(quarryBlock, face, true), modelSource));
+        }
+        for(IoState ioState : IoState.values()) {
+            this.IO_SPRITES.put(ioState, bakeSprite(materialBaker, ZSprites.Quarry.ioStateOf(ioState), modelSource));
+        }
     }
 
     public static QuarryModel bake(QuarryBlock quarryBlock, ModelBaker baker) {
@@ -99,16 +110,16 @@ public class QuarryModel implements BlockStateModel {
 
             boolean isOpen = !configuration.getIoState(face).equals(IoState.BLOCKED);
 
-            quads.add(Quad.of(direction, 0.0F, 0.0F, 1.0F, 1.0F, 0.0F, QuarryBlock.getTexturePosition(face, isOpen), QUARRY_SPRITE, -1));
+            quads.add(Quad.of(direction, 0.0F, 0.0F, 1.0F, 1.0F, 0.0F, FACE_TEXTURE, (isOpen ? OPEN_FACE_SPRITES : FACE_SPRITES).get(face), -1));
 
             if(!isOpen) continue;
 
-            quads.add(Quad.of(direction, 0.25F, 0.25F, 0.75F, 0.75F, 0.0F, configuration.getIoState(face).getTexturePosition(), IO_SPRITE, -1));
+            quads.add(Quad.of(direction, 0.25F, 0.25F, 0.75F, 0.75F, 0.0F, IO_TEXTURE, IO_SPRITES.get(configuration.getIoState(face)), -1));
 
             if(!withBacking) continue;
 
             // black backing so sodium's UV inset doesn't reveal the world around the IO overlay
-            quads.add(Quad.of(direction, 0.0F, 0.0F, 1.0F, 1.0F, 0.0625F, configuration.getIoState(face).getTexturePosition(), IO_SPRITE, 0xFF000000));
+            quads.add(Quad.of(direction, 0.0F, 0.0F, 1.0F, 1.0F, 0.0625F, IO_TEXTURE, IO_SPRITES.get(configuration.getIoState(face)), 0xFF000000));
         }
 
         return quads;
@@ -140,7 +151,7 @@ public class QuarryModel implements BlockStateModel {
             this.color = color;
 
             this.computePositions();
-            this.computeUVs(256);
+            this.computeUVs(16);
         }
         public static Quad of(Direction direction, float left, float bottom, float right, float top, float depth, TexturePosition texturePosition, Material.Baked material, int color) {
             return new Quad(direction, left, bottom, right, top, depth, texturePosition, material, color);
@@ -223,10 +234,10 @@ public class QuarryModel implements BlockStateModel {
         private Transparency computeTransparency() {
             if(this.material.forceTranslucent()) return Transparency.TRANSLUCENT;
 
-            float minU = (float) this.texturePosition.u / 256;
-            float minV = (float) this.texturePosition.v / 256;
-            float maxU = (float) (this.texturePosition.u + this.texturePosition.width) / 256;
-            float maxV = (float) (this.texturePosition.v + this.texturePosition.height) / 256;
+            float minU = (float) this.texturePosition.u / 16;
+            float minV = (float) this.texturePosition.v / 16;
+            float maxU = (float) (this.texturePosition.u + this.texturePosition.width) / 16;
+            float maxV = (float) (this.texturePosition.v + this.texturePosition.height) / 16;
 
             return this.material.sprite().contents().computeTransparency(minU, minV, maxU, maxV);
         }

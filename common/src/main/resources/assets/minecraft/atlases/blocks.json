@@ -1,0 +1,606 @@
+{
+    "sources": [
+        {
+            "type": "minecraft:unstitch",
+            "resource": "iron_quarry:block_sheet/copper_quarry",
+            "divisor_x": 96,
+            "divisor_y": 96,
+            "regions": [
+                {
+                    "sprite": "iron_quarry:block/copper_quarry/top",
+                    "x": 64,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/copper_quarry/left",
+                    "x": 48,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/copper_quarry/front",
+                    "x": 64,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/copper_quarry/right",
+                    "x": 80,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/copper_quarry/bottom",
+                    "x": 64,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/copper_quarry/back",
+                    "x": 80,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/copper_quarry/top_open",
+                    "x": 16,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/copper_quarry/left_open",
+                    "x": 0,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/copper_quarry/front_open",
+                    "x": 16,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/copper_quarry/right_open",
+                    "x": 32,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/copper_quarry/bottom_open",
+                    "x": 16,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/copper_quarry/back_open",
+                    "x": 32,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                }
+            ]
+        },
+        {
+            "type": "minecraft:unstitch",
+            "resource": "iron_quarry:block_sheet/iron_quarry",
+            "divisor_x": 96,
+            "divisor_y": 96,
+            "regions": [
+                {
+                    "sprite": "iron_quarry:block/iron_quarry/top",
+                    "x": 64,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/iron_quarry/left",
+                    "x": 48,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/iron_quarry/front",
+                    "x": 64,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/iron_quarry/right",
+                    "x": 80,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/iron_quarry/bottom",
+                    "x": 64,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/iron_quarry/back",
+                    "x": 80,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/iron_quarry/top_open",
+                    "x": 16,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/iron_quarry/left_open",
+                    "x": 0,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/iron_quarry/front_open",
+                    "x": 16,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/iron_quarry/right_open",
+                    "x": 32,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/iron_quarry/bottom_open",
+                    "x": 16,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/iron_quarry/back_open",
+                    "x": 32,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                }
+            ]
+        },
+        {
+            "type": "minecraft:unstitch",
+            "resource": "iron_quarry:block_sheet/gold_quarry",
+            "divisor_x": 96,
+            "divisor_y": 96,
+            "regions": [
+                {
+                    "sprite": "iron_quarry:block/gold_quarry/top",
+                    "x": 64,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/gold_quarry/left",
+                    "x": 48,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/gold_quarry/front",
+                    "x": 64,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/gold_quarry/right",
+                    "x": 80,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/gold_quarry/bottom",
+                    "x": 64,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/gold_quarry/back",
+                    "x": 80,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/gold_quarry/top_open",
+                    "x": 16,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/gold_quarry/left_open",
+                    "x": 0,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/gold_quarry/front_open",
+                    "x": 16,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/gold_quarry/right_open",
+                    "x": 32,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/gold_quarry/bottom_open",
+                    "x": 16,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/gold_quarry/back_open",
+                    "x": 32,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                }
+            ]
+        },
+        {
+            "type": "minecraft:unstitch",
+            "resource": "iron_quarry:block_sheet/diamond_quarry",
+            "divisor_x": 96,
+            "divisor_y": 96,
+            "regions": [
+                {
+                    "sprite": "iron_quarry:block/diamond_quarry/top",
+                    "x": 64,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/diamond_quarry/left",
+                    "x": 48,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/diamond_quarry/front",
+                    "x": 64,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/diamond_quarry/right",
+                    "x": 80,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/diamond_quarry/bottom",
+                    "x": 64,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/diamond_quarry/back",
+                    "x": 80,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/diamond_quarry/top_open",
+                    "x": 16,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/diamond_quarry/left_open",
+                    "x": 0,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/diamond_quarry/front_open",
+                    "x": 16,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/diamond_quarry/right_open",
+                    "x": 32,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/diamond_quarry/bottom_open",
+                    "x": 16,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/diamond_quarry/back_open",
+                    "x": 32,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                }
+            ]
+        },
+        {
+            "type": "minecraft:unstitch",
+            "resource": "iron_quarry:block_sheet/netherite_quarry",
+            "divisor_x": 96,
+            "divisor_y": 96,
+            "regions": [
+                {
+                    "sprite": "iron_quarry:block/netherite_quarry/top",
+                    "x": 64,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/netherite_quarry/left",
+                    "x": 48,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/netherite_quarry/front",
+                    "x": 64,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/netherite_quarry/right",
+                    "x": 80,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/netherite_quarry/bottom",
+                    "x": 64,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/netherite_quarry/back",
+                    "x": 80,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/netherite_quarry/top_open",
+                    "x": 16,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/netherite_quarry/left_open",
+                    "x": 0,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/netherite_quarry/front_open",
+                    "x": 16,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/netherite_quarry/right_open",
+                    "x": 32,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/netherite_quarry/bottom_open",
+                    "x": 16,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/netherite_quarry/back_open",
+                    "x": 32,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                }
+            ]
+        },
+        {
+            "type": "minecraft:unstitch",
+            "resource": "iron_quarry:block_sheet/nether_star_quarry",
+            "divisor_x": 96,
+            "divisor_y": 96,
+            "regions": [
+                {
+                    "sprite": "iron_quarry:block/nether_star_quarry/top",
+                    "x": 64,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/nether_star_quarry/left",
+                    "x": 48,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/nether_star_quarry/front",
+                    "x": 64,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/nether_star_quarry/right",
+                    "x": 80,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/nether_star_quarry/bottom",
+                    "x": 64,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/nether_star_quarry/back",
+                    "x": 80,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/nether_star_quarry/top_open",
+                    "x": 16,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/nether_star_quarry/left_open",
+                    "x": 0,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/nether_star_quarry/front_open",
+                    "x": 16,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/nether_star_quarry/right_open",
+                    "x": 32,
+                    "y": 16,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/nether_star_quarry/bottom_open",
+                    "x": 16,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/nether_star_quarry/back_open",
+                    "x": 32,
+                    "y": 32,
+                    "width": 16,
+                    "height": 16
+                }
+            ]
+        },
+        {
+            "type": "minecraft:unstitch",
+            "resource": "iron_quarry:block_sheet/io_states",
+            "divisor_x": 96,
+            "divisor_y": 96,
+            "regions": [
+                {
+                    "sprite": "iron_quarry:block/io_states/blocked",
+                    "x": 0,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/io_states/orange",
+                    "x": 16,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/io_states/blue",
+                    "x": 32,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/io_states/green",
+                    "x": 48,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/io_states/purple",
+                    "x": 64,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                },
+                {
+                    "sprite": "iron_quarry:block/io_states/red",
+                    "x": 80,
+                    "y": 0,
+                    "width": 16,
+                    "height": 16
+                }
+            ]
+        }
+    ]
+}

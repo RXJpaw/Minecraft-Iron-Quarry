@@ -1,7 +1,5 @@
 package pw.rxj.iron_quarry.types;
 
-import pw.rxj.iron_quarry.render.TexturePosition;
-
 import java.util.List;
 
 public enum IoState {
@@ -49,9 +47,5 @@ public enum IoState {
     }
     public static IoState from(int id){
         return id >= 0 && id < ALL.size() ? ALL.get(id) : null;
-    }
-
-    public TexturePosition getTexturePosition() {
-        return TexturePosition.of(this.id * 8, 0, 8, 8);
     }
 }

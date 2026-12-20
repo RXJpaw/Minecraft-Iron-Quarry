@@ -20,6 +20,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -118,6 +119,9 @@ public class RenderUtil {
     }
     public static void drawSprite(GuiGraphicsExtractor context, Identifier sprite, int x, int y, int width, int height) {
         context.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, width, height);
+    }
+    public static void drawSprite(GuiGraphicsExtractor context, SpriteId spriteId, int x, int y, int width, int height) {
+        context.blitSprite(RenderPipelines.GUI_TEXTURED, Minecraft.getInstance().getAtlasManager().get(spriteId), x, y, width, height);
     }
     public static void fill(GuiGraphicsExtractor context, int x, int y, int width, int height, int color) {
         context.fill(RenderPipelines.GUI, x, y, x + width, y + height, color);

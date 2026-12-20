@@ -1,10 +1,7 @@
 package pw.rxj.iron_quarry.render;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import pw.rxj.iron_quarry.Main;
-import pw.rxj.iron_quarry.block.QuarryBlock;
-import pw.rxj.iron_quarry.block.ZBlocks;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -21,11 +18,6 @@ public class ZTextures {
         public static final Identifier IO_TAB = of("textures/gui/options_configuration.png");
         public static final Identifier AUGMENT_TAB = of("textures/gui/augmentation_configuration.png");
         public static final Identifier EXPANSION_TAB = of("textures/gui/expansion_configuration.png");
-        public static final Identifier IO_STATES = of("textures/block/options_io.png");
-
-        public static Identifier blockOf(QuarryBlock quarryBlock) {
-            return BuiltInRegistries.BLOCK.getKey(quarryBlock).withPath(path -> "textures/block/" + path + ".png");
-        }
     }
 
     public static class VoidFilter {
@@ -52,13 +44,10 @@ public class ZTextures {
                 Quarry.IO_TAB,
                 Quarry.AUGMENT_TAB,
                 Quarry.EXPANSION_TAB,
-                Quarry.IO_STATES,
                 VoidFilter.BACKGROUND,
                 Monitor.OVERLAY,
                 Blueprint.MARKERS,
                 Tooltip.SLOTS
         ).forEach(action);
-
-        ZBlocks.getQuarryBlocks().forEach(quarryBlock -> action.accept(Quarry.blockOf(quarryBlock)));
     }
 }

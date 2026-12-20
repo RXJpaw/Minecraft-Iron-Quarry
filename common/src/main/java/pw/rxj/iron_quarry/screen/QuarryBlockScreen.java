@@ -24,7 +24,6 @@ import pw.rxj.iron_quarry.machine.MachineConfiguration;
 import pw.rxj.iron_quarry.machine.MachineUpgradesUtil;
 import pw.rxj.iron_quarry.machine.MachineWarningsUtil;
 import pw.rxj.iron_quarry.render.RenderUtil;
-import pw.rxj.iron_quarry.render.TexturePosition;
 import pw.rxj.iron_quarry.render.ZSprites;
 import pw.rxj.iron_quarry.render.ZTextures;
 import pw.rxj.iron_quarry.storage.ComplexEnergyContainer;
@@ -288,33 +287,19 @@ public class QuarryBlockScreen extends AbstractContainerScreen<QuarryBlockScreen
                 context.text(this.font, ReadableString.translatable("screen.iron_quarry.quarry_block.title.configuration"), ioConfigX + 20, ioConfigY + 7, 0xFFFFFFFF);
             });
 
-            IO_OPTIONS.forEach(ioOption -> {
+            RenderUtil.runScissored(context, ioConfigX, ioConfigY, ioConfigWidth, ioConfigHeight, () -> IO_OPTIONS.forEach(ioOption -> {
                 int bgX = ioOption.bgX;
                 int bgY = ioOption.bgY;
                 Face face = ioOption.frontFace;
                 IoState ioState = MachineConfiguration.getIoState(face);
-                TexturePosition bgTexture = QuarryBlock.getTexturePosition(face, ioState != IoState.BLOCKED);
-                TexturePosition ioTexture = ioState.getTexturePosition();
 
-                if(ioConfigWidth >= bgX && ioConfigHeight >= bgY){
-                    RenderUtil.drawTexture(context, ZTextures.Quarry.blockOf(block),
-                            ioConfigX + bgX, ioConfigY + bgY,
-                            bgTexture.u, bgTexture.v,
-                            Math.min(bgTexture.width, ioConfigWidth - bgX), Math.min(bgTexture.height, ioConfigHeight - bgY));
-                }
+                RenderUtil.drawSprite(context, ZSprites.Quarry.faceOf(block, face, ioState != IoState.BLOCKED), ioConfigX + bgX, ioConfigY + bgY, 16, 16);
+                RenderUtil.drawSprite(context, ZSprites.Quarry.ioStateOf(ioState), ioConfigX + bgX, ioConfigY + bgY, 16, 16);
 
-                if(ioConfigWidth >= bgX + 4 && ioConfigHeight >= bgY + 4){
-                    RenderUtil.drawTexture(context, ZTextures.Quarry.IO_STATES,
-                            ioConfigX + bgX + 4, ioConfigY + bgY + 4,
-                            ioTexture.u, ioTexture.v,
-                            Math.min(ioTexture.width, ioConfigWidth - (bgX + 4)), Math.min(ioTexture.height, ioConfigHeight - (bgY + 4)));
-
-                }
-
-                if(TrackableZone.isMouseOver(ioConfigX + bgX, ioConfigY + bgY, bgTexture.width, bgTexture.height, mouseX, mouseY)) {
+                if(TrackableZone.isMouseOver(ioConfigX + bgX, ioConfigY + bgY, 16, 16, mouseX, mouseY)) {
                     drawIoHighlight(context, ioConfigX + bgX, ioConfigY + bgY);
                 }
-            });
+            }));
 
         } else {
             RenderUtil.drawTexture(context, ZTextures.Quarry.TAB_ICONS, ioConfigZone.x, ioConfigZone.y, 0, 0, 22, 22);

@@ -6,6 +6,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.block.QuarryBlock;
+import pw.rxj.iron_quarry.types.Face;
+import pw.rxj.iron_quarry.types.IoState;
 
 public class ZSprites {
     private static Identifier of(String path) {
@@ -16,13 +18,14 @@ public class ZSprites {
     }
 
     public static class Quarry {
-        public static final SpriteId IO_STATES = new SpriteId(TextureAtlas.LOCATION_BLOCKS, of("block/options_io"));
-
-        public static SpriteId blockOf(QuarryBlock quarryBlock) {
-            return new SpriteId(TextureAtlas.LOCATION_BLOCKS, BuiltInRegistries.BLOCK.getKey(quarryBlock).withPrefix("block/"));
+        public static SpriteId faceOf(QuarryBlock quarryBlock, Face face, boolean open) {
+            return new SpriteId(TextureAtlas.LOCATION_BLOCKS, BuiltInRegistries.BLOCK.getKey(quarryBlock).withPath(path -> "block/" + path + "/" + face.getName() + (open ? "_open" : "")));
         }
         public static SpriteId particlesOf(QuarryBlock quarryBlock) {
-            return new SpriteId(TextureAtlas.LOCATION_BLOCKS, BuiltInRegistries.BLOCK.getKey(quarryBlock).withPath(path -> "block/" + path + "_particles"));
+            return faceOf(quarryBlock, Face.BACK, false);
+        }
+        public static SpriteId ioStateOf(IoState ioState) {
+            return new SpriteId(TextureAtlas.LOCATION_BLOCKS, of("block/io_states/" + ioState.getName()));
         }
     }
 

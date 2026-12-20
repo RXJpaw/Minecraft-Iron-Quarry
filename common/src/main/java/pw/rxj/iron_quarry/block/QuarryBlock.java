@@ -47,7 +47,6 @@ import pw.rxj.iron_quarry.level.BlockActress;
 import pw.rxj.iron_quarry.machine.MachineConfiguration;
 import pw.rxj.iron_quarry.machine.MachineUpgradesUtil;
 import pw.rxj.iron_quarry.platform.Platform;
-import pw.rxj.iron_quarry.render.TexturePosition;
 import pw.rxj.iron_quarry.resource.config.server.QuarryStatsConfig;
 import pw.rxj.iron_quarry.storage.ComplexInventory;
 import pw.rxj.iron_quarry.storage.QuarryInventory;
@@ -295,19 +294,6 @@ public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, IT
         return this.defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
     }
 
-    public static TexturePosition getTexturePosition(Face face, boolean open) {
-        return switch (face) {
-            case TOP -> getCell(1, 0, open);
-            case LEFT -> getCell(0, 1, open);
-            case FRONT -> getCell(1, 1, open);
-            case RIGHT -> getCell(2, 1, open);
-            case BOTTOM -> getCell(1, 2, open);
-            case BACK -> getCell(2, 2, open);
-        };
-    }
-    private static TexturePosition getCell(int column, int row, boolean open) {
-        return TexturePosition.of((open ? column : column + 3) * 16, row * 16, 16, 16);
-    }
 
     @Override
     protected @Nullable MenuProvider getMenuProvider(BlockState state, Level world, BlockPos pos) {
