@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ModelDebugName;
+import net.minecraft.client.resources.model.cuboid.CuboidFace;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.sprite.MaterialBaker;
@@ -21,7 +22,6 @@ import pw.rxj.iron_quarry.block.QuarryBlock;
 import pw.rxj.iron_quarry.machine.MachineConfiguration;
 import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.render.RenderUtil;
-import pw.rxj.iron_quarry.render.TexturePosition;
 import pw.rxj.iron_quarry.render.ZSprites;
 import pw.rxj.iron_quarry.types.Face;
 import pw.rxj.iron_quarry.types.IoState;
@@ -35,8 +35,8 @@ import java.util.Map;
 @Environment(EnvType.CLIENT)
 public class QuarryModel implements BlockStateModel {
     private static final float CULL_FACE_EPSILON = 0.00001F;
-    private static final TexturePosition FACE_TEXTURE = TexturePosition.of(0, 0, 16, 16);
-    private static final TexturePosition IO_TEXTURE = TexturePosition.of(4, 4, 8, 8);
+    private static final CuboidFace.UVs FACE_UVS = new CuboidFace.UVs(0.0F, 0.0F, 16.0F, 16.0F);
+    private static final CuboidFace.UVs IO_UVS = new CuboidFace.UVs(4.0F, 4.0F, 12.0F, 12.0F);
 
     protected final Material.Baked PARTICLE_SPRITE;
     protected final Map<Face, Material.Baked> FACE_SPRITES = new EnumMap<>(Face.class);
@@ -110,16 +110,16 @@ public class QuarryModel implements BlockStateModel {
 
             boolean isOpen = !configuration.getIoState(face).equals(IoState.BLOCKED);
 
-            quads.add(Quad.of(direction, 0.0F, 0.0F, 1.0F, 1.0F, 0.0F, FACE_TEXTURE, (isOpen ? OPEN_FACE_SPRITES : FACE_SPRITES).get(face), -1));
+            quads.add(Quad.of(direction, 0.0F, 0.0F, 1.0F, 1.0F, 0.0F, FACE_UVS, (isOpen ? OPEN_FACE_SPRITES : FACE_SPRITES).get(face), -1));
 
             if(!isOpen) continue;
 
-            quads.add(Quad.of(direction, 0.25F, 0.25F, 0.75F, 0.75F, 0.0F, IO_TEXTURE, IO_SPRITES.get(configuration.getIoState(face)), -1));
+            quads.add(Quad.of(direction, 0.25F, 0.25F, 0.75F, 0.75F, 0.0F, IO_UVS, IO_SPRITES.get(configuration.getIoState(face)), -1));
 
             if(!withBacking) continue;
 
             // black backing so sodium's UV inset doesn't reveal the world around the IO overlay
-            quads.add(Quad.of(direction, 0.0F, 0.0F, 1.0F, 1.0F, 0.0625F, IO_TEXTURE, IO_SPRITES.get(configuration.getIoState(face)), 0xFF000000));
+            quads.add(Quad.of(direction, 0.0F, 0.0F, 1.0F, 1.0F, 0.0625F, IO_UVS, IO_SPRITES.get(configuration.getIoState(face)), 0xFF000000));
         }
 
         return quads;
@@ -132,29 +132,29 @@ public class QuarryModel implements BlockStateModel {
         public final float right;
         public final float top;
         public final float depth;
-        public final TexturePosition texturePosition;
         public final Material.Baked material;
         public final int color;
+        private final CuboidFace.UVs uvs;
         private final Vector3f[] positions = new Vector3f[4];
         private final float[] us = new float[4];
         private final float[] vs = new float[4];
 
-        private Quad(Direction direction, float left, float bottom, float right, float top, float depth, TexturePosition texturePosition, Material.Baked material, int color) {
+        private Quad(Direction direction, float left, float bottom, float right, float top, float depth, CuboidFace.UVs uvs, Material.Baked material, int color) {
             this.direction = direction;
             this.left = left;
             this.bottom = bottom;
             this.right = right;
             this.top = top;
             this.depth = depth;
-            this.texturePosition = texturePosition;
             this.material = material;
             this.color = color;
+            this.uvs = new CuboidFace.UVs(uvs.minU() / 16.0F, uvs.minV() / 16.0F, uvs.maxU() / 16.0F, uvs.maxV() / 16.0F);
 
             this.computePositions();
-            this.computeUVs(16);
+            this.computeUVs();
         }
-        public static Quad of(Direction direction, float left, float bottom, float right, float top, float depth, TexturePosition texturePosition, Material.Baked material, int color) {
-            return new Quad(direction, left, bottom, right, top, depth, texturePosition, material, color);
+        public static Quad of(Direction direction, float left, float bottom, float right, float top, float depth, CuboidFace.UVs uvs, Material.Baked material, int color) {
+            return new Quad(direction, left, bottom, right, top, depth, uvs, material, color);
         }
 
         private void computePositions() {
@@ -203,16 +203,11 @@ public class QuarryModel implements BlockStateModel {
                 }
             }
         }
-        private void computeUVs(int spriteSize) {
-            float minU = (float) this.texturePosition.u / spriteSize;
-            float minV = (float) this.texturePosition.v / spriteSize;
-            float maxU = (float) (this.texturePosition.u + this.texturePosition.width) / spriteSize;
-            float maxV = (float) (this.texturePosition.v + this.texturePosition.height) / spriteSize;
-
-            this.setUV(0, minU, minV); //top left
-            this.setUV(1, minU, maxV); //bottom left
-            this.setUV(2, maxU, maxV); //bottom right
-            this.setUV(3, maxU, minV); //top right
+        private void computeUVs() {
+            this.setUV(0, this.uvs.minU(), this.uvs.minV()); //top left
+            this.setUV(1, this.uvs.minU(), this.uvs.maxV()); //bottom left
+            this.setUV(2, this.uvs.maxU(), this.uvs.maxV()); //bottom right
+            this.setUV(3, this.uvs.maxU(), this.uvs.minV()); //top right
         }
         private void setUV(int vertex, float u, float v) {
             this.us[vertex] = this.material.sprite().getU(u);
@@ -234,12 +229,7 @@ public class QuarryModel implements BlockStateModel {
         private Transparency computeTransparency() {
             if(this.material.forceTranslucent()) return Transparency.TRANSLUCENT;
 
-            float minU = (float) this.texturePosition.u / 16;
-            float minV = (float) this.texturePosition.v / 16;
-            float maxU = (float) (this.texturePosition.u + this.texturePosition.width) / 16;
-            float maxV = (float) (this.texturePosition.v + this.texturePosition.height) / 16;
-
-            return this.material.sprite().contents().computeTransparency(minU, minV, maxU, maxV);
+            return this.material.sprite().contents().computeTransparency(this.uvs.minU(), this.uvs.minV(), this.uvs.maxU(), this.uvs.maxV());
         }
 
         @Override
