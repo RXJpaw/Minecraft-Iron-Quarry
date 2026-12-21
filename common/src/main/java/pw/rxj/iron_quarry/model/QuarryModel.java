@@ -34,9 +34,9 @@ import java.util.Map;
 
 @Environment(EnvType.CLIENT)
 public class QuarryModel implements BlockStateModel {
-    private static final float CULL_FACE_EPSILON = 0.00001F;
     private static final CuboidFace.UVs FACE_UVS = new CuboidFace.UVs(0.0F, 0.0F, 16.0F, 16.0F);
     private static final CuboidFace.UVs IO_UVS = new CuboidFace.UVs(4.0F, 4.0F, 12.0F, 12.0F);
+    private static final List<CuboidFace.UVs> FRAME_UVS = frameAround(IO_UVS);
 
     protected final Material.Baked PARTICLE_SPRITE;
     protected final Map<Face, Material.Baked> FACE_SPRITES = new EnumMap<>(Face.class);
@@ -66,11 +66,27 @@ public class QuarryModel implements BlockStateModel {
         return materialBaker.get(new Material(spriteId.texture()), modelSource);
     }
 
+    private static List<CuboidFace.UVs> frameAround(CuboidFace.UVs hole) {
+        float[] us = { FACE_UVS.minU(), hole.minU(), hole.maxU(), FACE_UVS.maxU() };
+        float[] vs = { FACE_UVS.minV(), hole.minV(), hole.maxV(), FACE_UVS.maxV() };
+        List<CuboidFace.UVs> frame = new ArrayList<>();
+
+        for(int row = 0; row < 3; row++) {
+            for(int column = 0; column < 3; column++) {
+                if(row == 1 && column == 1) continue;
+
+                frame.add(new CuboidFace.UVs(us[column], vs[row], us[column + 1], vs[row + 1]));
+            }
+        }
+
+        return List.copyOf(frame);
+    }
+
     public List<BakedQuad> getItemQuads(ItemStack stack) {
         List<BakedQuad> quads = new ArrayList<>();
 
         if(ItemUtil.getBlockOrItem(stack) instanceof QuarryBlock quarryBlock) {
-            this.getQuads(Direction.NORTH, quarryBlock.getMachineConfiguration(stack), true).forEach(quad -> quads.add(quad.toBakedQuad()));
+            this.getQuads(Direction.NORTH, quarryBlock.getMachineConfiguration(stack)).forEach(quad -> quads.add(quad.toBakedQuad()));
         }
 
         return quads;
@@ -80,7 +96,7 @@ public class QuarryModel implements BlockStateModel {
         List<RenderUtil.PreviewQuad> quads = new ArrayList<>();
 
         if(ItemUtil.getBlockOrItem(stack) instanceof QuarryBlock quarryBlock) {
-            quads.addAll(this.getQuads(frontDirection, quarryBlock.getMachineConfiguration(stack), false));
+            quads.addAll(this.getQuads(frontDirection, quarryBlock.getMachineConfiguration(stack)));
         }
 
         return quads;
@@ -101,25 +117,24 @@ public class QuarryModel implements BlockStateModel {
         return 0;
     }
 
-    protected List<Quad> getQuads(Direction frontDirection, MachineConfiguration configuration, boolean withBacking){
+    protected List<Quad> getQuads(Direction frontDirection, MachineConfiguration configuration){
         List<Quad> quads = new ArrayList<>();
 
         for(Direction direction : Direction.values()) {
             Face face = Face.from(direction, frontDirection);
             if(face == null) continue;
 
-            boolean isOpen = !configuration.getIoState(face).equals(IoState.BLOCKED);
+            IoState ioState = configuration.getIoState(face);
 
-            quads.add(Quad.of(direction, 0.0F, 0.0F, 1.0F, 1.0F, 0.0F, FACE_UVS, (isOpen ? OPEN_FACE_SPRITES : FACE_SPRITES).get(face), -1));
+            if(ioState == IoState.BLOCKED) {
+                quads.add(Quad.of(direction, FACE_UVS, FACE_SPRITES.get(face)));
+                continue;
+            }
 
-            if(!isOpen) continue;
-
-            quads.add(Quad.of(direction, 0.25F, 0.25F, 0.75F, 0.75F, 0.0F, IO_UVS, IO_SPRITES.get(configuration.getIoState(face)), -1));
-
-            if(!withBacking) continue;
-
-            // black backing so sodium's UV inset doesn't reveal the world around the IO overlay
-            quads.add(Quad.of(direction, 0.0F, 0.0F, 1.0F, 1.0F, 0.0625F, IO_UVS, IO_SPRITES.get(configuration.getIoState(face)), 0xFF000000));
+            for(CuboidFace.UVs frameUvs : FRAME_UVS) {
+                quads.add(Quad.of(direction, frameUvs, OPEN_FACE_SPRITES.get(face)));
+            }
+            quads.add(Quad.of(direction, IO_UVS, IO_SPRITES.get(ioState)));
         }
 
         return quads;
@@ -127,42 +142,30 @@ public class QuarryModel implements BlockStateModel {
 
     public static class Quad implements RenderUtil.PreviewQuad {
         public final Direction direction;
-        public final float left;
-        public final float bottom;
-        public final float right;
-        public final float top;
-        public final float depth;
         public final Material.Baked material;
-        public final int color;
         private final CuboidFace.UVs uvs;
         private final Vector3f[] positions = new Vector3f[4];
         private final float[] us = new float[4];
         private final float[] vs = new float[4];
 
-        private Quad(Direction direction, float left, float bottom, float right, float top, float depth, CuboidFace.UVs uvs, Material.Baked material, int color) {
+        private Quad(Direction direction, CuboidFace.UVs uvs, Material.Baked material) {
             this.direction = direction;
-            this.left = left;
-            this.bottom = bottom;
-            this.right = right;
-            this.top = top;
-            this.depth = depth;
             this.material = material;
-            this.color = color;
             this.uvs = new CuboidFace.UVs(uvs.minU() / 16.0F, uvs.minV() / 16.0F, uvs.maxU() / 16.0F, uvs.maxV() / 16.0F);
 
             this.computePositions();
             this.computeUVs();
         }
-        public static Quad of(Direction direction, float left, float bottom, float right, float top, float depth, CuboidFace.UVs uvs, Material.Baked material, int color) {
-            return new Quad(direction, left, bottom, right, top, depth, uvs, material, color);
+        public static Quad of(Direction direction, CuboidFace.UVs uvs, Material.Baked material) {
+            return new Quad(direction, uvs, material);
         }
 
         private void computePositions() {
-            float left = this.left;
-            float bottom = this.bottom;
-            float right = this.right;
-            float top = this.top;
-            float depth = Math.abs(this.depth) < CULL_FACE_EPSILON ? 0.0F : this.depth;
+            float left = this.uvs.minU();
+            float bottom = 1.0F - this.uvs.maxV();
+            float right = this.uvs.maxU();
+            float top = 1.0F - this.uvs.minV();
+            float depth = 0.0F;
 
             switch (this.direction) {
                 case UP, DOWN -> {
@@ -254,7 +257,7 @@ public class QuarryModel implements BlockStateModel {
         }
         @Override
         public int color(int vertex) {
-            return this.color;
+            return -1;
         }
         @Override
         public boolean diffuseShade() {

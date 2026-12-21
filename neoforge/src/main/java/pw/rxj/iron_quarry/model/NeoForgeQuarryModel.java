@@ -18,7 +18,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
-import net.neoforged.neoforge.client.model.quad.BakedColors;
+
 import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.block.QuarryBlock;
@@ -47,12 +47,12 @@ public class NeoForgeQuarryModel extends QuarryModel {
 
         Direction frontDirection = state.getOptionalValue(QuarryBlock.FACING).orElse(Direction.NORTH);
 
-        parts.add(Part.of(this.getQuads(frontDirection, configuration, true), PARTICLE_SPRITE));
+        parts.add(Part.of(this.getQuads(frontDirection, configuration), PARTICLE_SPRITE));
     }
 
     @Override
     public void collectParts(RandomSource random, List<BlockStateModelPart> parts) {
-        parts.add(Part.of(this.getQuads(Direction.NORTH, MachineConfiguration.empty(), true), PARTICLE_SPRITE));
+        parts.add(Part.of(this.getQuads(Direction.NORTH, MachineConfiguration.empty()), PARTICLE_SPRITE));
     }
 
     private static class Part implements BlockStateModelPart {
@@ -63,22 +63,11 @@ public class NeoForgeQuarryModel extends QuarryModel {
             this.particleMaterial = particleMaterial;
 
             for (Quad quad : quads) {
-                this.quadsByCullFace.computeIfAbsent(quad.cullFace(), direction -> new ArrayList<>()).add(toColoredBakedQuad(quad));
+                this.quadsByCullFace.computeIfAbsent(quad.cullFace(), direction -> new ArrayList<>()).add(quad.toBakedQuad());
             }
         }
         public static Part of(List<Quad> quads, Material.Baked particleMaterial) {
             return new Part(quads, particleMaterial);
-        }
-
-        private static BakedQuad toColoredBakedQuad(Quad quad) {
-            BakedQuad bakedQuad = quad.toBakedQuad();
-            if(quad.color == -1) return bakedQuad;
-
-            return new BakedQuad(
-                    bakedQuad.position0(), bakedQuad.position1(), bakedQuad.position2(), bakedQuad.position3(),
-                    bakedQuad.packedUV0(), bakedQuad.packedUV1(), bakedQuad.packedUV2(), bakedQuad.packedUV3(),
-                    bakedQuad.direction(), bakedQuad.materialInfo(), bakedQuad.bakedNormals(), BakedColors.of(quad.color)
-            );
         }
 
         @Override

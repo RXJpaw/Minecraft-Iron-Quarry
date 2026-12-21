@@ -42,10 +42,9 @@ public class FabricQuarryModel extends QuarryModel {
 
         Direction frontDirection = state.getOptionalValue(QuarryBlock.FACING).orElse(Direction.NORTH);
 
-        for (Quad quad : this.getQuads(frontDirection, configuration, true)) {
+        for (Quad quad : this.getQuads(frontDirection, configuration)) {
             emitter.fromBakedQuad(quad.toBakedQuad());
             emitter.cullFace(quad.cullFace());
-            emitter.color(quad.color, quad.color, quad.color, quad.color);
             emitter.emit();
         }
     }
