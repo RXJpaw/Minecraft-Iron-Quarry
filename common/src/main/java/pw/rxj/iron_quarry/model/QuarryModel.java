@@ -141,8 +141,8 @@ public class QuarryModel implements BlockStateModel {
     }
 
     public static class Quad implements RenderUtil.PreviewQuad {
-        public final Direction direction;
-        public final Material.Baked material;
+        private final Direction direction;
+        private final Material.Baked material;
         private final CuboidFace.UVs uvs;
         private final Vector3f[] positions = new Vector3f[4];
         private final float[] us = new float[4];
@@ -153,68 +153,38 @@ public class QuarryModel implements BlockStateModel {
             this.material = material;
             this.uvs = new CuboidFace.UVs(uvs.minU() / 16.0F, uvs.minV() / 16.0F, uvs.maxU() / 16.0F, uvs.maxV() / 16.0F);
 
-            this.computePositions();
-            this.computeUVs();
+            this.computeVertices();
         }
         public static Quad of(Direction direction, CuboidFace.UVs uvs, Material.Baked material) {
             return new Quad(direction, uvs, material);
         }
 
-        private void computePositions() {
-            float left = this.uvs.minU();
-            float bottom = 1.0F - this.uvs.maxV();
-            float right = this.uvs.maxU();
-            float top = 1.0F - this.uvs.minV();
-            float depth = 0.0F;
-
-            switch (this.direction) {
-                case UP, DOWN -> {
-                    if(this.direction == Direction.UP) {
-                        depth = 1.0F - depth;
-                        top = 1.0F - top;
-                        bottom = 1.0F - bottom;
-                    }
-
-                    this.positions[0] = new Vector3f(left, depth, top);
-                    this.positions[1] = new Vector3f(left, depth, bottom);
-                    this.positions[2] = new Vector3f(right, depth, bottom);
-                    this.positions[3] = new Vector3f(right, depth, top);
-                }
-                case EAST, WEST -> {
-                    if(this.direction == Direction.EAST) {
-                        depth = 1.0F - depth;
-                        left = 1.0F - left;
-                        right = 1.0F - right;
-                    }
-
-                    this.positions[0] = new Vector3f(depth, top, left);
-                    this.positions[1] = new Vector3f(depth, bottom, left);
-                    this.positions[2] = new Vector3f(depth, bottom, right);
-                    this.positions[3] = new Vector3f(depth, top, right);
-                }
-                case SOUTH, NORTH -> {
-                    if(this.direction == Direction.SOUTH) {
-                        depth = 1.0F - depth;
-                        left = 1.0F - left;
-                        right = 1.0F - right;
-                    }
-
-                    this.positions[0] = new Vector3f(1.0F - left, top, depth);
-                    this.positions[1] = new Vector3f(1.0F - left, bottom, depth);
-                    this.positions[2] = new Vector3f(1.0F - right, bottom, depth);
-                    this.positions[3] = new Vector3f(1.0F - right, top, depth);
-                }
-            }
+        private void computeVertices() {
+            this.setVertex(0, this.uvs.minU(), this.uvs.minV()); //top left
+            this.setVertex(1, this.uvs.minU(), this.uvs.maxV()); //bottom left
+            this.setVertex(2, this.uvs.maxU(), this.uvs.maxV()); //bottom right
+            this.setVertex(3, this.uvs.maxU(), this.uvs.minV()); //top right
         }
-        private void computeUVs() {
-            this.setUV(0, this.uvs.minU(), this.uvs.minV()); //top left
-            this.setUV(1, this.uvs.minU(), this.uvs.maxV()); //bottom left
-            this.setUV(2, this.uvs.maxU(), this.uvs.maxV()); //bottom right
-            this.setUV(3, this.uvs.maxU(), this.uvs.minV()); //top right
-        }
-        private void setUV(int vertex, float u, float v) {
+        private void setVertex(int vertex, float u, float v) {
+            this.positions[vertex] = this.getPosition(u, v);
             this.us[vertex] = this.material.sprite().getU(u);
             this.vs[vertex] = this.material.sprite().getV(v);
+        }
+        private Vector3f getPosition(float u, float v) {
+            Direction right = switch (this.direction) {
+                case UP, DOWN -> Direction.EAST;
+                default -> this.direction.getCounterClockWise();
+            };
+            Direction down = switch (this.direction) {
+                case UP -> Direction.SOUTH;
+                case DOWN -> Direction.NORTH;
+                default -> Direction.DOWN;
+            };
+
+            return new Vector3f(0.5F)
+                    .fma(0.5F, this.direction.getUnitVec3f())
+                    .fma(u - 0.5F, right.getUnitVec3f())
+                    .fma(v - 0.5F, down.getUnitVec3f());
         }
 
         public Direction cullFace() {
