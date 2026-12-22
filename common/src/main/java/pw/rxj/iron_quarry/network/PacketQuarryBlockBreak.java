@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import pw.rxj.iron_quarry.Main;
+import pw.rxj.iron_quarry.effect.QuarryBreakEffects;
 import pw.rxj.iron_quarry.level.BlockActress;
 import pw.rxj.iron_quarry.level.BlockPosState;
 import pw.rxj.iron_quarry.network.packet.BlockPosStateListPacket;
@@ -53,7 +54,8 @@ public class PacketQuarryBlockBreak extends BlockPosStateListPacket {
     protected void receiveFromServer(BlockPosStateListPacket payload, Minecraft client, LocalPlayer player) {
         if(client.player == null || client.level == null) return;
 
-        List<BlockPosState> visibleBlockPosStates = new ArrayList<>();
+        QuarryBreakEffects.collect(client.level, payload.blockPosStates);
+
         List<BlockPosState> audibleBlockPosStates = new ArrayList<>();
         for (BlockPosState blockPosState : payload.blockPosStates) {
             Vec3 blockPosVec = Vec3.atCenterOf(blockPosState.blockPos);
@@ -61,13 +63,9 @@ public class PacketQuarryBlockBreak extends BlockPosStateListPacket {
             if(distance > QUARRY_EFFECTS_CONFIG.getDistance()) continue;
             if(blockPosState.blockState.isAir()) continue;
 
-            if(!BlockActress.isLiquid(blockPosState.blockState)) visibleBlockPosStates.add(blockPosState);
             if(isAudible(blockPosState, distance)) audibleBlockPosStates.add(blockPosState);
         }
 
-        for (BlockPosState blockPosState : visibleBlockPosStates) {
-            client.level.addDestroyBlockEffect(blockPosState.blockPos, blockPosState.blockState);
-        }
         if(audibleBlockPosStates.isEmpty()) return;
 
         int soundCount = takeSounds(client.level.getGameTime(), client.level.getRandom(), audibleBlockPosStates.size());

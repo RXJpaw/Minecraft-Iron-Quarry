@@ -2,6 +2,7 @@ package pw.rxj.iron_quarry.platform;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
@@ -43,6 +44,8 @@ public class FabricEventBridge {
     @Environment(EnvType.CLIENT)
     public static void registerClient() {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientConnectionCallback.DISCONNECT.invoker().onDisconnect());
+
+        ClientTickEvents.START_CLIENT_TICK.register(client -> ClientTickCallback.START.invoker().onStart(client));
 
         ClientPreAttackCallback.EVENT.register((client, player, clickCount) -> ClientInteractionCallback.PRE_ATTACK.invoker().onPreAttack(player, clickCount));
 

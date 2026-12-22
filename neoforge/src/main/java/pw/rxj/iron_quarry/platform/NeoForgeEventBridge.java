@@ -1,8 +1,10 @@
 package pw.rxj.iron_quarry.platform;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.LootTableLoadEvent;
@@ -53,6 +55,8 @@ public class NeoForgeEventBridge {
 
     public static void registerClient() {
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> ClientConnectionCallback.DISCONNECT.invoker().onDisconnect());
+
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Pre event) -> ClientTickCallback.START.invoker().onStart(Minecraft.getInstance()));
 
         NeoForge.EVENT_BUS.addListener((RenderLevelStageEvent.AfterTranslucentParticles event) -> WorldRenderCallback.END_MAIN.invoker().endMain(event.getLevelRenderState().cameraRenderState, event.getPoseStack()));
     }

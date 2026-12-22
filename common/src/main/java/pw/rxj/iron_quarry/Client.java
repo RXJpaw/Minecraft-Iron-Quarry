@@ -5,6 +5,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.world.item.ItemStack;
 import pw.rxj.iron_quarry.compat.Compat;
 import pw.rxj.iron_quarry.compat.iris.IrisClient;
+import pw.rxj.iron_quarry.effect.QuarryBreakEffects;
 import pw.rxj.iron_quarry.event.ClientInteractionCallback;
 import pw.rxj.iron_quarry.interfaces.IHandledMainHandAttack;
 import pw.rxj.iron_quarry.model.HandledModelPredicateProperty;
@@ -44,6 +45,7 @@ public class Client {
         BlueprintPreviewRenderer.register();
         if(Compat.IRIS_LOADED) IrisClient.register();
         QuarryMonitorOverlayRenderer.register();
+        QuarryBreakEffects.register();
         ResourceReloadListener.register();
         QuarryItemModel.register();
         QuarryMonitorItemModel.register();
