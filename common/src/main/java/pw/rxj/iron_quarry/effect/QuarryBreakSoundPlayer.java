@@ -2,7 +2,6 @@ package pw.rxj.iron_quarry.effect;
 
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -82,8 +81,7 @@ public class QuarryBreakSoundPlayer {
 
     private static void playBreakSound(ClientLevel level, BlockPosState blockPosState) {
         BlockState blockState = blockPosState.blockState;
-        BlockPos blockPos = blockPosState.blockPos;
 
-        level.playLocalSound(blockPos.getX(), blockPos.getY(), blockPos.getZ(), getBreakSound(blockState), SoundSource.BLOCKS, getBreakVolume(blockState), getBreakPitch(blockState), false);
+        level.playLocalSound(blockPosState.blockPos, getBreakSound(blockState), SoundSource.BLOCKS, getBreakVolume(blockState), getBreakPitch(blockState), false);
     }
 }
