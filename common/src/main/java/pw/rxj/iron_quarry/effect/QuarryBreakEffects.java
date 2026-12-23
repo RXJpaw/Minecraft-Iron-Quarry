@@ -52,6 +52,6 @@ public class QuarryBreakEffects {
     }
 
     private static boolean isNearby(BlockPosState blockPosState, LocalPlayer player) {
-        return player.position().distanceTo(Vec3.atCenterOf(blockPosState.blockPos)) <= QUARRY_EFFECTS_CONFIG.getDistance();
+        return player.getEyePosition().distanceTo(Vec3.atCenterOf(blockPosState.blockPos)) <= QUARRY_EFFECTS_CONFIG.getDistance();
     }
 }

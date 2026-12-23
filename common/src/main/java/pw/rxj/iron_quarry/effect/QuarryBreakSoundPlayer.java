@@ -55,7 +55,7 @@ public class QuarryBreakSoundPlayer {
 
     private static boolean isAudible(BlockPosState blockPosState, LocalPlayer player) {
         float volume = getBreakVolume(blockPosState.blockState);
-        double distance = player.position().distanceTo(Vec3.atCenterOf(blockPosState.blockPos));
+        double distance = player.getEyePosition().distanceTo(Vec3.atCenterOf(blockPosState.blockPos));
 
         return volume > 0 && distance <= getBreakSound(blockPosState.blockState).getRange(volume);
     }
