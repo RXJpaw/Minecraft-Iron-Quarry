@@ -66,7 +66,7 @@ public class ReadableString {
     public static Optional<String> from(BlockPos blockPos) {
         if(blockPos == null) return Optional.empty();
 
-        return String.format("%s, %s, %s", blockPos.getX(), blockPos.getY(), blockPos.getZ()).describeConstable();
+        return Optional.of(String.format("%s, %s, %s", blockPos.getX(), blockPos.getY(), blockPos.getZ()));
     }
     public static Optional<Component> textFrom(BlockPos blockPos) {
         return from(blockPos).map(Component::nullToEmpty);
@@ -82,7 +82,7 @@ public class ReadableString {
             readablePath.append(ZUtil.capitalizeFirstLetter(part));
         }
 
-        return readablePath.toString().describeConstable();
+        return Optional.of(readablePath.toString());
     }
     public static Optional<Component> textFrom(Identifier identifier) {
         return from(identifier).map(Component::nullToEmpty);
@@ -93,7 +93,7 @@ public class ReadableString {
 
         Vec3 abs = cuboid.fullblock().abs();
 
-        return String.format("%s × %s × %s", (int) abs.x, (int) abs.y, (int) abs.z).describeConstable();
+        return Optional.of(String.format("%s × %s × %s", (int) abs.x, (int) abs.y, (int) abs.z));
     }
     public static Optional<Component> textFrom(Cuboid cuboid) {
         return from(cuboid).map(Component::nullToEmpty);

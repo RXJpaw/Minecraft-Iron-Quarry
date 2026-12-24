@@ -51,7 +51,7 @@ public class BlockActress {
         @Nullable LevelChunk worldChunk = serverWorld.getChunkSource().getChunkNow(blockPos.getX() >> 4, blockPos.getZ() >> 4);
         if(worldChunk == null) return Optional.empty();
 
-        return bake(serverWorld, worldChunk, blockPos, false, DEFAULT_MAX_UPDATE_DEPTH, DEFAULT_FLAGS).describeConstable();
+        return Optional.of(bake(serverWorld, worldChunk, blockPos, false, DEFAULT_MAX_UPDATE_DEPTH, DEFAULT_FLAGS));
     }
 
     public BlockActress with(boolean trackBlockEntity, int maxUpdateDepth, int flags) {
@@ -109,9 +109,5 @@ public class BlockActress {
 
     public PositionedBlock toPositionedBlock() {
         return PositionedBlock.of(this.blockState, this.blockPos);
-    }
-
-    public Optional<BlockActress> describeConstable() {
-        return Optional.of(this);
     }
 }
