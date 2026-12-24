@@ -53,15 +53,9 @@ public class BlockActress {
 
         return bake(serverWorld, worldChunk, blockPos, false, DEFAULT_MAX_UPDATE_DEPTH, DEFAULT_FLAGS).describeConstable();
     }
-    public static @Nullable BlockActress ofOrNull(ServerLevel serverWorld, BlockPos blockPos){
-        return of(serverWorld, blockPos).orElse(null);
-    }
 
     public BlockActress with(boolean trackBlockEntity, int maxUpdateDepth, int flags) {
         return bake(this.serverWorld, this.worldChunk, this.blockPos, trackBlockEntity, maxUpdateDepth, flags);
-    }
-    public BlockActress copy() {
-        return bake(this.serverWorld, this.worldChunk, this.blockPos, this.trackBlockEntity, this.maxUpdateDepth, this.flags);
     }
 
     private void updateBlockState(BlockState blockState) {
@@ -89,12 +83,6 @@ public class BlockActress {
     }
     public boolean hasBreakEffects() {
         return !this.isLiquidBlock() || BlockStateUtil.isLiquidSource(this.blockState);
-    }
-    public boolean isUnbreakable() {
-        return this.block.defaultDestroyTime() < 0;
-    }
-    public boolean isAir() {
-        return this.blockState.isAir();
     }
 
     public boolean hasKeptBlockEntity() {
