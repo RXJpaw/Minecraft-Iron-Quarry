@@ -7,7 +7,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.event.ClientTickCallback;
-import pw.rxj.iron_quarry.level.BlockActress;
+import pw.rxj.iron_quarry.level.BlockStateUtil;
 import pw.rxj.iron_quarry.level.PositionedBlock;
 import pw.rxj.iron_quarry.resource.config.client.QuarryEffectsConfig;
 
@@ -44,7 +44,7 @@ public class QuarryBreakEffects {
     private static void play(Minecraft client, ClientLevel level, LocalPlayer player) {
         List<PositionedBlock> particleBlocks = collectedBlocksPerQuarry.stream()
                 .flatMap(List::stream)
-                .filter(positionedBlock -> !BlockActress.isLiquid(positionedBlock.state))
+                .filter(positionedBlock -> !BlockStateUtil.isLiquid(positionedBlock.state))
                 .toList();
 
         QuarryBreakParticleSpawner.spawn(client, level, particleBlocks);

@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import pw.rxj.iron_quarry.Main;
-import pw.rxj.iron_quarry.level.BlockActress;
+import pw.rxj.iron_quarry.level.BlockStateUtil;
 import pw.rxj.iron_quarry.level.PositionedBlock;
 import pw.rxj.iron_quarry.resource.config.client.QuarryEffectsConfig;
 import pw.rxj.iron_quarry.util.ZUtil;
@@ -61,20 +61,20 @@ public class QuarryBreakSoundPlayer {
     }
 
     private static SoundEvent getBreakSound(BlockState blockState) {
-        if(BlockActress.isLiquid(blockState)) return blockState.getFluidState().getType().getPickupSound().orElse(SoundEvents.BUCKET_FILL);
+        if(BlockStateUtil.isLiquid(blockState)) return blockState.getFluidState().getType().getPickupSound().orElse(SoundEvents.BUCKET_FILL);
 
         return blockState.getSoundType().getBreakSound();
     }
 
     private static float getBreakVolume(BlockState blockState) {
-        if(BlockActress.isLiquid(blockState)) return QUARRY_EFFECTS_CONFIG.getMiningVolume();
+        if(BlockStateUtil.isLiquid(blockState)) return QUARRY_EFFECTS_CONFIG.getMiningVolume();
 
         SoundType soundType = blockState.getSoundType();
         return ((soundType.getVolume() + 1.0F) / 2.0F) * QUARRY_EFFECTS_CONFIG.getMiningVolume();
     }
 
     private static float getBreakPitch(BlockState blockState) {
-        if(BlockActress.isLiquid(blockState)) return 1.0F;
+        if(BlockStateUtil.isLiquid(blockState)) return 1.0F;
 
         return blockState.getSoundType().getPitch() * 0.8F;
     }

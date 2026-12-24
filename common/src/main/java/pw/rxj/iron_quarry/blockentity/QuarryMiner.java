@@ -10,7 +10,6 @@ import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
@@ -27,6 +26,7 @@ import pw.rxj.iron_quarry.compat.lootr.LootrCompat;
 import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.item.DrillItem;
 import pw.rxj.iron_quarry.level.BlockActress;
+import pw.rxj.iron_quarry.level.BlockStateUtil;
 import pw.rxj.iron_quarry.level.ChunkLoader;
 import pw.rxj.iron_quarry.level.PositionedBlock;
 import pw.rxj.iron_quarry.machine.MachineExpansionsUtil;
@@ -264,10 +264,9 @@ public class QuarryMiner {
         if(!world.getWorldBorder().isWithinBounds(blockPos)) return false;
         if(blockState.isAir() || blockState.is(ZBlockTags.IGNORED_BY_QUARRY)) return false;
 
-        Block block = blockState.getBlock();
         //The block hardness check will render any chest looting augment useless.
-        if(block.defaultDestroyTime() < 0) return false;
-        if(BlockActress.isMinedDespiteBlockEntity(blockState)) return true;
+        if(BlockStateUtil.isUnbreakable(blockState)) return false;
+        if(BlockStateUtil.isMinedDespiteBlockEntity(blockState)) return true;
 
         BlockEntity blockEntity = blockEntitySupplier.get();
         if(blockEntity == null) return true;

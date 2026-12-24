@@ -43,7 +43,7 @@ import pw.rxj.iron_quarry.interfaces.IEnergyContainer;
 import pw.rxj.iron_quarry.interfaces.IHandledBlockUse;
 import pw.rxj.iron_quarry.item.QuarryMonitorItem;
 import pw.rxj.iron_quarry.item.ZItemTags;
-import pw.rxj.iron_quarry.level.BlockActress;
+import pw.rxj.iron_quarry.level.BlockStateUtil;
 import pw.rxj.iron_quarry.machine.MachineConfiguration;
 import pw.rxj.iron_quarry.machine.MachineUpgradesUtil;
 import pw.rxj.iron_quarry.platform.Platform;
@@ -180,8 +180,8 @@ public class QuarryBlock extends BaseEntityBlock implements IEnergyContainer, IT
         return (long) (this.getEnergyPerOperation(upgradesUtil) * fortunePenalty);
     }
     public long getEnergyConsumption(MachineUpgradesUtil upgradesUtil, BlockState blockState) {
-        if(BlockActress.isLiquid(blockState)) {
-            return blockState.getFluidState().isSource() ? this.getMinEnergyConsumption(upgradesUtil) : 0;
+        if(BlockStateUtil.isLiquid(blockState)) {
+            return BlockStateUtil.isLiquidSource(blockState) ? this.getMinEnergyConsumption(upgradesUtil) : 0;
         }
 
         return this.getMaxEnergyConsumption(upgradesUtil);

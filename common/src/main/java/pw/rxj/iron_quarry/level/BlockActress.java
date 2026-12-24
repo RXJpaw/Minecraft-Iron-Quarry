@@ -5,8 +5,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BubbleColumnBlock;
-import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -86,17 +84,11 @@ public class BlockActress {
         return this.setBlockState(block.defaultBlockState());
     }
 
-    public static boolean isLiquid(BlockState blockState) {
-        return blockState.getBlock() instanceof LiquidBlock || blockState.getBlock() instanceof BubbleColumnBlock;
-    }
     public boolean isLiquidBlock() {
-        return isLiquid(this.blockState);
-    }
-    public boolean isLiquidSource() {
-        return this.isLiquidBlock() && this.blockState.getFluidState().isSource();
+        return BlockStateUtil.isLiquid(this.blockState);
     }
     public boolean hasBreakEffects() {
-        return !this.isLiquidBlock() || this.isLiquidSource();
+        return !this.isLiquidBlock() || BlockStateUtil.isLiquidSource(this.blockState);
     }
     public boolean isUnbreakable() {
         return this.block.defaultDestroyTime() < 0;
@@ -105,11 +97,8 @@ public class BlockActress {
         return this.blockState.isAir();
     }
 
-    public static boolean isMinedDespiteBlockEntity(BlockState blockState) {
-        return blockState.is(ZBlockTags.MINED_DESPITE_BLOCK_ENTITY);
-    }
     public boolean hasKeptBlockEntity() {
-        return this.blockEntity != null && !isMinedDespiteBlockEntity(this.blockState);
+        return this.blockEntity != null && !BlockStateUtil.isMinedDespiteBlockEntity(this.blockState);
     }
     public boolean isLootableWithoutBreakCheck() {
         return this.hasKeptBlockEntity() && this.blockState.is(ZBlockTags.LOOTABLE_WITHOUT_BREAK_CHECK);
