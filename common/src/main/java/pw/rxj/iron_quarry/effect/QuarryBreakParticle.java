@@ -5,20 +5,20 @@ import net.minecraft.client.particle.TerrainParticle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import pw.rxj.iron_quarry.level.BlockPosState;
+import pw.rxj.iron_quarry.level.PositionedBlock;
 
 public class QuarryBreakParticle extends TerrainParticle {
     private static final double GROUND_OFFSET = 0.001;
 
     private boolean landed = false;
 
-    private QuarryBreakParticle(ClientLevel level, Vec3 position, Vec3 velocity, BlockPosState blockPosState) {
-        super(level, position.x, position.y, position.z, velocity.x, velocity.y, velocity.z, blockPosState.blockState, blockPosState.blockPos);
+    private QuarryBreakParticle(ClientLevel level, Vec3 position, Vec3 velocity, PositionedBlock positionedBlock) {
+        super(level, position.x, position.y, position.z, velocity.x, velocity.y, velocity.z, positionedBlock.state, positionedBlock.pos);
 
         this.hasPhysics = false;
     }
-    public static QuarryBreakParticle of(ClientLevel level, Vec3 position, Vec3 velocity, BlockPosState blockPosState) {
-        return new QuarryBreakParticle(level, position, velocity, blockPosState);
+    public static QuarryBreakParticle of(ClientLevel level, Vec3 position, Vec3 velocity, PositionedBlock positionedBlock) {
+        return new QuarryBreakParticle(level, position, velocity, positionedBlock);
     }
 
     @Override

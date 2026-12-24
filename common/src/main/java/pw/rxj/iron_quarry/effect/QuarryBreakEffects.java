@@ -8,7 +8,7 @@ import org.jetbrains.annotations.Nullable;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.event.ClientTickCallback;
 import pw.rxj.iron_quarry.level.BlockActress;
-import pw.rxj.iron_quarry.level.BlockPosState;
+import pw.rxj.iron_quarry.level.PositionedBlock;
 import pw.rxj.iron_quarry.resource.config.client.QuarryEffectsConfig;
 
 import java.util.ArrayList;
@@ -17,20 +17,20 @@ import java.util.List;
 public class QuarryBreakEffects {
     private static final QuarryEffectsConfig.Handler QUARRY_EFFECTS_CONFIG = Main.CONFIG.getQuarryEffectsConfig();
 
-    private static final List<List<BlockPosState>> collectedBlocksPerQuarry = new ArrayList<>();
+    private static final List<List<PositionedBlock>> collectedBlocksPerQuarry = new ArrayList<>();
     private static @Nullable ClientLevel collectedLevel;
 
     public static void register() {
         ClientTickCallback.START.register(QuarryBreakEffects::playCollected);
     }
 
-    public static void collect(ClientLevel level, LocalPlayer player, List<BlockPosState> blocks) {
+    public static void collect(ClientLevel level, LocalPlayer player, List<PositionedBlock> blocks) {
         if(level != collectedLevel) collectedBlocksPerQuarry.clear();
 
         collectedLevel = level;
         collectedBlocksPerQuarry.add(blocks.stream()
-                .filter(blockPosState -> !blockPosState.blockState.isAir())
-                .filter(blockPosState -> isNearby(blockPosState, player))
+                .filter(positionedBlock -> !positionedBlock.state.isAir())
+                .filter(positionedBlock -> isNearby(positionedBlock, player))
                 .toList());
     }
 
@@ -42,16 +42,16 @@ public class QuarryBreakEffects {
         collectedBlocksPerQuarry.clear();
     }
     private static void play(Minecraft client, ClientLevel level, LocalPlayer player) {
-        List<BlockPosState> particleBlocks = collectedBlocksPerQuarry.stream()
+        List<PositionedBlock> particleBlocks = collectedBlocksPerQuarry.stream()
                 .flatMap(List::stream)
-                .filter(blockPosState -> !BlockActress.isLiquid(blockPosState.blockState))
+                .filter(positionedBlock -> !BlockActress.isLiquid(positionedBlock.state))
                 .toList();
 
         QuarryBreakParticleSpawner.spawn(client, level, particleBlocks);
         QuarryBreakSoundPlayer.play(level, player, collectedBlocksPerQuarry);
     }
 
-    private static boolean isNearby(BlockPosState blockPosState, LocalPlayer player) {
-        return player.getEyePosition().distanceTo(Vec3.atCenterOf(blockPosState.blockPos)) <= QUARRY_EFFECTS_CONFIG.getDistance();
+    private static boolean isNearby(PositionedBlock positionedBlock, LocalPlayer player) {
+        return player.getEyePosition().distanceTo(Vec3.atCenterOf(positionedBlock.pos)) <= QUARRY_EFFECTS_CONFIG.getDistance();
     }
 }

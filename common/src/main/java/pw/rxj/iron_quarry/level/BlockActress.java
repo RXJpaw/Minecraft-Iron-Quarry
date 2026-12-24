@@ -130,8 +130,8 @@ public class BlockActress {
         return !this.blockState.requiresCorrectToolForDrops() || toolComponent.isCorrectForDrops(this.blockState);
     }
 
-    public BlockPosState toBlockPosState() {
-        return BlockPosState.of(this.blockState, this.blockPos);
+    public PositionedBlock toPositionedBlock() {
+        return PositionedBlock.of(this.blockState, this.blockPos);
     }
 
     public Optional<BlockActress> describeConstable() {

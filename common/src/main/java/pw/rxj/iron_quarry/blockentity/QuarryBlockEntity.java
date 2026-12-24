@@ -38,7 +38,7 @@ import pw.rxj.iron_quarry.data.QuarryBlockedDataComponent;
 import pw.rxj.iron_quarry.data.QuarryOwnerComponent;
 import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.level.BlockActress;
-import pw.rxj.iron_quarry.level.BlockPosState;
+import pw.rxj.iron_quarry.level.PositionedBlock;
 import pw.rxj.iron_quarry.machine.MachineConfiguration;
 import pw.rxj.iron_quarry.platform.Platform;
 import pw.rxj.iron_quarry.screen.QuarryBlockScreenHandler;
@@ -241,11 +241,11 @@ public class QuarryBlockEntity extends BlockEntity implements MenuProvider {
 
         return allowed;
     }
-    void afterModify(ServerLevel world, BlockPosState blockPosState, @Nullable BlockEntity blockEntity) {
+    void afterModify(ServerLevel world, PositionedBlock positionedBlock, @Nullable BlockEntity blockEntity) {
         ServerPlayer ownerPlayer = this.getOwnerPlayer(world);
         if(ownerPlayer == null) return;
 
-        Platform.BLOCK_BREAK.afterBreak(world, ownerPlayer, blockPosState.blockPos, blockPosState.blockState, blockEntity);
+        Platform.BLOCK_BREAK.afterBreak(world, ownerPlayer, positionedBlock.pos, positionedBlock.state, blockEntity);
     }
     void setBlocked(@Nullable QuarryBlockedDataComponent blocked) {
         if(Objects.equals(this.blocked, blocked)) return;

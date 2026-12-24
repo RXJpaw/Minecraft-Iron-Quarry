@@ -6,17 +6,17 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import pw.rxj.iron_quarry.effect.QuarryBreakEffects;
-import pw.rxj.iron_quarry.level.BlockPosState;
-import pw.rxj.iron_quarry.network.packet.BlockPosStateListPacket;
+import pw.rxj.iron_quarry.level.PositionedBlock;
+import pw.rxj.iron_quarry.network.packet.PositionedBlockListPacket;
 
 import java.util.List;
 
-public class PacketQuarryBlockBreak extends BlockPosStateListPacket {
+public class PacketQuarryBlockBreak extends PositionedBlockListPacket {
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketQuarryBlockBreak> PACKET_CODEC = StreamCodec.ofMember(PacketQuarryBlockBreak::write, PacketQuarryBlockBreak::new);
     public static final CustomPacketPayload.Type<PacketQuarryBlockBreak> PACKET_ID = registerClientbound("quarry_block_break", PACKET_CODEC);
 
-    private PacketQuarryBlockBreak(List<BlockPosState> blockPosStates) {
-        super(blockPosStates);
+    private PacketQuarryBlockBreak(List<PositionedBlock> positionedBlocks) {
+        super(positionedBlocks);
     }
     private PacketQuarryBlockBreak(RegistryFriendlyByteBuf buf) {
         super(buf);
@@ -28,13 +28,13 @@ public class PacketQuarryBlockBreak extends BlockPosStateListPacket {
     }
 
     @Override
-    protected void receiveFromServer(BlockPosStateListPacket payload, Minecraft client, LocalPlayer player) {
+    protected void receiveFromServer(PositionedBlockListPacket payload, Minecraft client, LocalPlayer player) {
         if(client.level == null) return;
 
-        QuarryBreakEffects.collect(client.level, player, payload.blockPosStates);
+        QuarryBreakEffects.collect(client.level, player, payload.positionedBlocks);
     }
 
-    public static PacketQuarryBlockBreak bake(List<BlockPosState> blockPosStates) {
-        return new PacketQuarryBlockBreak(blockPosStates);
+    public static PacketQuarryBlockBreak bake(List<PositionedBlock> positionedBlocks) {
+        return new PacketQuarryBlockBreak(positionedBlocks);
     }
 }

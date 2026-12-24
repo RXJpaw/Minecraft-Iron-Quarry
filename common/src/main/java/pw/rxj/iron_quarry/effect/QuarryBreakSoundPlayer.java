@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import pw.rxj.iron_quarry.Main;
 import pw.rxj.iron_quarry.level.BlockActress;
-import pw.rxj.iron_quarry.level.BlockPosState;
+import pw.rxj.iron_quarry.level.PositionedBlock;
 import pw.rxj.iron_quarry.resource.config.client.QuarryEffectsConfig;
 import pw.rxj.iron_quarry.util.ZUtil;
 
@@ -24,11 +24,11 @@ public class QuarryBreakSoundPlayer {
     private static final int MAX_SOUNDS_PER_TICK = 6;
     private static final int MAX_SOUNDS_PER_QUARRY = 3;
 
-    public static void play(ClientLevel level, LocalPlayer player, List<List<BlockPosState>> blocksPerQuarry) {
-        List<List<BlockPosState>> audibleBlocksPerQuarry = new ArrayList<>();
+    public static void play(ClientLevel level, LocalPlayer player, List<List<PositionedBlock>> blocksPerQuarry) {
+        List<List<PositionedBlock>> audibleBlocksPerQuarry = new ArrayList<>();
 
-        for (List<BlockPosState> blocks : blocksPerQuarry) {
-            List<BlockPosState> audibleBlocks = blocks.stream().filter(blockPosState -> isAudible(blockPosState, player)).toList();
+        for (List<PositionedBlock> blocks : blocksPerQuarry) {
+            List<PositionedBlock> audibleBlocks = blocks.stream().filter(positionedBlock -> isAudible(positionedBlock, player)).toList();
             if(!audibleBlocks.isEmpty()) audibleBlocksPerQuarry.add(audibleBlocks);
         }
 
@@ -36,11 +36,11 @@ public class QuarryBreakSoundPlayer {
         playSounds(level, audibleBlocksPerQuarry);
     }
 
-    private static void playSounds(ClientLevel level, List<List<BlockPosState>> audibleBlocksPerQuarry) {
+    private static void playSounds(ClientLevel level, List<List<PositionedBlock>> audibleBlocksPerQuarry) {
         int remainingSounds = MAX_SOUNDS_PER_TICK;
         int remainingQuarries = audibleBlocksPerQuarry.size();
 
-        for (List<BlockPosState> audibleBlocks : audibleBlocksPerQuarry) {
+        for (List<PositionedBlock> audibleBlocks : audibleBlocksPerQuarry) {
             int fairShare = Math.min(MAX_SOUNDS_PER_QUARRY, Mth.positiveCeilDiv(remainingSounds, remainingQuarries));
             int soundCount = Math.min(fairShare, audibleBlocks.size());
 
@@ -53,11 +53,11 @@ public class QuarryBreakSoundPlayer {
         }
     }
 
-    private static boolean isAudible(BlockPosState blockPosState, LocalPlayer player) {
-        float volume = getBreakVolume(blockPosState.blockState);
-        double distance = player.getEyePosition().distanceTo(Vec3.atCenterOf(blockPosState.blockPos));
+    private static boolean isAudible(PositionedBlock positionedBlock, LocalPlayer player) {
+        float volume = getBreakVolume(positionedBlock.state);
+        double distance = player.getEyePosition().distanceTo(Vec3.atCenterOf(positionedBlock.pos));
 
-        return volume > 0 && distance <= getBreakSound(blockPosState.blockState).getRange(volume);
+        return volume > 0 && distance <= getBreakSound(positionedBlock.state).getRange(volume);
     }
 
     private static SoundEvent getBreakSound(BlockState blockState) {
@@ -79,9 +79,9 @@ public class QuarryBreakSoundPlayer {
         return blockState.getSoundType().getPitch() * 0.8F;
     }
 
-    private static void playBreakSound(ClientLevel level, BlockPosState blockPosState) {
-        BlockState blockState = blockPosState.blockState;
+    private static void playBreakSound(ClientLevel level, PositionedBlock positionedBlock) {
+        BlockState blockState = positionedBlock.state;
 
-        level.playLocalSound(blockPosState.blockPos, getBreakSound(blockState), SoundSource.BLOCKS, getBreakVolume(blockState), getBreakPitch(blockState), false);
+        level.playLocalSound(positionedBlock.pos, getBreakSound(blockState), SoundSource.BLOCKS, getBreakVolume(blockState), getBreakPitch(blockState), false);
     }
 }

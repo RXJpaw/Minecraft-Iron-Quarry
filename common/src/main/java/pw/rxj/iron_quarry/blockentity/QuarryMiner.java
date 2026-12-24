@@ -27,8 +27,8 @@ import pw.rxj.iron_quarry.compat.lootr.LootrCompat;
 import pw.rxj.iron_quarry.item.BlueprintItem;
 import pw.rxj.iron_quarry.item.DrillItem;
 import pw.rxj.iron_quarry.level.BlockActress;
-import pw.rxj.iron_quarry.level.BlockPosState;
 import pw.rxj.iron_quarry.level.ChunkLoader;
+import pw.rxj.iron_quarry.level.PositionedBlock;
 import pw.rxj.iron_quarry.machine.MachineExpansionsUtil;
 import pw.rxj.iron_quarry.machine.MachineUpgradesUtil;
 import pw.rxj.iron_quarry.mining.IMiningIterator;
@@ -134,7 +134,7 @@ public class QuarryMiner {
             this.cooldown = 0; return QuarryStatus.MINING;
         }
 
-        List<BlockPosState> breakEffects = new ArrayList<>();
+        List<PositionedBlock> breakEffects = new ArrayList<>();
         QuarryStatus drillStatus = this.drillQueue(threads, quarryBlock, quarryBlockState, quarryPos, serverWorldToBreak, drillStack, drillItem, upgradesUtil, expansionsUtil, breakEffects);
         if(!breakEffects.isEmpty()) sendBlockBreakEffectsToNearbyPlayers(serverWorldToBreak, breakEffects);
 
@@ -216,10 +216,10 @@ public class QuarryMiner {
         this.MiningQueue.clear();
     }
 
-    private static void sendBlockBreakEffectsToNearbyPlayers(ServerLevel serverWorldToBreak, List<BlockPosState> breakEffects) {
+    private static void sendBlockBreakEffectsToNearbyPlayers(ServerLevel serverWorldToBreak, List<PositionedBlock> breakEffects) {
         ZNetwork.sendToAllInLevel(serverWorldToBreak, player -> {
-            List<BlockPosState> nearbyBreakEffects = breakEffects.stream()
-                    .filter(breakEffect -> Vec3.atCenterOf(breakEffect.blockPos).distanceTo(player.getEyePosition()) <= 64.0)
+            List<PositionedBlock> nearbyBreakEffects = breakEffects.stream()
+                    .filter(breakEffect -> Vec3.atCenterOf(breakEffect.pos).distanceTo(player.getEyePosition()) <= 64.0)
                     .toList();
 
             return nearbyBreakEffects.isEmpty() ? null : PacketQuarryBlockBreak.bake(nearbyBreakEffects);
@@ -280,7 +280,7 @@ public class QuarryMiner {
         return false;
     }
     private QuarryStatus drillQueue(int threads, QuarryBlock quarryBlock, BlockState quarryBlockState, BlockPos quarryPos, ServerLevel serverWorldToBreak,
-                                    ItemStack drillStack, DrillItem drillItem, MachineUpgradesUtil upgradesUtil, MachineExpansionsUtil expansionsUtil, List<BlockPosState> breakEffects) {
+                                    ItemStack drillStack, DrillItem drillItem, MachineUpgradesUtil upgradesUtil, MachineExpansionsUtil expansionsUtil, List<PositionedBlock> breakEffects) {
         boolean drilledAny = false;
 
         QuarryBlockEntity quarryBlockEntity = this.ref;
@@ -355,7 +355,7 @@ public class QuarryMiner {
             droppedStacks.forEach(OutputInventory::addItem);
 
             //mining
-            BlockPosState blockPosState = blockActress.toBlockPosState();
+            PositionedBlock positionedBlock = blockActress.toPositionedBlock();
             BlockEntity blockEntity = blockActress.blockEntity;
 
             EnergyContainer.useEnergy(energyConsumption);
@@ -363,14 +363,14 @@ public class QuarryMiner {
             this.MiningQueue.removeFirst();
             drilledAny = true;
 
-            if(broken) quarryBlockEntity.afterModify(serverWorldToBreak, blockPosState, blockEntity);
+            if(broken) quarryBlockEntity.afterModify(serverWorldToBreak, positionedBlock, blockEntity);
 
             if(!isLiquidBlock) {
                 boolean drillBroke = drillItem.cdamage(drillStack, 1, serverWorldToBreak, null);
                 if(drillBroke) drillItem.triggerBreakEvent(drillStack, quarryPos.getCenter(), serverWorldToBreak);
             }
 
-            if(hasBreakEffects) breakEffects.add(blockPosState);
+            if(hasBreakEffects) breakEffects.add(positionedBlock);
         }
 
         return QuarryStatus.MINING;
